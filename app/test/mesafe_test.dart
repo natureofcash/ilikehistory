@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ilikehistory/modeller/nokta.dart';
 import 'package:ilikehistory/servisler/mesafe.dart';
+import 'package:ilikehistory/servisler/nokta_deposu.dart';
 
 void main() {
   group('mesafeMetre', () {
@@ -30,6 +31,55 @@ void main() {
 
     test('hızlı hareket araç', () {
       expect(modTahmin(12.0), HareketModu.arac);
+    });
+  });
+
+  group('NoktaDeposu.tetiklenen', () {
+    final kale = Nokta(
+      id: 'ankara-kalesi',
+      ad: 'Ankara Kalesi',
+      enlem: 39.9417,
+      boylam: 32.8644,
+      kategori: 'kale',
+      sehir: 'Ankara',
+      yuruyusYariCapiM: 150,
+      aracYariCapiM: 500,
+    );
+    final uzak = Nokta(
+      id: 'etnografya',
+      ad: 'Etnografya Müzesi',
+      enlem: 39.9403,
+      boylam: 32.8547,
+      kategori: 'muze',
+      sehir: 'Ankara',
+      yuruyusYariCapiM: 150,
+      aracYariCapiM: 500,
+    );
+
+    test('yarıçap içinde tetikler', () {
+      final depo = NoktaDeposu(baslangic: [kale, uzak]);
+      // Kale merkezine ~50 m yaklaş
+      final s = depo.tetiklenen(39.9421, 32.8644, HareketModu.yuruyus);
+      expect(s, isNotNull);
+      expect(s!.nokta.id, 'ankara-kalesi');
+    });
+
+    test('yarıçap dışında tetiklemez', () {
+      final depo = NoktaDeposu(baslangic: [kale, uzak]);
+      // Kale'den ~1,2 km uzakta bir nokta
+      final s = depo.tetiklenen(39.9520, 32.8644, HareketModu.yuruyus);
+      expect(s, isNull);
+    });
+
+    test('araç modunda yarıçap genişler', () {
+      final depo = NoktaDeposu(baslangic: [kale, uzak]);
+      // Kale'den ~330 m uzak: yürüyüşte dışarıda, araçta içeride
+      const enlem = 39.9447;
+      const boylam = 32.8644;
+      expect(depo.tetiklenen(enlem, boylam, HareketModu.yuruyus), isNull);
+      final arac = depo.tetiklenen(enlem, boylam, HareketModu.arac);
+      expect(arac, isNotNull);
+      expect(arac!.nokta.id, 'ankara-kalesi');
     });
   });
 

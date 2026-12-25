@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../modeller/nokta.dart';
+import '../servisler/bildirim.dart';
+import '../servisler/konum_izleyici.dart';
 import '../servisler/mesafe.dart';
 import '../servisler/nokta_deposu.dart';
 import '../tema.dart';
@@ -107,7 +109,45 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
   // Konum izni verilene kadar Ankara Kale merkezi kullanılır; ekranda yazar.
   static const _varsayilanEnlem = 39.9417;
   static const _varsayilanBoylam = 32.8644;
-  bool _konumVar = false;
+
+  late final KonumIzleyici _izleyici = KonumIzleyici(
+    depo: widget.depo,
+    bildirim: BildirimServisi(),
+  );
+  KonumDurumu _durum = KonumDurumu.izinYok;
+  bool _mesgul = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _durumuOku();
+  }
+
+  @override
+  void dispose() {
+    _izleyici.durdur();
+    super.dispose();
+  }
+
+  Future<void> _durumuOku() async {
+    final d = await _izleyici.izinDurumu();
+    if (!mounted) return;
+    setState(() => _durum = d);
+  }
+
+  Future<void> _acKapat() async {
+    if (_mesgul) return;
+    setState(() => _mesgul = true);
+    if (_izleyici.calisiyor) {
+      await _izleyici.kapat();
+      if (mounted) setState(() => _durum = KonumDurumu.izinYok);
+    } else {
+      final ok = await _izleyici.baslat();
+      final d = await _izleyici.izinDurumu();
+      if (mounted) setState(() => _durum = ok ? KonumDurumu.izinli : d);
+    }
+    if (mounted) setState(() => _mesgul = false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -140,35 +180,53 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
   }
 
   Widget _konumKarti() {
+    final acik = _izleyici.calisiyor && _durum == KonumDurumu.izinli;
+    final (baslik, aciklama, ikon) = switch (_durum) {
+      KonumDurumu.izinli when acik => (
+          'Konum açık',
+          'Yaklaştığın noktada bildirim alacaksın. Takibi istediğin an kapatabilirsin.',
+          Icons.my_location,
+        ),
+      KonumDurumu.kaliciRed => (
+          'Konum izni kapalı',
+          'İzin sistem ayarlarından kalıcı olarak reddedildi. Ayarlardan açman gerekiyor.',
+          Icons.location_disabled_outlined,
+        ),
+      KonumDurumu.servisKapali => (
+          'Konum servisi kapalı',
+          'Telefonun konum servisi kapalı. Açmadan yaklaşma bildirimi çalışmaz.',
+          Icons.location_off_outlined,
+        ),
+      _ => (
+          'Konum kapalı',
+          'Şimdilik Ankara Kale merkezine göre sıralanıyor. Açınca yaklaşma bildirimi gelir.',
+          Icons.location_off_outlined,
+        ),
+    };
+
     return MvKart(
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            Icon(_konumVar ? Icons.my_location : Icons.location_off_outlined,
-                color: _konumVar ? mvAltin : mvMetinSoluk),
+            Icon(ikon, color: acik ? mvAltin : mvMetinSoluk),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    _konumVar ? 'Konum açık' : 'Konum kapalı',
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
+                  Text(baslik,
+                      style: const TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
-                  Text(
-                    _konumVar
-                        ? 'Yaklaştığın noktada bildirim alacaksın.'
-                        : 'Şimdilik Ankara Kale merkezine göre sıralanıyor.',
-                    style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
-                  ),
+                  Text(aciklama,
+                      style:
+                          const TextStyle(fontSize: 12, color: mvMetinSoluk)),
                 ],
               ),
             ),
             TextButton(
-              onPressed: () => setState(() => _konumVar = !_konumVar),
-              child: Text(_konumVar ? 'Kapat' : 'Aç'),
+              onPressed: _mesgul ? null : _acKapat,
+              child: Text(_mesgul ? '…' : (acik ? 'Kapat' : 'Aç')),
             ),
           ],
         ),

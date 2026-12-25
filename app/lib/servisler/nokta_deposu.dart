@@ -11,9 +11,12 @@ import 'mesafe.dart';
 /// Sunucu bağlanana kadar tek kaynak `assets/data/noktalar.json`. Sunucu
 /// eklendiğinde yalnız `yukle()` gövdesi değişir; ekranlar aynı kalır.
 class NoktaDeposu {
+  /// [baslangic] yalnız testlerde verilir; uygulama `yukle()` kullanır.
+  NoktaDeposu({List<Nokta>? baslangic}) : _noktalar = baslangic ?? const [];
+
   static const _onbellekAnahtar = 'noktalar_v1';
 
-  List<Nokta> _noktalar = const [];
+  List<Nokta> _noktalar;
   List<Nokta> get noktalar => _noktalar;
 
   Future<void> yukle() async {

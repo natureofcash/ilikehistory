@@ -19,10 +19,8 @@ dependencies:
   latlong2: ^0.9.1
   # Tercihler ve çevrimdışı paket durumu
   shared_preferences: ^2.2.3
-  # Ses oynatma
-  just_audio: ^0.9.39
-  # İzin akışı
-  permission_handler: ^11.3.1
+  # Ses oynatma (ses dosyaları eklenince açılacak — şu an kullanılmıyor)
+  # just_audio: ^0.9.39
 
 dev_dependencies:
   flutter_test:

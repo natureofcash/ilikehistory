@@ -25,13 +25,15 @@ app/
 │   ├── modeller/nokta.dart          Nokta modeli (sunucu JSON'u ile aynı alanlar)
 │   ├── servisler/
 │   │   ├── mesafe.dart              Haversine + mod tahmini (yürüyüş/araç)
-│   │   └── nokta_deposu.dart        JSON okuma, önbellek, yakındakiler, tetikleme
+│   │   ├── nokta_deposu.dart        JSON okuma, önbellek, yakındakiler, tetikleme
+│   │   ├── bildirim.dart            yerel bildirim kanalı (yaklaşma uyarısı)
+│   │   └── konum_izleyici.dart      izin akışı, konum akışı, 24 saat tekrar kapısı
 │   └── ekranlar/
 │       ├── ana_ekran.dart           3 sekme: Yakınımda · Harita · Hakkında
 │       ├── harita_ekrani.dart       OpenStreetMap (API anahtarı gerekmez)
 │       └── nokta_detay.dart         nokta detayı + doğrulama rozeti
 ├── assets/data/noktalar.json        pilot 15 nokta (koordinatlar yaklaşık)
-├── test/mesafe_test.dart            8 birim testi
+├── test/mesafe_test.dart            10 birim testi
 └── android/app/src/main/AndroidManifest.xml   konum + bildirim izinleri
 ```
 
@@ -61,12 +63,26 @@ tutulduğu için eşleme gerekmez.
 
 ## Testler
 
-`test/mesafe_test.dart` — 8 test:
+`test/mesafe_test.dart` — 10 test:
 - aynı noktada sıfır mesafe
 - Ankara Kalesi ↔ Hamamönü ~900 m
 - bir enlem derecesi ~111 km
 - mod tahmini: yürüyüş / araç
+- tetikleme: yarıçap içinde / dışında
+- araç modunda yarıçapın genişlemesi (yürüyüşte dışarıda, araçta içeride)
 - `Nokta.fromJson` alan okuma
 - `yayinaHazir` doğrulama kapısı
 
 Çalıştırmak için: `flutter test` (SDK kurulduktan sonra).
+
+## Konum ve bildirim akışı
+
+1. Kullanıcı "Aç" der → `KonumIzleyici.izinDurumu(iste: true)` izin ister.
+2. İzin verilirse `Geolocator.getPositionStream` 25 m filtreyle dinler.
+3. Her güncellemede hız → mod (yürüyüş ≤2 m/s, araç >2 m/s), mod → yarıçap
+   (150 m / 500 m).
+4. Yarıçapa giren ilk nokta için yerel bildirim gösterilir.
+5. Aynı nokta 24 saat içinde tekrar bildirilmez (`son_bildirim_nokta` anahtarı).
+6. "Kapat" takibi durdurur ve bekleyen bildirimleri temizler.
+
+Konum geçmişi tutulmaz: yalnız son bildirilen noktanın kimliği ve zamanı saklanır.
