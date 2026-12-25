@@ -23,6 +23,11 @@ sunucusu, kendi alan adı, kendi veritabanı. MezatVitrini koduyla hiçbir dosya
 
 Planlama aşaması. Kod yok. Belgeler `docs/` altında.
 
+## Uygulama
+
+Android uygulaması `app/` altında (Flutter). Derlenmedi: bu makinede Flutter ve
+Android SDK kurulu değil. Ayrıntı: `app/README.md`.
+
 ## Belgeler
 
 - `docs/proje-karti.md` — fikir, üç mod, mimari, MVP, aşamalar, gelir modeli, riskler

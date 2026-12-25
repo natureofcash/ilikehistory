@@ -1,0 +1,35 @@
+name: ilikehistory
+description: I Like History — konum tabanlı tarih ve kültür keşif uygulaması.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  # Konum ve arka plan takibi
+  geolocator: ^12.0.0
+  # Yerel bildirim (yaklaşınca uyarı)
+  flutter_local_notifications: ^17.0.0
+  # Harita (OpenStreetMap — API anahtarı gerektirmez)
+  flutter_map: ^7.0.1
+  latlong2: ^0.9.1
+  # Tercihler ve çevrimdışı paket durumu
+  shared_preferences: ^2.2.3
+  # Ses oynatma
+  just_audio: ^0.9.39
+  # İzin akışı
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/noktalar.json
