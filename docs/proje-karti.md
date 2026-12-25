@@ -99,6 +99,20 @@ gerçekler ile tahminler ayrı işaretlenir. Kaynağı gösterilemeyen bilgi iç
 | Harita/ses lisans bedelleri | Maliyet | Açık kaynak harita, TTS ile başla |
 | Tek şehirde kalma | Ölçeklenememe | Şehir paketi şablonu, yerel iş birliği |
 
+## 9b. Anlatım (yazılı + sesli)
+
+Ayrıntı: `docs/anlatim-uretim-plani.md`.
+
+- **Tek kaynak metin**: yazılı ve sesli anlatım aynı metinden üretilir; ses
+  metinden bağımsız düzenlenmez.
+- Yazılı alanlar `icerik` tablosunda: `ozet` (90–140 karakter, bildirim metni),
+  `aciklama` (300–400 kelime), `onemli_olaylar` (3–6 madde).
+- Süre ↔ kelime ilişkisi tahmindir (dakikada ~130–150 kelime); pilot
+  seslendirmede gerçek süre ölçülüp tabloya yazılır.
+- Ses: pilot **TTS**, en çok dinlenen 5 nokta profesyonel seslendirme. Biçim Opus
+  (ana) + AAC (yedek), mono, 48 kHz, 32–48 kbps.
+- Metin onaylanmadan ses üretilmez; yazar ≠ onaylayan.
+
 ## 10. Kararlar
 
 **Verilen kararlar (25.12.2026)**

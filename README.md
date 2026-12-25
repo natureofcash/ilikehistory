@@ -33,6 +33,7 @@ Android SDK kurulu değil. Ayrıntı: `app/README.md`.
 - `docs/proje-karti.md` — fikir, üç mod, mimari, MVP, aşamalar, gelir modeli, riskler
 - `docs/veri-modeli.md` — tablolar, PostGIS kolonları, çok dilli içerik ayrımı
 - `docs/icerik-plani.md` — ilk şehir **Ankara**, aday nokta listesi, doğrulama ve kaynak kuralları
+- `docs/anlatim-uretim-plani.md` — yazılı + sesli anlatım: tek kaynak metin, TTS kademeleri, ses dosyası kuralları
 
 ## Kaynak
 
