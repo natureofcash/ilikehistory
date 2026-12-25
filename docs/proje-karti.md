@@ -54,7 +54,7 @@ Harita: Google Maps, Mapbox veya OpenStreetMap (karar bekliyor).
 - Kullanıcı onayıyla sesli anlatım
 - Fotoğraf + metin gösterimi
 - Yönetim paneli
-- **Tek şehir** için içerik veritabanı
+- **Tek şehir (Ankara)** için içerik veritabanı
 
 Aşama 2: video anlatım, çoklu dil, çevrimdışı, favoriler, araç/yürüyüş modları,
 yapay zekâ soru-cevap.
@@ -99,10 +99,16 @@ gerçekler ile tahminler ayrı işaretlenir. Kaynağı gösterilemeyen bilgi iç
 | Harita/ses lisans bedelleri | Maliyet | Açık kaynak harita, TTS ile başla |
 | Tek şehirde kalma | Ölçeklenememe | Şehir paketi şablonu, yerel iş birliği |
 
-## 10. Açık kararlar
+## 10. Kararlar
+
+**Verilen kararlar**
+
+- **İlk şehir: Ankara** (kullanıcı, 25.12.2026). Pilot bölge Kale – Ulus – Hamamönü aksı.
+  Ayrıntı: `docs/icerik-plani.md`.
+
+**Açık kararlar**
 
 1. Flutter mı React Native mi?
-2. İlk şehir hangisi?
-3. Harita sağlayıcısı: Google Maps / Mapbox / OpenStreetMap?
-4. Alan adı ve marka tescil durumu?
-5. Ses: profesyonel seslendirme mi, TTS mi, ikisi birden mi?
+2. Harita sağlayıcısı: Google Maps / Mapbox / OpenStreetMap?
+3. Alan adı ve marka tescil durumu?
+4. Ses: profesyonel seslendirme mi, TTS mi, ikisi birden mi?

@@ -1,42 +1,94 @@
-# I Like History — İçerik Planı (ilk şehir)
+# I Like History — İçerik Planı (ilk şehir: ANKARA)
 
-> Sürüm: 25 Aralık 2026 · Durum: öneri, karar bekliyor.
+> Sürüm: 25 Aralık 2026 · Durum: **ilk şehir kararı verildi — Ankara** (kullanıcı, 25.12.2026).
+> Nokta listesi aday listesidir; hiçbiri doğrulanmadan yayına girmez.
 
-## 1. İlk şehir önerisi
+## 1. Karar
 
-**İstanbul (tarihî yarımada), pilot bölge: Sultanahmet – Sirkeci – Eminönü aksı.**
+**İlk şehir: Ankara.** Pilot bölge: **Kale – Ulus – Hamamönü aksı.**
 
 Gerekçe:
-- Nokta yoğunluğu yürüyüş moduna uygun: 100–200 m tetikleme ile art arda keşif mümkün.
-- Kurum envanteri erişilebilir: Kültür ve Turizm Bakanlığı tescil kayıtları, Vakıflar
-  Genel Müdürlüğü arşivi, İstanbul Büyükşehir Belediyesi kültür envanteri yayınları,
-  Kültür Varlıkları ve Müzeler Genel Müdürlüğü verileri.
-- Yerli ve yabancı turist aynı anda hedef kitlede; çok dilli içerik için gerçek talep var.
-- Ulaşım kolay: saha doğrulaması tek günde yapılabilir.
+- Üç tarih katmanı yürüme mesafesinde üst üste: Roma (Ankyra), Selçuklu/Osmanlı
+  (Ahi dönemi, camiler, hamamlar), Cumhuriyet (TBMM binaları, Anıtkabir).
+- Nokta yoğunluğu 100–200 m tetikleme için uygun; tek rotada 8–10 nokta çıkıyor.
+- Turist baskısı İstanbul'a göre düşük: saha testi ve GPS ölçümü sakin yapılır.
+- Kurum envanteri erişilebilir: Kültür Varlıkları ve Müzeler Genel Müdürlüğü tescil
+  kayıtları, Vakıflar Genel Müdürlüğü arşivi, Ankara İl Kültür ve Turizm Müdürlüğü
+  yayınları, Ankara Büyükşehir Belediyesi kültür envanteri.
+- Yerli gezgin ve öğrenci kitlesi güçlü; okul gezisi ve eğitim kullanımı için gerçek talep.
 
-Alternatifler: **Ankara** (Roma–Selçuklu–Cumhuriyet katmanları, daha az kalabalık),
-**Şanlıurfa** (Göbeklitepe aksı, güçlü anlatı), **İzmir** (Efes bağlantısı).
+İkinci şehir adayı: İstanbul (tarihî yarımada). Sonraki dalga: Şanlıurfa, İzmir.
 
-## 2. MVP nokta sayısı
+## 2. Nokta sayısı
 
 | Aşama | Nokta | İçerik | Süre |
 |---|---|---|---|
-| Pilot | 15 nokta | 15 Türkçe anlatım + 15 İngilizce | 4–6 hafta |
-| MVP | 40 nokta | aynı + 10 kısa anlatım (30–60 sn) | 8–10 hafta |
-| Genişleme | 100+ nokta | ikinci şehir | 6 ay |
+| Pilot | 15 nokta | 15 Türkçe anlatım (standart 2–3 dk) | 4–6 hafta |
+| MVP | 40 nokta | + 10 kısa anlatım (30–60 sn), + İngilizce | 8–10 hafta |
+| Genişleme | 100 nokta | çevre ilçeler + ikinci şehir | 6 ay |
 
-Pilot 15 nokta ile başlama gerekçesi: bir şehirde "kaliteli deneyim" iddiası 15
-doğrulanmış noktayla test edilebilir; 40 nokta yayına kadar içerik borcu birikmez.
+Pilot 15 nokta: bir şehirde "kaliteli deneyim" iddiası 15 doğrulanmış noktayla test
+edilebilir; 40 nokta yayına kadar içerik borcu birikmez.
 
-## 3. Nokta seçim ölçütleri
+## 3. Aday nokta listesi (doğrulama bekliyor)
+
+Her satır `durum = kaynak doğrulanmalı` ile başlar. Kaynak ve koordinat sütunu
+doldurulmadan içerik yazılmaz.
+
+### A. Kale – Ulus aksı (yürüyüş, birinci küme)
+
+| # | Nokta | Katman | Not |
+|---|---|---|---|
+| 1 | Ankara Kalesi (dış kale + iç kale) | Selçuklu/Osmanlı | Surlar ve seyir terası; giriş ücretsiz |
+| 2 | Augustus Tapınağı (Monumentum Ancyranum) | Roma | Res Gestae'nin en tam kopyası olduğu belirtilir — kaynak doğrulanmalı |
+| 3 | Julianus Sütunu | Roma | 362 sonrası dikildiği söylenir — kaynak doğrulanmalı |
+| 4 | Roma Hamamı | Roma | Hamamönü'nde açık hava kalıntısı |
+| 5 | Roma Tiyatrosu | Roma | Kale eteğinde; kazı alanı |
+| 6 | Hacı Bayram Veli Camii | Osmanlı | Bayramiye tarikatının merkezi |
+| 7 | Anadolu Medeniyetleri Müzesi | Müze | Hitit, Frig, Urartu koleksiyonları |
+| 8 | Arslanhane Camii (Ahi Şerafettin) | Selçuklu | Ahşap direkli cami — kaynak doğrulanmalı |
+| 9 | Ahi Elvan Camii | Selçuklu/Osmanlı | Kale içinde |
+| 10 | Karacabey Hamamı | Osmanlı | Hamamönü |
+| 11 | Çengelhan (Rahmi M. Koç Müzesi) | Osmanlı | Han yapısı, müze |
+| 12 | Erimtan Arkeoloji ve Sanat Müzesi | Müze | Kale içi |
+
+### B. Hamamönü ve Cumhuriyet aksı
+
+| # | Nokta | Katman | Not |
+|---|---|---|---|
+| 13 | Hamamönü tarihî evleri | Osmanlı | Restore sokak dokusu |
+| 14 | Taceddin Dergâhı | Osmanlı/Cumhuriyet | Mehmet Akif Ersoy'un ikameti — kaynak doğrulanmalı |
+| 15 | Mehmet Akif Ersoy Müze Evi | Cumhuriyet | Hamamönü |
+| 16 | I. TBMM Binası (Kurtuluş Savaşı Müzesi) | Cumhuriyet | Ulus |
+| 17 | II. TBMM Binası (Cumhuriyet Müzesi) | Cumhuriyet | Ulus |
+| 18 | Etnografya Müzesi | Cumhuriyet | Geçici kabir dönemi — kaynak doğrulanmalı |
+| 19 | Resim ve Heykel Müzesi | Cumhuriyet | Namazgâh tepesi |
+| 20 | Zafer Anıtı | Cumhuriyet | Ulus meydanı |
+| 21 | Güvenpark ve Güven Anıtı | Cumhuriyet | Kızılay |
+| 22 | Anıtkabir | Cumhuriyet | Rasattepe; ayrı mod (araç) önerilir |
+
+### C. Çevre ilçe (araç modu, ikinci dalga)
+
+| # | Nokta | Yer | Not |
+|---|---|---|---|
+| 23 | Gordion Antik Kenti | Polatlı | Frig başkenti; höyük ve tümülüsler — kaynak doğrulanmalı |
+| 24 | Pessinus | Ballıhisar (Sivrihisar yolu) | Ana Tanrıça kültü — kaynak doğrulanmalı |
+| 25 | Gavurkalesi | Haymana | Kaya kabartmaları — kaynak doğrulanmalı |
+| 26 | Beypazarı tarihî evleri | Beypazarı | Konak dokusu, gümüş işçiliği |
+| 27 | Ayaş tarihî dokusu | Ayaş | Osmanlı mahalle dokusu |
+| 28 | Çamlıdere | Çamlıdere | Doğa + kültür rotası |
+
+> 23–28 numaralar araç modu içindir (300–700 m tetikleme) ve pilotta yoktur.
+
+## 4. Nokta seçim ölçütleri
 
 1. Yürüme mesafesinde kümelenmiş olmalı (tek rotada 5+ nokta).
-2. Kamuya açık, giriş ücreti gerektirmeyen veya ücretsiz saatleri olan yer.
+2. Kamuya açık; giriş ücreti varsa ücretsiz saat bilgisi yazılmalı.
 3. Güvenilir kaynakta tanımlı: tescil kaydı, kurum envanteri veya akademik yayın.
 4. Görsel arşiv mevcut (eski fotoğraf varsa eski-yeni karşılaştırma yapılabilir).
 5. Anlatılacak net bir olay veya kişi var; "genel bilgi" değil hikâye.
 
-## 4. İçerik üretim akışı
+## 5. İçerik üretim akışı
 
 ```
 1. Nokta listesi (editör)            → nokta + koordinat + kategori
@@ -51,7 +103,7 @@ doğrulanmış noktayla test edilebilir; 40 nokta yayına kadar içerik borcu bi
 Yapay zekâ 3. adımda taslak üretebilir; **4. adım atlanamaz.** Kaynağı gösterilemeyen
 cümle metinden çıkarılır.
 
-## 5. Doğrulama kuralları
+## 6. Doğrulama kuralları
 
 - Her içerikte en az **iki bağımsız kaynak**; biri kurum envanteri veya akademik yayın.
 - Tarih, kişi adı ve olay yılı kaynaktan birebir doğrulanır.
@@ -59,7 +111,7 @@ cümle metinden çıkarılır.
 - Efsane/anlatı ile tarihî kayıt ayrı başlıkta verilir.
 - Doğrulayan kişi ve tarih `icerik.dogrulayan` / `icerik.dogrulama_at` alanına yazılır.
 
-## 6. Seslendirme
+## 7. Seslendirme
 
 | Tür | Süre | Kullanım |
 |---|---|---|
@@ -70,7 +122,7 @@ cümle metinden çıkarılır.
 Başlangıç: TTS ile üret, uzman onayından geçir; pilot sonunda en çok dinlenen 5 nokta
 profesyonel seslendirmeye alınır.
 
-## 7. Maliyet kalemleri (tutar yok — ölçüm gerekiyor)
+## 8. Maliyet kalemleri (tutar yok — ölçüm gerekiyor)
 
 - Seslendirme: dakika başına stüdyo ücreti
 - Arşiv fotoğraf lisansı: kurum bazlı
@@ -80,9 +132,9 @@ profesyonel seslendirmeye alınır.
 
 > Hiçbir tutar ölçüm yapılmadan yazılmaz.
 
-## 8. Karar bekleyenler
+## 9. Karar bekleyenler
 
-1. İlk şehir: İstanbul pilot mu, Ankara mı?
-2. Pilot nokta sayısı: 15 mi, 40 mı?
-3. Doğrulayıcı kim: içeride mi, dışarıdan uzman mı?
-4. İngilizce içerik pilotta olsun mu, Aşama 2'ye mi kalsın?
+1. Pilot nokta sayısı: 15 mi, 40 mı?
+2. Doğrulayıcı kim: içeride mi, dışarıdan uzman mı?
+3. İngilizce içerik pilotta olsun mu, Aşama 2'ye mi kalsın?
+4. Anıtkabir pilotta mı, ikinci dalgada mı (ziyaretçi yoğunluğu ve güvenlik akışı)?
