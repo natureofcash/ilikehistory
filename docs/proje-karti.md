@@ -101,10 +101,12 @@ gerçekler ile tahminler ayrı işaretlenir. Kaynağı gösterilemeyen bilgi iç
 
 ## 10. Kararlar
 
-**Verilen kararlar**
+**Verilen kararlar (25.12.2026)**
 
-- **İlk şehir: Ankara** (kullanıcı, 25.12.2026). Pilot bölge Kale – Ulus – Hamamönü aksı.
-  Ayrıntı: `docs/icerik-plani.md`.
+- **İlk şehir: Ankara.** Pilot bölge Kale – Ulus – Hamamönü aksı.
+- **Pilot 15 nokta**, içerik **yalnız Türkçe** (İngilizce Aşama 2'de).
+- **Anıtkabir pilotta yok**; ikinci dalga.
+- Ayrıntı: `docs/icerik-plani.md`.
 
 **Açık kararlar**
 
