@@ -113,6 +113,7 @@ void main() {
         'sehir': 'Ankara',
         'ozet': 'kısa',
         'aciklama': 'uzun',
+        'yayin_durumu': 'yayinda',
       });
       expect(n.yayinaHazir, isTrue);
     });

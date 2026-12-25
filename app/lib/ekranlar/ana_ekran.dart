@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../modeller/nokta.dart';
 import '../servisler/bildirim.dart';
 import '../servisler/konum_izleyici.dart';
-import '../servisler/mesafe.dart';
 import '../servisler/nokta_deposu.dart';
 import '../tema.dart';
 import 'harita_ekrani.dart';

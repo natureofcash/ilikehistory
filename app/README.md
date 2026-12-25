@@ -4,16 +4,38 @@ Flutter tabanlı Android uygulaması. Pilot: **Ankara, 15 nokta, yalnız Türkç
 
 ## Durum
 
-Kod yazıldı, **derlenmedi**. Bu makinede Flutter SDK ve Android SDK kurulu değil
-(`flutter`, `dart`, `adb`, `sdkmanager` PATH'te yok; `ANDROID_HOME` boş). Bu yüzden
-`flutter analyze`, `flutter test` ve APK derlemesi çalıştırılmadı.
+**Kod derlendi ve testler geçti (26 Aralık 2026).** Flutter 3.50.4 (stable) + Dart 3.14.4
+kuruldu, `flutter pub get` çalıştı, `flutter test` **10/10 geçti**, `flutter analyze`
+yalnız `deprecated_member_use` bilgi notları veriyor, `flutter build web --release`
+başarılı. Web derlemesi tarayıcıda açıldı.
+
+**Android APK henüz derlenmedi:** Android SDK kurulu değil (`ANDROID_HOME` boş,
+`sdkmanager`/`adb` yok). JDK 17 kuruldu (`C:/Users/Kıvanç/tools/jdk-17.0.21.1+2`).
+
+### Bu makinede Flutter nasıl çalıştırılır
+
+`flutter.bat` PowerShell'i `pwsh` adıyla arıyor; bu makinede `pwsh` yok (PATH'te
+AbacusAI'nin sahte `pwsh` shim'i var) ve `flutter.bat` "Unable to determine engine
+version" hatası veriyor. Bu yüzden doğrudan Dart snapshot'ını çağıran bir sarmalayıcı
+kullanılıyor:
+
+```sh
+C:/Users/Kıvanç/tools/fl test        # flutter test
+C:/Users/Kıvanç/tools/fl analyze     # flutter analyze
+C:/Users/Kıvanç/tools/fl build web --release
+```
+
+Sarmalayıcı `JAVA_HOME`'u JDK 17'ye ayarlar ve `C:/flutter/bin/cache/flutter_tools.snapshot`
+çalıştırır. SDK **`C:/flutter`** altında: yolunda Türkçe karakter (`ı`) olan bir dizinde
+(`C:/Users/Kıvanç/tools/flutter`) shader derleyici `Included file not found` hatası
+veriyordu.
 
 Derlemek için gerekenler:
 
-1. Flutter SDK 3.22+ (stable)
-2. Android SDK + platform-tools (`adb`)
-3. JDK 17 (makinede şu an JDK 8 var — Flutter/Gradle 17 ister)
-4. Bir Android cihaz veya emülatör
+1. ~~Flutter SDK 3.22+ (stable)~~ — kuruldu: 3.50.4, `C:/flutter`
+2. Android SDK + platform-tools (`adb`) — **eksik**
+3. ~~JDK 17~~ — kuruldu
+4. Bir Android cihaz veya emülatör — **yok**
 
 ## Yapı
 
