@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankara Kalesi — anlatım testi</title>
+<style>
+  :root{
+    --lacivert:#0E1A2B; --kart:#16263D; --cizgi:#2A3A58;
+    --altin:#C9A227; --krem:#E8EDF5; --soluk:#8A99AD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#070E18;color:var(--krem);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    display:flex;justify-content:center;padding:28px 16px 60px;min-height:100vh;
+  }
+  .sayfa{width:100%;max-width:760px}
+  .ustnot{
+    background:#1B2A42;border:1px solid var(--cizgi);border-left:3px solid var(--altin);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:var(--soluk);
+    line-height:1.55;margin-bottom:20px;
+  }
+  .ustnot b{color:var(--krem)}
+  h1{font-size:26px;font-weight:700;letter-spacing:.2px}
+  .altbilgi{font-size:12px;color:var(--soluk);margin-top:6px}
+  .etiketler{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .etiket{
+    background:rgba(201,162,39,.16);color:var(--altin);font-size:11px;
+    font-weight:600;padding:5px 11px;border-radius:20px;
+  }
+  .etiket.gri{background:rgba(138,153,173,.14);color:var(--soluk)}
+  .kart{background:var(--kart);border-radius:14px;padding:18px;margin-top:16px}
+  .kart h2{font-size:15px;font-weight:700;margin-bottom:12px}
+  /* görsel */
+  .gorsel{background:#0B1626;border-radius:12px;overflow:hidden;position:relative}
+  .gorsel svg{display:block;width:100%;height:auto}
+  .gorsel .aciklama{
+    position:absolute;left:12px;bottom:10px;font-size:10px;color:var(--soluk);
+    background:rgba(7,14,24,.75);padding:4px 9px;border-radius:6px;
+  }
+  .gorsel-secim{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .gorsel-secim button{
+    background:transparent;border:1px solid var(--cizgi);color:var(--soluk);
+    font-family:inherit;font-size:11px;padding:5px 11px;border-radius:16px;
+    cursor:pointer;
+  }
+  .gorsel-secim button.sec{color:var(--altin);border-color:var(--altin)}
+  /* oynatıcı */
+  .oynatici{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .buyuk-dugme{
+    background:var(--altin);color:#0E1A2B;border:none;border-radius:50%;
+    width:52px;height:52px;font-size:20px;cursor:pointer;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-family:inherit;transition:transform .12s;
+  }
+  .buyuk-dugme:hover{transform:scale(1.06)}
+  .buyuk-dugme:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .oynatici-bilgi{flex:1;min-width:160px}
+  .oynatici-bilgi .durum{font-size:13px;font-weight:600}
+  .oynatici-bilgi .sure{font-size:11px;color:var(--soluk);margin-top:3px}
+  .cubuk{height:4px;background:#22334F;border-radius:3px;margin-top:9px;overflow:hidden}
+  .cubuk i{display:block;height:100%;width:0;background:var(--altin);transition:width .25s}
+  .hiz{display:flex;gap:5px}
+  .hiz button{
+    background:transparent;border:1px solid var(--cizgi);color:var(--soluk);
+    font-family:inherit;font-size:11px;padding:4px 9px;border-radius:14px;cursor:pointer;
+  }
+  .hiz button.sec{color:var(--altin);border-color:var(--altin)}
+  .uyari-kucuk{font-size:11px;color:var(--soluk);margin-top:10px;line-height:1.5}
+  /* metin */
+  .metin p{font-size:15px;line-height:1.75;margin-bottom:14px}
+  .metin p:last-child{margin-bottom:0}
+  .metin .vurgu{color:var(--altin);font-weight:600}
+  .olaylar{list-style:none}
+  .olaylar li{
+    display:flex;gap:12px;font-size:13px;line-height:1.55;
+    padding:9px 0;border-bottom:1px solid var(--cizgi);
+  }
+  .olaylar li:last-child{border-bottom:none}
+  .olaylar .yil{color:var(--altin);font-weight:700;flex:none;width:74px}
+  .kaynaklar{list-style:none;font-size:12px;line-height:1.6;color:var(--soluk)}
+  .kaynaklar li{padding:7px 0;border-bottom:1px solid var(--cizgi)}
+  .kaynaklar li:last-child{border-bottom:none}
+  .kaynaklar b{color:var(--krem);font-weight:600}
+  .tartisma{
+    background:#3A2E1A;border-radius:10px;padding:13px;margin-top:12px;
+    font-size:12px;line-height:1.6;
+  }
+  .tartisma b{color:var(--altin);display:block;margin-bottom:5px}
+  .geri{
+    display:inline-block;color:var(--altin);text-decoration:none;
+    font-size:13px;font-weight:600;margin-bottom:16px;
+  }
+</style>
+</head>
+<body>
+<div class="sayfa">
+
+  <a class="geri" href="index.html">‹ Önizlemeye dön</a>
+
+  <div class="ustnot">
+    <b>Test içeriği.</b> Bu anlatım iki bağımsız kaynakla yazıldı ve kaynakları
+    aşağıda listeli. Ses, tarayıcının konuşma senteziyle okunuyor — üretilmiş bir
+    ses dosyası değil. Görsel, ölçeksiz <b>temsilî şema</b>; fotoğraf değil.
+  </div>
+
+  <h1>Ankara Kalesi</h1>
+  <div class="altbilgi">Altındağ, Ankara · Selçuklu / Osmanlı katmanı · yürüyüş rotası 1</div>
+  <div class="etiketler">
+    <span class="etiket">kale</span>
+    <span class="etiket gri">39,94167 · 32,86500</span>
+    <span class="etiket gri">yürüyüş 150 m · araç 500 m</span>
+    <span class="etiket gri">2 kaynak · doğrulandı (taslak)</span>
+  </div>
+
+  <!-- GÖRSEL -->
+  <div class="kart">
+    <h2>Görsel anlatım</h2>
+    <div class="gorsel">
+      <svg id="gorsel-svg" viewBox="0 0 720 400" role="img"
+           aria-label="Ankara Kalesi kesit şeması: iç kale, dış kale, burçlar ve kapılar">
+      </svg>
+      <div class="aciklama" id="gorsel-aciklama">Temsilî şema · ölçeksiz</div>
+    </div>
+    <div class="gorsel-secim" id="gorsel-secim">
+      <button data-g="kesit" class="sec">Kesit</button>
+      <button data-g="katman">Tarih katmanları</button>
+      <button data-g="burc">42 burç düzeni</button>
+    </div>
+  </div>
+
+  <!-- SESLİ -->
+  <div class="kart">
+    <h2>Sesli anlatım</h2>
+    <div class="oynatici">
+      <button class="buyuk-dugme" id="oynat" aria-label="Dinle">▶</button>
+      <div class="oynatici-bilgi">
+        <div class="durum" id="durum">Dinlemek için ▶ bas</div>
+        <div class="sure" id="sure">standart anlatım · yaklaşık 2 dk</div>
+        <div class="cubuk"><i id="ilerleme"></i></div>
+      </div>
+      <div class="hiz" id="hiz">
+        <button data-h="0.8">0,8×</button>
+        <button data-h="1" class="sec">1,0×</button>
+        <button data-h="1.25">1,25×</button>
+      </div>
+    </div>
+    <div class="uyari-kucuk" id="tts-notu"></div>
+  </div>
+
+  <!-- YAZILI -->
+  <div class="kart">
+    <h2>Yazılı anlatım</h2>
+    <div class="metin" id="metin">
+      <p>Şu an baktığın surlar, Ankara'nın kent tarihiyle yaşıt. Kalenin ne zaman
+      yapıldığı kesin olarak bilinmiyor; ama Galatlar MÖ 5. yüzyıl başında
+      Ankara'ya yerleştiğinde burada bir kalenin var olduğu biliniyor. Yani
+      önündeki taş, iki bin yıldan uzun süredir aynı tepede duruyor.</p>
+
+      <p>Kale iki parçadan oluşur: tepenin yüksek bölümünü kaplayan
+      <span class="vurgu">iç kale</span> ve çevresini kuşatan
+      <span class="vurgu">dış kale</span>. Dış kale eski Ankara'yı bir yürek gibi
+      sarar. İç kale yaklaşık 43.000 metrekarelik bir alanı kaplar; duvarları
+      14–16 metre yüksekliğinde ve üzerinde çoğu beşgen 42 kule vardır. Dört
+      katlı iç kale kısmen Ankara taşından, kısmen toplama taşlardan örülmüş.
+      İki büyük kapısı var: Dış Kapı ve Hisar Kapısı. Hisar Kapısı üzerinde
+      İlhanlılara ait bir kitabe durur; kuzeybatıda ise Selçuklu onarımını
+      gösteren bir yazıt vardır.</p>
+
+      <p>Kale yerden 110 metre yüksekte. Bu yükseklik, onu hem savunmada hem de
+      şehri görmede avantajlı kılmış. İç surlar 7. yüzyılda Bizanslılar
+      tarafından inşa edilmiş, 9. yüzyılda yeniden onarılmış. 8. ve 9. yüzyıl
+      istilalarında kale hızla onarılsın diye, o sırada yıkıntı hâlinde olan Roma
+      anıtlarının mermer blokları, sütun başlıkları ve su yollarının mermer
+      olukları duvarlara gömülmüş. Bugün duvarlarda gördüğün devşirme taşların
+      bir kısmı bu yüzden Roma'dan.</p>
+
+      <p>Malazgirt'ten iki yıl sonra, 1073'te kale Selçukluların eline geçti.
+      1101'de Haçlılar aldı, 1227'de tekrar Selçuklu hâkimiyetine girdi.
+      I. Alâeddin Keykubad kaleyi yeniden onarttı; 1249'da II. İzzeddin Keykavus
+      yeni ilaveler yaptı. Osmanlı döneminde 1832'de Kavalalı İbrahim Paşa
+      tarafından onarıldı ve dış duvarlar genişletildi.</p>
+
+      <p>Dış kalenin 20'ye yakın kulesi var ve eski Ankara'yı sarar. Dış surlar
+      kuzey-güney doğrultusunda yaklaşık 350 metre, batı-doğu doğrultusunda ise
+      180 metre boyunca uzanır. İç kalenin güneydoğu köşesinde, kalenin en yüksek
+      yeri olan Akkale bulunur. İç kalenin güney ve batı duvarları bir dik açı
+      oluşturur; doğu duvarı tepenin girinti çıkıntılarını izler.</p>
+
+      <p>Bugün kale içinde Osmanlı Ankara'sından kalan çok sayıda ev var.
+      Bunların bir kısmı onarılıp lokanta ve dükkân olarak kullanılıyor. Surların
+      üstündeki seyir terasından Ankara'nın merkezine bakabilirsin.</p>
+    </div>
+  </div>
+
+  <!-- OLAYLAR -->
+  <div class="kart">
+    <h2>Önemli olaylar</h2>
+    <ul class="olaylar">
+      <li><span class="yil">MÖ 5. yy</span><span>Galatların Ankara'ya yerleşmesi sırasında kalenin var olduğu biliniyor.</span></li>
+      <li><span class="yil">MS 217</span><span>Roma İmparatoru Caracalla kalenin surlarını onarttı.</span></li>
+      <li><span class="yil">MS 668</span><span>Bizans İmparatoru II. Justinianos'un dış kaleyi yaptırdığı belirtilir.</span></li>
+      <li><span class="yil">740</span><span>III. Leon kale duvarlarını onardı, iç kale surlarını yükseltti.</span></li>
+      <li><span class="yil">1073</span><span>Kale Selçukluların eline geçti.</span></li>
+      <li><span class="yil">1227</span><span>I. Alâeddin Keykubad kaleyi yeniden onarttı.</span></li>
+      <li><span class="yil">1832</span><span>Kavalalı İbrahim Paşa onarımı; dış duvarlar genişletildi.</span></li>
+    </ul>
+  </div>
+
+  <!-- KAYNAKLAR -->
+  <div class="kart">
+    <h2>Kaynaklar</h2>
+    <ul class="kaynaklar">
+      <li><b>Vikipedi — Ankara Kalesi</b><br>
+        tr.wikipedia.org/wiki/Ankara_Kalesi · erişim 25.12.2026</li>
+      <li><b>T.C. Ankara Valiliği — Ankara Kalesi</b><br>
+        ankara.gov.tr/ankara-kalesi · erişim 25.12.2026</li>
+    </ul>
+    <div class="tartisma">
+      <b>Kaynaklar arasında çelişki</b>
+      Dış kalenin ne zaman yapıldığı tartışmalı. Vikipedi, Bizans İmparatoru
+      II. Justinianos'un dış kaleyi MS 668'de yaptırdığını yazıyor. Ankara
+      Valiliği ise "dış surların ne zaman eklendiği kesin olarak
+      saptanamamıştır" diyor. İki görüş de metinde belirtildi; kesin ifade
+      kullanılmadı.
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ─────────── GÖRSELLER (temsilî, ölçeksiz) ─────────── */
+const GORSELLER = {
+  kesit: {
+    aciklama: 'Temsilî kesit · ölçeksiz',
+    svg: `
+      <defs>
+        <linearGradient id="gokyuzu" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#12233C"/>
+          <stop offset="100%" stop-color="#0B1626"/>
+        </linearGradient>
+        <pattern id="tugla" width="14" height="9" patternUnits="userSpaceOnUse">
+          <rect width="14" height="9" fill="#3A4A66"/>
+          <path d="M0 9 L14 9 M0 4.5 L14 4.5 M7 0 L7 4.5 M0 4.5 L0 9"
+                stroke="#2A3A58" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="720" height="400" fill="url(#gokyuzu)"/>
+      <!-- zemin -->
+      <path d="M0 340 Q180 300 360 320 T720 330 L720 400 L0 400 Z" fill="#0F1E32"/>
+      <!-- dış kale suru (alçak, geniş) -->
+      <path d="M40 320 L40 250 L70 250 L70 235 L100 235 L100 250 L130 250 L130 235
+               L160 235 L160 250 L190 250 L190 235 L220 235 L220 250 L250 250
+               L250 235 L280 235 L280 250 L310 250 L310 235 L340 235 L340 250
+               L370 250 L370 235 L400 235 L400 250 L430 250 L430 235 L460 235
+               L460 250 L490 250 L490 235 L520 235 L520 250 L550 250 L550 235
+               L580 235 L580 250 L610 250 L610 235 L640 235 L640 250 L670 250
+               L670 320 Z"
+            fill="url(#tugla)" stroke="#4A5C7A" stroke-width="1.5"/>
+      <!-- iç kale (yüksek, ortada) -->
+      <path d="M250 320 L250 170 L285 170 L285 145 L320 145 L320 170 L355 170
+               L355 145 L390 145 L390 170 L425 170 L425 145 L460 145 L460 170
+               L470 170 L470 320 Z"
+            fill="url(#tugla)" stroke="#5A6E8E" stroke-width="2"/>
+      <!-- burçlar -->
+      <g fill="#42566F" stroke="#6A80A2" stroke-width="1.5">
+        <polygon points="285,145 302,128 320,145"/>
+        <polygon points="355,145 372,128 390,145"/>
+        <polygon points="425,145 442,128 460,145"/>
+      </g>
+      <!-- kapı -->
+      <path d="M340 320 L340 275 Q355 258 370 275 L370 320 Z" fill="#0B1626" stroke="#6A80A2" stroke-width="1.5"/>
+      <text x="355" y="336" font-size="9" fill="#8A99AD" text-anchor="middle" font-family="sans-serif">Hisar Kapısı</text>
+      <!-- ölçü oku: 110 m -->
+      <line x1="600" y1="330" x2="600" y2="145" stroke="#C9A227" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <circle cx="600" cy="330" r="2.5" fill="#C9A227"/>
+      <circle cx="600" cy="145" r="2.5" fill="#C9A227"/>
+      <text x="612" y="240" font-size="11" fill="#C9A227" font-family="sans-serif">110 m</text>
+      <!-- etiketler -->
+      <text x="355" y="200" font-size="11" fill="#E8EDF5" text-anchor="middle" font-family="sans-serif" font-weight="600">İÇ KALE</text>
+      <text x="355" y="216" font-size="9" fill="#8A99AD" text-anchor="middle" font-family="sans-serif">42 beşgen burç · 14–16 m duvar</text>
+      <text x="120" y="290" font-size="10" fill="#E8EDF5" font-family="sans-serif" font-weight="600">DIŞ KALE</text>
+      <text x="120" y="304" font-size="9" fill="#8A99AD" font-family="sans-serif">eski Ankara'yı kuşatır</text>
+    `
+  },
+  katman: {
+    aciklama: 'Temsilî katman şeması · ölçeksiz',
+    svg: `
+      <rect width="720" height="400" fill="#0B1626"/>
+      <text x="30" y="36" font-size="13" fill="#E8EDF5" font-family="sans-serif" font-weight="700">Aynı tepede üst üste binen katmanlar</text>
+      <g font-family="sans-serif">
+        <!-- Galat -->
+        <rect x="30" y="62" width="660" height="46" rx="8" fill="#1B2C46" stroke="#2A3A58"/>
+        <rect x="30" y="62" width="6" height="46" rx="3" fill="#6A80A2"/>
+        <text x="52" y="82" font-size="12" fill="#E8EDF5" font-weight="600">Galatlar · MÖ 5. yy</text>
+        <text x="52" y="98" font-size="10" fill="#8A99AD">Kalenin var olduğu bilinen en eski dönem</text>
+        <!-- Roma -->
+        <rect x="30" y="118" width="660" height="46" rx="8" fill="#1B2C46" stroke="#2A3A58"/>
+        <rect x="30" y="118" width="6" height="46" rx="3" fill="#C9A227"/>
+        <text x="52" y="138" font-size="12" fill="#E8EDF5" font-weight="600">Roma · MS 217</text>
+        <text x="52" y="154" font-size="10" fill="#8A99AD">Caracalla surları onarttı; devşirme mermer bloklar</text>
+        <!-- Bizans -->
+        <rect x="30" y="174" width="660" height="46" rx="8" fill="#1B2C46" stroke="#2A3A58"/>
+        <rect x="30" y="174" width="6" height="46" rx="3" fill="#7FB3D5"/>
+        <text x="52" y="194" font-size="12" fill="#E8EDF5" font-weight="600">Bizans · 7.–9. yy</text>
+        <text x="52" y="210" font-size="10" fill="#8A99AD">İç surlar inşa edildi, 9. yy'da onarıldı</text>
+        <!-- Selçuklu -->
+        <rect x="30" y="230" width="660" height="46" rx="8" fill="#1B2C46" stroke="#2A3A58"/>
+        <rect x="30" y="230" width="6" height="46" rx="3" fill="#9BC48A"/>
+        <text x="52" y="250" font-size="12" fill="#E8EDF5" font-weight="600">Selçuklu · 1073–1249</text>
+        <text x="52" y="266" font-size="10" fill="#8A99AD">1073 geçiş · 1227 Keykubad onarımı · 1249 ilaveler</text>
+        <!-- Osmanlı -->
+        <rect x="30" y="286" width="660" height="46" rx="8" fill="#1B2C46" stroke="#2A3A58"/>
+        <rect x="30" y="286" width="6" height="46" rx="3" fill="#D9A66B"/>
+        <text x="52" y="306" font-size="12" fill="#E8EDF5" font-weight="600">Osmanlı · 1832</text>
+        <text x="52" y="322" font-size="10" fill="#8A99AD">Kavalalı İbrahim Paşa onarımı; dış duvarlar genişledi</text>
+        <!-- Bugün -->
+        <rect x="30" y="342" width="660" height="34" rx="8" fill="#22334F" stroke="#C9A227"/>
+        <text x="52" y="364" font-size="12" fill="#C9A227" font-weight="700">Bugün · kale içinde Osmanlı evleri, seyir terası</text>
+      </g>
+    `
+  },
+  burc: {
+    aciklama: 'Temsilî burç düzeni · ölçeksiz',
+    svg: `
+      <rect width="720" height="400" fill="#0B1626"/>
+      <text x="30" y="34" font-size="13" fill="#E8EDF5" font-family="sans-serif" font-weight="700">42 beşgen burç · 15–20 m aralıkla</text>
+      <text x="30" y="52" font-size="10" fill="#8A99AD" font-family="sans-serif">Şema: iç kale çevresi · gerçek ölçek ve konum değil</text>
+      <g id="burc-grup"></g>
+      <text x="360" y="382" font-size="10" fill="#8A99AD" font-family="sans-serif" text-anchor="middle">her nokta bir burç · toplam 42</text>
+    `
+  }
+};
+
+function cizGorsel(anahtar){
+  const g = GORSELLER[anahtar];
+  const svg = document.getElementById('gorsel-svg');
+  svg.innerHTML = g.svg;
+  document.getElementById('gorsel-aciklama').textContent = g.aciklama;
+  if (anahtar === 'burc') burcCiz();
+}
+
+function burcCiz(){
+  const grup = document.getElementById('burc-grup');
+  if (!grup) return;
+  const cx = 360, cy = 218, rx = 250, ry = 128;
+  let s = '';
+  // iç kale gövdesi
+  s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#16263D"
+        stroke="#2A3A58" stroke-width="2"/>`;
+  for (let i = 0; i < 42; i++){
+    const a = (i / 42) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + Math.cos(a) * rx;
+    const y = cy + Math.sin(a) * ry;
+    const a2 = a + Math.PI / 2;
+    const boy = 9;
+    const p1 = [x + Math.cos(a2) * boy, y + Math.sin(a2) * boy];
+    const p2 = [x + Math.cos(a2) * -boy, y + Math.sin(a2) * -boy];
+    const p3 = [x + Math.cos(a) * 11, y + Math.sin(a) * 11];
+    s += `<polygon points="${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)} ${p3[0].toFixed(1)},${p3[1].toFixed(1)}"
+          fill="#42566F" stroke="#C9A227" stroke-width="0.9"/>`;
+  }
+  s += `<text x="${cx}" y="${cy - 6}" font-size="12" fill="#E8EDF5"
+        text-anchor="middle" font-family="sans-serif" font-weight="600">İÇ KALE</text>`;
+  s += `<text x="${cx}" y="${cy + 12}" font-size="10" fill="#8A99AD"
+        text-anchor="middle" font-family="sans-serif">~43.000 m²</text>`;
+  grup.innerHTML = s;
+}
+
+document.querySelectorAll('#gorsel-secim button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#gorsel-secim button').forEach(x => x.classList.remove('sec'));
+    b.classList.add('sec');
+    cizGorsel(b.dataset.g);
+  };
+});
+cizGorsel('kesit');
+
+/* ─────────── SESLİ ANLATIM (tarayıcı konuşma sentezi) ─────────── */
+const metinParcalari = Array.from(document.querySelectorAll('#metin p'))
+  .map(p => p.textContent.replace(/\s+/g, ' ').trim());
+
+const oynatDugme = document.getElementById('oynat');
+const durumEl = document.getElementById('durum');
+const sureEl = document.getElementById('sure');
+const ilerlemeEl = document.getElementById('ilerleme');
+const ttsNotu = document.getElementById('tts-notu');
+
+let hiz = 1;
+let konusuyor = false;
+let duraklatildi = false;
+let parcaIndeks = 0;
+let destekliyor = 'speechSynthesis' in window;
+
+if (!destekliyor){
+  oynatDugme.disabled = true;
+  durumEl.textContent = 'Bu tarayıcı konuşma sentezini desteklemiyor';
+  ttsNotu.textContent = 'Sesli anlatım için Chrome, Edge veya Safari kullan.';
+} else {
+  const sesler = () => window.speechSynthesis.getVoices();
+  const turkceSes = () => sesler().find(s => s.lang && s.lang.toLowerCase().startsWith('tr'));
+
+  const sesDurumuYaz = () => {
+    const v = turkceSes();
+    ttsNotu.textContent = v
+      ? `Tarayıcı sesi: ${v.name} (${v.lang}). Üretilmiş ses dosyası değil; `
+        + `cihazın kendi konuşma sentezi okuyor.`
+      : 'Cihazda Türkçe konuşma sesi bulunamadı; okuma başka bir aksanla '
+        + 'yapılabilir. Üretilmiş ses dosyası değil.';
+  };
+  sesDurumuYaz();
+  if (window.speechSynthesis.onvoiceschanged !== undefined){
+    window.speechSynthesis.onvoiceschanged = sesDurumuYaz;
+  }
+
+  function parcaOku(i){
+    if (i >= metinParcalari.length){
+      konusuyor = false;
+      duraklatildi = false;
+      parcaIndeks = 0;
+      oynatDugme.textContent = '▶';
+      durumEl.textContent = 'Bitti · tekrar dinlemek için ▶';
+      ilerlemeEl.style.width = '100%';
+      return;
+    }
+    parcaIndeks = i;
+    const soyle = new SpeechSynthesisUtterance(metinParcalari[i]);
+    soyle.lang = 'tr-TR';
+    soyle.rate = hiz;
+    soyle.pitch = 1;
+    const v = turkceSes();
+    if (v) soyle.voice = v;
+    soyle.onstart = () => {
+      durumEl.textContent = `Okunuyor · paragraf ${i + 1} / ${metinParcalari.length}`;
+      ilerlemeEl.style.width = ((i) / metinParcalari.length * 100).toFixed(1) + '%';
+    };
+    soyle.onend = () => {
+      ilerlemeEl.style.width = ((i + 1) / metinParcalari.length * 100).toFixed(1) + '%';
+      parcaOku(i + 1);
+    };
+    soyle.onerror = (e) => {
+      konusuyor = false;
+      oynatDugme.textContent = '▶';
+      durumEl.textContent = 'Okuma durdu: ' + (e.error || 'bilinmeyen hata');
+    };
+    window.speechSynthesis.speak(soyle);
+  }
+
+  oynatDugme.onclick = () => {
+    if (!konusuyor){
+      window.speechSynthesis.cancel();
+      konusuyor = true;
+      duraklatildi = false;
+      oynatDugme.textContent = '❚❚';
+      parcaOku(0);
+      return;
+    }
+    if (!duraklatildi){
+      window.speechSynthesis.pause();
+      duraklatildi = true;
+      oynatDugme.textContent = '▶';
+      durumEl.textContent = 'Duraklatıldı';
+    } else {
+      window.speechSynthesis.resume();
+      duraklatildi = false;
+      oynatDugme.textContent = '❚❚';
+      durumEl.textContent = `Okunuyor · paragraf ${parcaIndeks + 1} / ${metinParcalari.length}`;
+    }
+  };
+
+  document.querySelectorAll('#hiz button').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('#hiz button').forEach(x => x.classList.remove('sec'));
+      b.classList.add('sec');
+      hiz = parseFloat(b.dataset.h);
+      if (konusuyor){
+        window.speechSynthesis.cancel();
+        parcaOku(parcaIndeks);
+      }
+    };
+  });
+
+  window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+}
+
+/* kelime sayısı ve tahmini süre */
+const toplamKelime = metinParcalari.join(' ').split(/\s+/).length;
+sureEl.textContent = `${toplamKelime} kelime · dakikada ~140 kelime → yaklaşık `
+  + `${Math.round(toplamKelime / 140 * 10) / 10} dk`;
+</script>
+</body>
+</html>
