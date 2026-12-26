@@ -108,3 +108,32 @@ tutulduğu için eşleme gerekmez.
 6. "Kapat" takibi durdurur ve bekleyen bildirimleri temizler.
 
 Konum geçmişi tutulmaz: yalnız son bildirilen noktanın kimliği ve zamanı saklanır.
+
+## Android derlemesi (26.12.2026)
+
+Android SDK `C:/Android/sdk` altında kurulu: platform-tools, platforms;android-36,
+build-tools;36.1.0, ndk;28.2.13676358, cmake;3.22.1. `flutter doctor` Android araç
+zincirini `[√]` görüyor.
+
+```
+export JAVA_HOME="C:/Users/Kıvanç/tools/jdk-17.0.21.1+2"
+export ANDROID_HOME="C:/Android/sdk"
+"C:/Users/Kıvanç/tools/fl" build apk --debug
+```
+
+Çıktı: `build/app/outputs/flutter-apk/app-debug.apk`
+(`com.ilikehistory.app`, versionName 0.1.0, minSdk 24, targetSdk 36).
+
+Derleme için yapılan üç yerel yama:
+
+1. `android/gradle.properties` → `android.overridePathCheck=true`. Proje yolu
+   `C:/Users/Kıvanç/...` Türkçe karakter içerdiği için Gradle varsayılan olarak duruyor.
+2. `C:/flutter/bin/flutter.bat` → `PowerShell.exe` doğrudan kullanılıyor. PATH'teki
+   sahte `pwsh` shim'i yüzünden "Unable to determine engine version" alınıyordu.
+   Yedek: `flutter.bat.yedek`.
+3. `C:/flutter/bin/internal/update_engine_version.ps1` → `engine.version` dosyası
+   varsa okunuyor (`git ls-files` yerine `Test-Path`). Yedek:
+   `update_engine_version.ps1.yedek`.
+
+`android/app/build.gradle.kts` içinde `isCoreLibraryDesugaringEnabled = true` ve
+`desugar_jdk_libs:2.1.5` eklendi; `flutter_local_notifications` bunu istiyor.
