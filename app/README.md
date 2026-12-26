@@ -165,3 +165,35 @@ durumunda kaldı.
 açılmalı (ASUS P8P67 LE → Advanced → CPU Configuration), sonra yönetici olarak
 Android Emulator hypervisor driver (AEHD) kurulmalı veya Windows Hypervisor
 Platform açılmalı. İkisi de bu oturumda yapılmadı.
+
+## Emülatörde çalıştırma (26.12.2026 — çözüldü)
+
+VT-x BIOS'ta açıldı ve makine yeniden başlatıldı. Artık:
+
+```
+emulator -accel-check  ->  WHPX(10.0.19045) is installed and usable.
+systeminfo             ->  A hypervisor has been detected.
+```
+
+Çalışan komutlar:
+
+```
+export ANDROID_HOME="C:/Android/sdk"
+export ANDROID_AVD_HOME="C:/Users/Kıvanç/.android/avd"
+cd "C:/Android/sdk/emulator"
+./emulator.exe -avd ilikehistory_api36 -no-snapshot -no-audio -gpu swiftshader_indirect -no-boot-anim
+
+"C:/Android/sdk/platform-tools/adb.exe" install -r ilikehistory-0.1.0-debug.apk
+"C:/Android/sdk/platform-tools/adb.exe" shell am start -n com.ilikehistory.app/.MainActivity
+"C:/Android/sdk/platform-tools/adb.exe" exec-out screencap -p > ekran.png
+```
+
+Doğrulandı: kurulum `Success`, odak `com.ilikehistory.app/.MainActivity`,
+ekranda "Yakındaki noktalar — 15 nokta" listesi (Ankara Kalesi 0 m, Ahi Elvan
+Camii 161 m, Roma Tiyatrosu 383 m ...), üstte "Konum kapalı" uyarısı ve
+"Aç" düğmesi, altta üç sekme (Yakınımda / Harita / Hakkında).
+
+Not: soğuk açılışta sistem "Pixel Launcher isn't responding" ve "System UI
+isn't responding" ANR pencereleri çıktı (yazılım GPU + ilk önyükleme). Bunlar
+uygulamadan değil, emülatörün kendi kabuğundan; `settings put global
+hide_error_dialogs 1` ile kapatıldı.
