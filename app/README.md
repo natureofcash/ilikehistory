@@ -137,3 +137,31 @@ Derleme için yapılan üç yerel yama:
 
 `android/app/build.gradle.kts` içinde `isCoreLibraryDesugaringEnabled = true` ve
 `desugar_jdk_libs:2.1.5` eklendi; `flutter_local_notifications` bunu istiyor.
+
+## Emülatör (26.12.2026)
+
+Kuruldu: `emulator` 37.3.10, `system-images;android-36;google_apis;x86_64`,
+AVD `ilikehistory_api36` (Pixel 6, Android 16 "Baklava").
+
+**Açılmıyor.** Bu makinede donanım sanallaştırması kapalı:
+
+```
+systeminfo → Hyper-V Requirements:
+  VM Monitor Mode Extensions: Yes
+  Virtualization Enabled In Firmware: No      <-- sorun burada
+```
+
+`Win32_Processor.VirtualizationFirmwareEnabled` = False (Intel Core i5-2310).
+Emülatörün kendi çıktısı: "x86_64 emulation currently requires hardware
+acceleration! CPU acceleration status: Android Emulator hypervisor driver is
+not installed on this machine".
+
+Yazılım emülasyonu (`-accel off`, `ANDROID_I_WANT_MY_TCG=yes`) denendi:
+`-gpu swiftshader_indirect` ile SEGV (exit 139), `-gpu off` ile qemu süreci
+0,58 sn CPU'da takılı kaldı, önyükleme ilerlemedi. cihaz `emulator-5554 offline`
+durumunda kaldı.
+
+Çözüm kullanıcı tarafında: BIOS'ta Intel Virtualization Technology (VT-x)
+açılmalı (ASUS P8P67 LE → Advanced → CPU Configuration), sonra yönetici olarak
+Android Emulator hypervisor driver (AEHD) kurulmalı veya Windows Hypervisor
+Platform açılmalı. İkisi de bu oturumda yapılmadı.
