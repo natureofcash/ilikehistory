@@ -88,26 +88,11 @@ cihazda denenmediyse işaretlenmez.
 
 ---
 
-## İçerik üretim hedefleri (Ankara pilotu)
+## Not
 
-Bunlar mevcut kayıt sayıları değil, ilk içerik üretim hedefleridir.
+İçerik üretim hedefleri (sayılar) ve şehir genişlemesi bu listede **dikkate alınmıyor**
+(kullanıcı kararı 27.12.2026). Liste yalnız 43 maddelik teknik kontrol listesidir.
 
-| İçerik türü | İlk hedef | Bugün | Fark |
-|---|---|---|---|
-| Doğrulanmış tarihî nokta | 100 | 0 | 100 |
-| Sesli anlatım | 50 | 0 | 50 |
-| Tarihî kişi kaydı | 30 | 0 | 30 |
-| Ziyaret ve olay kaydı | 50 | 0 | 50 |
-| Eski-yeni fotoğraf eşleştirmesi | 25 | 0 | 25 |
-| Mimari dönüşüm kaydı | 20 | 0 | 20 |
-| İlk AR deneyimi | 3-5 | 0 | 3-5 |
-
-**Not:** "Doğrulanmış tarihî nokta" hedefi 0'da, çünkü elimizdeki 150 noktanın hepsi
-`kaynak_dogrulanmali` durumunda. OSM varlığı doğrular, tarihî iddiayı doğrulamaz.
-100 hedefine ulaşmak için her noktaya iki bağımsız kaynak ve editoryal onay gerekiyor.
-
-## Şehir genişlemesi
-
-Ankara pilotu başarılı olduğunda: **İstanbul, İzmir, Bursa, Konya** ve diğer şehirler.
-Şehir başına gereken: sınır kutusu, OSM turu, kaynak kurum listesi, editoryal kapasite.
-Kod tarafında şehir eklemek `nokta.sehir` alanına yazmakla sınırlı; asıl iş içerikte.
+Tek istisna: "Doğrulanmış tarihî nokta" maddesi B ve C bölümlerinde zaten geçiyor;
+elimizdeki 150 noktanın hepsi `kaynak_dogrulanmali` durumunda, çünkü OSM varlığı
+doğrular, tarihî iddiayı doğrulamaz.
