@@ -35,7 +35,7 @@ olan önce, (c) geri dönüşü olmayan karar en sona.
 |---|---|---|---|---|
 | 1 | APK'yı emülatörde görsel doğrulama | 1 saat | Kaydırıcı + YouTube kartı ekran görüntüsü | — |
 | 2 | README + LICENSE + katkı kuralları | 2 saat | Depo başkasına açılabilir hâle gelir | — |
-| 3 | Veri katmanı inceleme raporu | 1 gün | Eksik alan listesi, JSON→SQL geçiş adımları | — |
+| 3 | Veri katmanı inceleme raporu | 1 gün | Eksik alan listesi, JSON→SQL geçiş adımları — `docs/veri-katmani-inceleme-20261227.md` | — |
 | 4 | `db/sema.sql` — PostGIS şeması | 2 gün | Çalışan şema, GIST indeksi, `EXPLAIN` kanıtı | 3 |
 | 5 | `db/tohum.sql` — 150 noktayı aktarma | 1 gün | `nokta` tablosunda 150 satır | 4 |
 | 6 | FastAPI iskeleti + 3 uç nokta | 3 gün | `/noktalar`, `/noktalar/{slug}`, `/yakin` | 5 |
