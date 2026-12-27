@@ -4,6 +4,7 @@
 noktalar.json -> db/tohum.sql
 
 150 noktayi PostGIS semasina aktarilabilir SQL'e cevirir.
+Nokta kayitlarinin yaninda her nokta icin bir Turkce `icerik` satiri yazar.
 Cikti tek islemde calisir; tekrar calistirilirsa once temizler (TRUNCATE).
 
 Kullanim:
@@ -52,6 +53,25 @@ def main():
             )
         )
 
+    # ── Icerik satirlari ──────────────────────────────────────────
+    # ozet/aciklama JSON'da henuz yazilmadi (hepsi null). Bos metin yerine
+    # durust bir yer tutucu yazilir ve kayit 'taslak' kalir: yayina cikmaz,
+    # API'de de dogrulama='kaynak_dogrulanmali' olarak gorunur.
+    icerik_satirlari = []
+    yer_tutucu = "[Anlatım henüz yazılmadı — kaynak doğrulanmalı]"
+    for n in noktalar:
+        ozet = n.get("ozet")
+        aciklama = n.get("aciklama") or yer_tutucu
+        icerik_satirlari.append(
+            "  ((SELECT id FROM nokta WHERE slug = {slug}), 'tr', {baslik}, "
+            "{ozet}, {aciklama}, 'taslak', NULL, NULL)".format(
+                slug=kac(n["id"]),
+                baslik=kac(n["ad"]),
+                ozet=kac(ozet),
+                aciklama=kac(aciklama),
+            )
+        )
+
     with open(CIKTI, "w", encoding="utf-8", newline="\n") as f:
         f.write("-- I Like History — tohum verisi\n")
         f.write("-- Kaynak: app/assets/data/noktalar.json (surum %s)\n" % veri.get("surum"))
@@ -65,9 +85,16 @@ def main():
         )
         f.write(",\n".join(satirlar))
         f.write("\nON CONFLICT (slug) DO NOTHING;\n\n")
+        f.write(
+            "INSERT INTO icerik (nokta_id, dil, baslik, ozet, aciklama, "
+            "yayin_durumu, dogrulayan, dogrulama_at) VALUES\n"
+        )
+        f.write(",\n".join(icerik_satirlari))
+        f.write("\nON CONFLICT (nokta_id, dil) DO NOTHING;\n\n")
         f.write("COMMIT;\n")
 
     print("nokta  : %d" % len(noktalar))
+    print("icerik : %d" % len(icerik_satirlari))
     print("cikti  : %s" % CIKTI)
 
 
