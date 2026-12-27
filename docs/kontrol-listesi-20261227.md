@@ -46,7 +46,7 @@ cihazda denenmediyse işaretlenmez.
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
-| D1 | Sesli anlatım oynatıcı | 🟡 | `lib/bilesenler/ses_karti.dart`, `just_audio ^0.9.39`; oynatıcı var ama ses adresi modelde yok, kart kapalı — commit `ae5d491`. Sesli rehber **tamamlanmadı** |
+| D1 | Sesli anlatım oynatıcı | 🟡 | `lib/bilesenler/ses_karti.dart`, `just_audio ^0.9.39`; `Medya.tur='ses'` ve `dogrulama` modelde tanındı, `Nokta.sesliAnlatim` yalnız `onaylandi` kaydı veriyor, onaysız ses oynatılmıyor — `flutter test` 43/43. Onaylı ses dosyası henüz yok. Sesli rehber **tamamlanmadı** |
 | D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `lib/bilesenler/medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans — commit `a6ee093`. Geçmiş-bugün karşılaştırması **değil** (E3) |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği var; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | commit `0d04552` — 0,5/1/5/25/100 km kaydırıcı |

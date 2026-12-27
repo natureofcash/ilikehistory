@@ -23,8 +23,17 @@ class _SesKartiState extends State<SesKarti> {
   bool _yukleniyor = false;
   String? _hata;
 
-  /// Ses dosyası adresi. Model'de henüz alan yok; eklendiğinde burası okunur.
-  String? get _adres => null;
+  /// Ses dosyası adresi: onaylanmış ilk `ses` kaydı; yoksa null.
+  String? get _adres => widget.nokta.sesliAnlatim?.dosyaYolu;
+
+  /// Onay bekleyen ya da reddedilen ses var mı — kartın neden kapalı olduğunu
+  /// yazmak için.
+  Medya? get _bekleyenSes {
+    for (final m in widget.nokta.medya) {
+      if (m.tur == 'ses' && m.dosyaYolu.isNotEmpty && !m.oynatilabilirSes) return m;
+    }
+    return null;
+  }
 
   @override
   void dispose() {
@@ -91,8 +100,11 @@ class _SesKartiState extends State<SesKarti> {
             Text(
               varMi
                   ? 'Tek kaynak metinden üretilmiş ses. Okuma hızı pilotta 1,0×.'
-                  : 'Pilot yalnız Türkçe ve standart anlatım (2–3 dk). '
-                      'Ses dosyası içerik doğrulandıktan sonra eklenir.',
+                  : (_bekleyenSes != null
+                      ? 'Ses kaydı var, doğrulama bekliyor (${_bekleyenSes!.dogrulama}). '
+                          'Onaylanınca bu kart oynatılabilir olur.'
+                      : 'Pilot yalnız Türkçe ve standart anlatım (2–3 dk). '
+                          'Ses dosyası içerik doğrulandıktan sonra eklenir.'),
               style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
             ),
             if (_hata != null) ...[

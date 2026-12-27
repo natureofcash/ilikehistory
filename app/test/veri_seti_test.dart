@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 8', () async {
+  test('veri seti 150 nokta ve surum 9', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 8);
+    expect(veri['surum'], 9);
     expect(noktalar.length, 150);
   });
 
@@ -129,17 +129,55 @@ void main() {
     }
   });
 
-  test('medya künyesi 75 noktada ve 106 satır', () {
+  test('medya künyesi 75 noktada ve 107 satır', () {
     final medyali = noktalar.where((n) => n.medya.isNotEmpty).toList();
     expect(medyali.length, 75);
     final satir = noktalar.fold<int>(0, (t, n) => t + n.medya.length);
-    expect(satir, 106);
+    expect(satir, 107);
     for (final n in medyali) {
       for (final m in n.medya) {
+        if (m.tur != 'foto') continue;
         expect(m.fotograf, isTrue, reason: n.ad);
         expect(m.lisans.isNotEmpty, isTrue, reason: n.ad);
         expect(m.lisansUrl, isNotNull, reason: n.ad);
       }
     }
+  });
+
+  test('ses kaydi modelde taniniyor, onaylanmadan oynatilmiyor', () {
+    var sesli = 0;
+    for (final n in noktalar) {
+      for (final m in n.medya) {
+        if (m.tur != 'ses') continue;
+        sesli++;
+        expect(m.dosyaYolu.isNotEmpty, isTrue,
+            reason: '${n.ad}: ses adresi bos');
+        expect(m.dogrulama, isNotEmpty,
+            reason: '${n.ad}: ses dogrulama alani bos');
+        if (m.dogrulama != 'onaylandi') {
+          expect(m.oynatilabilirSes, isFalse,
+              reason: '${n.ad}: onaylanmamis ses oynatilabilir gorunuyor');
+        }
+      }
+      if (!n.medya.any((m) => m.oynatilabilirSes)) {
+        expect(n.sesliAnlatim, isNull, reason: '${n.ad}: sesliAnlatim dolu');
+      }
+    }
+    expect(sesli, 1);
+  });
+
+  test('her medya satirinda dogrulama alani kapali kumeden', () {
+    var satir = 0;
+    for (final n in noktalar) {
+      for (final m in n.medya) {
+        satir++;
+        expect(
+          ['bekliyor', 'onaylandi', 'reddedildi'].contains(m.dogrulama),
+          isTrue,
+          reason: '${n.ad}: gecersiz dogrulama "${m.dogrulama}"',
+        );
+      }
+    }
+    expect(satir, 107);
   });
 }

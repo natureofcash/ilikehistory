@@ -26,6 +26,14 @@ class Nokta {
   /// Foto, ses, video, belge ve AR kayıtları; lisans künyesiyle.
   final List<Medya> medya;
 
+  /// Dinlenebilir sesli anlatım: onaylanmış ilk `ses` kaydı; yoksa null.
+  Medya? get sesliAnlatim {
+    for (final m in medya) {
+      if (m.oynatilabilirSes) return m;
+    }
+    return null;
+  }
+
   const Nokta({
     required this.id,
     required this.ad,
@@ -122,6 +130,9 @@ class Kaynak {
 /// Lisans kapalı kümedir; künye olmadan fotoğraf gösterilmez.
 class Medya {
   final String tur;
+
+  /// `bekliyor` | `onaylandi` | `reddedildi` — C2 doğrulama kuyruğu.
+  final String dogrulama;
   final String dosyaYolu;
   final String lisans;
   final String? lisansSurum;
@@ -135,6 +146,7 @@ class Medya {
     required this.dosyaYolu,
     required this.lisans,
     required this.lisansMetni,
+    this.dogrulama = 'bekliyor',
     this.lisansSurum,
     this.lisansUrl,
     this.kaynakUrl,
@@ -145,6 +157,7 @@ class Medya {
         tur: (j['tur'] as String?) ?? 'foto',
         dosyaYolu: (j['dosya_yolu'] as String?) ?? '',
         lisans: (j['lisans'] as String?) ?? 'bilinmiyor',
+        dogrulama: (j['dogrulama'] as String?) ?? 'bekliyor',
         lisansSurum: j['lisans_surum'] as String?,
         lisansMetni: (j['lisans_metni'] as String?) ?? '',
         lisansUrl: j['lisans_url'] as String?,
@@ -153,6 +166,15 @@ class Medya {
       );
 
   bool get fotograf => tur == 'foto' && dosyaYolu.startsWith('http');
+
+  /// Oynatılabilir ses: tür `ses`, adres dolu, doğrulama `onaylandi`.
+  ///
+  /// Onaylanmamış ses çalınmaz: `bekliyor` ya da `reddedildi` satır oynatıcıya
+  /// hiç gitmez.
+  bool get oynatilabilirSes =>
+      tur == 'ses' &&
+      dosyaYolu.isNotEmpty &&
+      dogrulama == 'onaylandi';
 
   /// Künyede görünen tek satır: sanatçı · lisans.
   String get kunye =>

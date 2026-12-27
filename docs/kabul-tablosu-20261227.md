@@ -10,7 +10,7 @@ denenmediyse 🟡 ya da ⬜ kalır.
 
 Özet: **18 ✅ · 3 🟡 · 23 ⬜ · 0 ⛔**
 
-Testler: `flutter test` **35/35** · `pytest` **84/84** · release APK üretildi (49,5 MB).
+Testler: `flutter test` **43/43** · `pytest` **84/84** · release APK üretildi (49,5 MB).
 
 ---
 
@@ -52,7 +52,7 @@ Testler: `flutter test` **35/35** · `pytest` **84/84** · release APK üretildi
 
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
-| D1 | Sesli anlatım oynatıcı | 🟡 | `ses_karti.dart` + `just_audio` var; ses adresi modelde yok, kart kapalı. **Sesli rehber tamamlanmadı** |
+| D1 | Sesli anlatım oynatıcı | 🟡 | `ses_karti.dart` + `just_audio`; `Medya.tur='ses'` ve `dogrulama` modelde tanındı, `Nokta.sesliAnlatim` onaylı kaydı veriyor, onaysız ses oynatılmıyor (`flutter test` 43/43). **Onaylı ses dosyası henüz yok** — sesli rehber tamamlanmadı |
 | D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans. **Geçmiş-bugün karşılaştırması değil** (E3) |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | 0,5/1/5/25/100 km kaydırıcı — commit `0d04552` |
