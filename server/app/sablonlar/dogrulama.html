@@ -1,0 +1,120 @@
+{% extends "taban.html" %}
+{% block icerik %}
+{% if mesaj %}<div class="bildirim">{{ mesaj }}</div>{% endif %}
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+
+<div class="ust">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="/yonetim/dogrulama?durum=bekliyor"><button type="button" class="{{ 'tikli' if durum == 'bekliyor' else 'ikincil' }}">Bekleyen {{ sayilar.medya.bekliyor + sayilar.kaynak.bekliyor }}</button></a>
+    <a href="/yonetim/dogrulama?durum=onaylandi"><button type="button" class="{{ 'tikli' if durum == 'onaylandi' else 'ikincil' }}">Onaylı {{ sayilar.medya.onaylandi + sayilar.kaynak.onaylandi }}</button></a>
+    <a href="/yonetim/dogrulama?durum=reddedildi"><button type="button" class="{{ 'tikli' if durum == 'reddedildi' else 'ikincil' }}">Red {{ sayilar.medya.reddedildi + sayilar.kaynak.reddedildi }}</button></a>
+    <a href="/yonetim/dogrulama"><button type="button" class="{{ 'tikli' if not durum else 'ikincil' }}">Hepsi {{ sayilar.medya.toplam + sayilar.kaynak.toplam }}</button></a>
+  </div>
+  <form method="get" action="/yonetim/dogrulama">
+    {% if durum %}<input type="hidden" name="durum" value="{{ durum }}">{% endif %}
+    <input type="search" name="arama" value="{{ arama or '' }}" placeholder="Nokta, kurum veya başlık ara">
+    <button type="submit">Ara</button>
+  </form>
+</div>
+
+<div class="kart" style="margin-bottom:18px">
+  <div style="padding:12px 14px;border-bottom:1px solid var(--cizgi);font-size:12px;color:var(--soluk)">
+    <strong style="color:var(--lacivert)">Fotoğraf künyeleri</strong> —
+    {{ sayilar.medya.toplam }} satır · {{ sayilar.medya.bekliyor }} bekliyor ·
+    {{ sayilar.medya.onaylandi }} onaylı · {{ sayilar.medya.reddedildi }} red
+  </div>
+  {% if medya %}
+  <table>
+    <thead>
+      <tr><th>Nokta</th><th>Fotoğraf</th><th>Lisans</th><th>Sanatçı</th><th>Durum</th><th>İşlem</th></tr>
+    </thead>
+    <tbody>
+    {% for m in medya %}
+      <tr>
+        <td><a href="/yonetim/nokta/{{ m.nokta_slug }}">{{ m.nokta_ad }}</a></td>
+        <td><a href="{{ m.dosya_yolu }}" target="_blank" rel="noopener" style="font-size:12px">görseli aç ↗</a></td>
+        <td>
+          <span class="etiket">{{ m.lisans }}</span>
+          {% if m.lisans_surum %}<span style="font-size:11px;color:var(--soluk)">{{ m.lisans_surum }}</span>{% endif %}
+        </td>
+        <td style="font-size:12px">{{ m.yukleyen or '—' }}</td>
+        <td>
+          <span class="etiket {{ m.dogrulama }}">{{ m.dogrulama }}</span>
+          {% if m.dogrulayan %}<div style="font-size:11px;color:var(--soluk)">{{ m.dogrulayan }}</div>{% endif %}
+          {% if m.red_gerekcesi %}<div style="font-size:11px;color:#8f2f28">{{ m.red_gerekcesi }}</div>{% endif %}
+        </td>
+        <td>
+          <form method="post" action="/yonetim/dogrulama/medya/{{ m.id }}" style="display:flex;gap:5px;flex-wrap:wrap">
+            <input type="hidden" name="donus" value="{{ donus }}">
+            <input type="text" name="dogrulayan" value="{{ varsayilan_dogrulayan }}" placeholder="doğrulayan" style="min-width:0;width:88px;padding:5px 7px;font-size:12px">
+            <input type="text" name="gerekce" placeholder="ret gerekçesi" style="min-width:0;width:110px;padding:5px 7px;font-size:12px">
+            <button type="submit" name="durum" value="onaylandi" style="padding:5px 9px;font-size:12px">Onayla</button>
+            <button type="submit" name="durum" value="reddedildi" class="ikincil" style="padding:5px 9px;font-size:12px">Reddet</button>
+            {% if m.dogrulama != 'bekliyor' %}
+            <button type="submit" name="durum" value="bekliyor" class="ikincil" style="padding:5px 9px;font-size:12px">Geri al</button>
+            {% endif %}
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="bos">Bu süzgeçle fotoğraf künyesi yok.</div>
+  {% endif %}
+</div>
+
+<div class="kart">
+  <div style="padding:12px 14px;border-bottom:1px solid var(--cizgi);font-size:12px;color:var(--soluk)">
+    <strong style="color:var(--lacivert)">Kaynak künyeleri</strong> —
+    {{ sayilar.kaynak.toplam }} satır · {{ sayilar.kaynak.bekliyor }} bekliyor ·
+    {{ sayilar.kaynak.onaylandi }} onaylı · {{ sayilar.kaynak.reddedildi }} red
+  </div>
+  {% if kaynaklar %}
+  <table>
+    <thead>
+      <tr><th>Nokta</th><th>Kurum</th><th>Başlık</th><th>Yıl</th><th>Durum</th><th>İşlem</th></tr>
+    </thead>
+    <tbody>
+    {% for k in kaynaklar %}
+      <tr>
+        <td><a href="/yonetim/nokta/{{ k.nokta_slug }}">{{ k.nokta_ad }}</a></td>
+        <td style="font-size:12px">{{ k.kurum }}</td>
+        <td style="font-size:12px">
+          {% if k.url %}<a href="{{ k.url }}" target="_blank" rel="noopener">{{ k.baslik }} ↗</a>
+          {% else %}{{ k.baslik }}{% endif %}
+          {% if k.sayfa %}<div style="color:var(--soluk)">s. {{ k.sayfa }}</div>{% endif %}
+        </td>
+        <td style="font-size:12px">{{ k.yil or '—' }}</td>
+        <td>
+          <span class="etiket {{ k.dogrulama }}">{{ k.dogrulama }}</span>
+          {% if k.dogrulayan %}<div style="font-size:11px;color:var(--soluk)">{{ k.dogrulayan }}</div>{% endif %}
+          {% if k.red_gerekcesi %}<div style="font-size:11px;color:#8f2f28">{{ k.red_gerekcesi }}</div>{% endif %}
+        </td>
+        <td>
+          <form method="post" action="/yonetim/dogrulama/kaynak/{{ k.id }}" style="display:flex;gap:5px;flex-wrap:wrap">
+            <input type="hidden" name="donus" value="{{ donus }}">
+            <input type="text" name="dogrulayan" value="{{ varsayilan_dogrulayan }}" placeholder="doğrulayan" style="min-width:0;width:88px;padding:5px 7px;font-size:12px">
+            <input type="text" name="gerekce" placeholder="ret gerekçesi" style="min-width:0;width:110px;padding:5px 7px;font-size:12px">
+            <button type="submit" name="durum" value="onaylandi" style="padding:5px 9px;font-size:12px">Onayla</button>
+            <button type="submit" name="durum" value="reddedildi" class="ikincil" style="padding:5px 9px;font-size:12px">Reddet</button>
+            {% if k.dogrulama != 'bekliyor' %}
+            <button type="submit" name="durum" value="bekliyor" class="ikincil" style="padding:5px 9px;font-size:12px">Geri al</button>
+            {% endif %}
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="bos">Bu süzgeçle kaynak künyesi yok.</div>
+  {% endif %}
+</div>
+
+<div class="sayfa">
+  {% if onceki_var %}<a href="{{ onceki_adres }}"><button type="button" class="ikincil">← Önceki</button></a>{% endif %}
+  {% if sonraki_var %}<a href="{{ sonraki_adres }}"><button type="button" class="ikincil">Sonraki →</button></a>{% endif %}
+  <span>{{ aralik }}</span>
+</div>
+{% endblock %}

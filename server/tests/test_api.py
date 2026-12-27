@@ -491,3 +491,193 @@ def test_medya_lisans_url_zorunlu(istemci):
             raise AssertionError("kısıt kabul etti")
         except psycopg.errors.CheckViolation:
             bag.rollback()
+
+
+# ── C2: Kaynak ve medya doğrulama ─────────────────────────────
+
+
+def _ilk_medya() -> str:
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek("SELECT id::text AS id FROM medya ORDER BY olusturma_at LIMIT 1")
+    return satir["id"]
+
+
+def _ilk_kaynak() -> str:
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek("SELECT id::text AS id FROM kaynak ORDER BY olusturma_at LIMIT 1")
+    return satir["id"]
+
+
+def _medya_durumu(medya_id: str) -> tuple[str, str | None, str | None]:
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT dogrulama, dogrulayan, red_gerekcesi FROM medya WHERE id = %(id)s::uuid",
+        {"id": medya_id},
+    )
+    return satir["dogrulama"], satir["dogrulayan"], satir["red_gerekcesi"]
+
+
+def test_dogrulama_kuyrugu(istemci):
+    """Kuyruk ekranı iki bölümü ve sayaçları basar."""
+    yanit = istemci.get("/yonetim/dogrulama")
+    assert yanit.status_code == 200
+    govde = yanit.text
+    assert "Fotoğraf künyeleri" in govde
+    assert "Kaynak künyeleri" in govde
+    assert "Bekleyen" in govde
+
+
+def test_dogrulama_suzgeci(istemci):
+    """durum süzgeci yalnız o durumdaki satırları getirir."""
+    yanit = istemci.get("/yonetim/dogrulama?durum=bekliyor")
+    assert yanit.status_code == 200
+    assert "Bekleyen" in yanit.text
+    assert istemci.get("/yonetim/dogrulama?durum=olabilir").status_code == 200
+
+
+def test_dogrulama_arama(istemci):
+    """Arama nokta adına göre daraltır."""
+    yanit = istemci.get("/yonetim/dogrulama?arama=ankara-kalesi")
+    assert yanit.status_code == 200
+    assert "Ankara Kalesi" in yanit.text
+
+
+def test_medya_onayla_ve_geri_al(istemci):
+    """Onay dogrulayan ve zaman yazar; geri alma hepsini temizler."""
+    medya_id = _ilk_medya()
+    assert _medya_durumu(medya_id)[0] == "bekliyor"
+
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "onaylandi", "dogrulayan": "test", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    durum, dogrulayan, gerekce = _medya_durumu(medya_id)
+    assert durum == "onaylandi"
+    assert dogrulayan == "test"
+    assert gerekce is None
+
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "bekliyor", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    durum, dogrulayan, gerekce = _medya_durumu(medya_id)
+    assert (durum, dogrulayan, gerekce) == ("bekliyor", None, None)
+
+
+def test_medya_ret_gerekcesiz_reddedilir(istemci):
+    """Ret gerekçesiz yazılmaz; satır bekliyor kalır."""
+    medya_id = _ilk_medya()
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "reddedildi", "dogrulayan": "test", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+    assert _medya_durumu(medya_id)[0] == "bekliyor"
+
+
+def test_medya_ret_gerekceli_yazilir(istemci):
+    """Gerekçeli ret yazılır, sonra geri alınır."""
+    medya_id = _ilk_medya()
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={
+            "durum": "reddedildi",
+            "dogrulayan": "test",
+            "gerekce": "Lisans uyusmuyor",
+            "donus": "/yonetim/dogrulama",
+        },
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    durum, dogrulayan, gerekce = _medya_durumu(medya_id)
+    assert (durum, dogrulayan, gerekce) == ("reddedildi", "test", "Lisans uyusmuyor")
+
+    istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "bekliyor", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert _medya_durumu(medya_id)[0] == "bekliyor"
+
+
+def test_medya_onay_dogrulayansiz_reddedilir(istemci):
+    """Onay doğrulayan olmadan yazılmaz."""
+    medya_id = _ilk_medya()
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "onaylandi", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+    assert _medya_durumu(medya_id)[0] == "bekliyor"
+
+
+def test_kaynak_onayla_ve_geri_al(istemci):
+    """Kaynak künyesi de aynı yoldan onaylanır ve geri alınır."""
+    from app.veritabani import sorgula_tek
+
+    kaynak_id = _ilk_kaynak()
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/kaynak/{kaynak_id}",
+        data={"durum": "onaylandi", "dogrulayan": "test", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    satir = sorgula_tek(
+        "SELECT dogrulama, dogrulayan FROM kaynak WHERE id = %(id)s::uuid",
+        {"id": kaynak_id},
+    )
+    assert satir["dogrulama"] == "onaylandi"
+    assert satir["dogrulayan"] == "test"
+
+    istemci.post(
+        f"/yonetim/dogrulama/kaynak/{kaynak_id}",
+        data={"durum": "bekliyor", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    satir = sorgula_tek(
+        "SELECT dogrulama, dogrulayan FROM kaynak WHERE id = %(id)s::uuid",
+        {"id": kaynak_id},
+    )
+    assert (satir["dogrulama"], satir["dogrulayan"]) == ("bekliyor", None)
+
+
+def test_dogrulama_gecersiz_durum(istemci):
+    """Kapalı küme dışındaki durum yazılmaz."""
+    medya_id = _ilk_medya()
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "olabilir", "dogrulayan": "test", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+    assert _medya_durumu(medya_id)[0] == "bekliyor"
+
+
+def test_dogrulama_donus_adresi_sorgu_ekler(istemci):
+    """Dönüş adresinde zaten ? varsa & ile eklenir."""
+    medya_id = _ilk_medya()
+    yanit = istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "onaylandi", "dogrulayan": "test", "donus": "/yonetim/dogrulama?durum=bekliyor"},
+        follow_redirects=False,
+    )
+    konum = yanit.headers["location"]
+    assert konum.count("?") == 1
+    assert "&mesaj=" in konum
+    istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "bekliyor", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )

@@ -392,3 +392,181 @@ def icerik_guncelle(nokta_id: str, alanlar: dict) -> int:
         """,
         parametreler,
     )
+
+
+# ── C2: Kaynak ve medya doğrulama ─────────────────────────────
+
+
+def _dogrulama_suzgeci(durum: str | None) -> tuple[str, dict]:
+    """Kuyruk süzgeci: bekliyor / onaylandi / reddedildi / hepsi."""
+    if durum in ("bekliyor", "onaylandi", "reddedildi"):
+        return "WHERE m.dogrulama = %(durum)s", {"durum": durum}
+    return "WHERE true", {}
+
+
+def medya_kuyrugu(
+    limit: int, offset: int, durum: str | None = None, arama: str | None = None
+) -> tuple[list[dict], int]:
+    """Doğrulama kuyruğu: medya satırları, nokta adı ve lisansıyla."""
+    kosullar = ["true"]
+    degerler: dict = {}
+    if durum in ("bekliyor", "onaylandi", "reddedildi"):
+        kosullar.append("m.dogrulama = %(durum)s")
+        degerler["durum"] = durum
+    if arama:
+        kosullar.append("(n.ad ILIKE %(arama)s OR n.slug ILIKE %(arama)s)")
+        degerler["arama"] = f"%{arama}%"
+    nerede = f"WHERE {' AND '.join(kosullar)}"
+
+    toplam_satir = sorgula_tek(
+        f"SELECT count(*) AS toplam FROM medya m JOIN nokta n ON n.id = m.nokta_id {nerede}",
+        degerler,
+    )
+    toplam = int(toplam_satir["toplam"]) if toplam_satir else 0
+
+    degerler["limit"] = limit
+    degerler["offset"] = offset
+    satirlar = sorgula(
+        f"""
+        SELECT m.id::text AS id, m.tur, m.dosya_yolu, m.lisans, m.lisans_surum,
+               m.lisans_metni, m.lisans_url, m.kaynak_url, m.yukleyen,
+               m.dogrulama, m.dogrulayan, m.dogrulama_at, m.red_gerekcesi,
+               n.slug AS nokta_slug, n.ad AS nokta_ad
+        FROM medya m
+        JOIN nokta n ON n.id = m.nokta_id
+        {nerede}
+        ORDER BY (m.dogrulama = 'bekliyor') DESC, n.ad, m.tur
+        LIMIT %(limit)s OFFSET %(offset)s
+        """,
+        degerler,
+    )
+    return satirlar, toplam
+
+
+def kaynak_kuyrugu(
+    limit: int, offset: int, durum: str | None = None, arama: str | None = None
+) -> tuple[list[dict], int]:
+    """Doğrulama kuyruğu: kaynak künyeleri, nokta adıyla."""
+    kosullar = ["true"]
+    degerler: dict = {}
+    if durum in ("bekliyor", "onaylandi", "reddedildi"):
+        kosullar.append("k.dogrulama = %(durum)s")
+        degerler["durum"] = durum
+    if arama:
+        kosullar.append(
+            "(n.ad ILIKE %(arama)s OR k.kurum ILIKE %(arama)s OR k.baslik ILIKE %(arama)s)"
+        )
+        degerler["arama"] = f"%{arama}%"
+    nerede = f"WHERE {' AND '.join(kosullar)}"
+
+    toplam_satir = sorgula_tek(
+        f"""
+        SELECT count(*) AS toplam
+        FROM kaynak k
+        JOIN icerik i ON i.id = k.icerik_id
+        JOIN nokta n ON n.id = i.nokta_id
+        {nerede}
+        """,
+        degerler,
+    )
+    toplam = int(toplam_satir["toplam"]) if toplam_satir else 0
+
+    degerler["limit"] = limit
+    degerler["offset"] = offset
+    satirlar = sorgula(
+        f"""
+        SELECT k.id::text AS id, k.tur, k.kurum, k.baslik, k.yil, k.url, k.sayfa,
+               k.bagimsiz, k.dogrulama, k.dogrulayan, k.dogrulama_at, k.red_gerekcesi,
+               n.slug AS nokta_slug, n.ad AS nokta_ad
+        FROM kaynak k
+        JOIN icerik i ON i.id = k.icerik_id
+        JOIN nokta n ON n.id = i.nokta_id
+        {nerede}
+        ORDER BY (k.dogrulama = 'bekliyor') DESC, n.ad, k.yil NULLS LAST
+        LIMIT %(limit)s OFFSET %(offset)s
+        """,
+        degerler,
+    )
+    return satirlar, toplam
+
+
+def dogrulama_sayilari() -> dict:
+    """Kuyruk başlığındaki sayaçlar."""
+    medya = sorgula_tek(
+        """
+        SELECT count(*) FILTER (WHERE dogrulama = 'bekliyor')    AS bekliyor,
+               count(*) FILTER (WHERE dogrulama = 'onaylandi')   AS onaylandi,
+               count(*) FILTER (WHERE dogrulama = 'reddedildi')  AS reddedildi,
+               count(*)                                          AS toplam
+        FROM medya
+        """
+    ) or {}
+    kaynak = sorgula_tek(
+        """
+        SELECT count(*) FILTER (WHERE dogrulama = 'bekliyor')    AS bekliyor,
+               count(*) FILTER (WHERE dogrulama = 'onaylandi')   AS onaylandi,
+               count(*) FILTER (WHERE dogrulama = 'reddedildi')  AS reddedildi,
+               count(*)                                          AS toplam
+        FROM kaynak
+        """
+    ) or {}
+    return {
+        "medya": {k: int(v or 0) for k, v in medya.items()},
+        "kaynak": {k: int(v or 0) for k, v in kaynak.items()},
+    }
+
+
+def medya_dogrula(medya_id: str, durum: str, dogrulayan: str, gerekce: str | None) -> int:
+    """Tek medya satırının doğrulama durumunu yazar."""
+    if durum == "bekliyor":
+        return calistir(
+            """
+            UPDATE medya
+            SET dogrulama = 'bekliyor', dogrulayan = NULL,
+                dogrulama_at = NULL, red_gerekcesi = NULL
+            WHERE id = %(id)s::uuid
+            """,
+            {"id": medya_id},
+        )
+    return calistir(
+        """
+        UPDATE medya
+        SET dogrulama = %(durum)s, dogrulayan = %(dogrulayan)s,
+            dogrulama_at = now(), red_gerekcesi = %(gerekce)s
+        WHERE id = %(id)s::uuid
+        """,
+        {
+            "id": medya_id,
+            "durum": durum,
+            "dogrulayan": dogrulayan,
+            "gerekce": gerekce if durum == "reddedildi" else None,
+        },
+    )
+
+
+def kaynak_dogrula(kaynak_id: str, durum: str, dogrulayan: str, gerekce: str | None) -> int:
+    """Tek kaynak satırının doğrulama durumunu yazar."""
+    if durum == "bekliyor":
+        return calistir(
+            """
+            UPDATE kaynak
+            SET dogrulama = 'bekliyor', dogrulayan = NULL,
+                dogrulama_at = NULL, red_gerekcesi = NULL
+            WHERE id = %(id)s::uuid
+            """,
+            {"id": kaynak_id},
+        )
+    return calistir(
+        """
+        UPDATE kaynak
+        SET dogrulama = %(durum)s, dogrulayan = %(dogrulayan)s,
+            dogrulama_at = now(), red_gerekcesi = %(gerekce)s
+        WHERE id = %(id)s::uuid
+        """,
+        {
+            "id": kaynak_id,
+            "durum": durum,
+            "dogrulayan": dogrulayan,
+            "gerekce": gerekce if durum == "reddedildi" else None,
+        },
+    )

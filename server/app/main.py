@@ -330,3 +330,107 @@ def yonetim_kaydet(
     return RedirectResponse(
         f"/yonetim?mesaj={slug}+kaydedildi", status_code=303
     )
+
+
+# ── C2: Kaynak ve medya doğrulama ekranı ──────────────────────
+
+
+def _dogrulama_adresi(offset: int, limit: int, durum: str | None, arama: str | None) -> str:
+    adres = f"/yonetim/dogrulama?offset={offset}&limit={limit}"
+    if durum:
+        adres += f"&durum={durum}"
+    if arama:
+        adres += f"&arama={arama}"
+    return adres
+
+
+@app.get("/yonetim/dogrulama", response_class=HTMLResponse, tags=["yonetim"])
+def dogrulama_kuyrugu(
+    request: Request,
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=_YONETIM_LIMIT, ge=1, le=200),
+    durum: str | None = Query(default=None),
+    arama: str | None = Query(default=None),
+    mesaj: str | None = Query(default=None),
+    hata: str | None = Query(default=None),
+):
+    """Doğrulama kuyruğu: fotoğraf künyeleri ve kaynak künyeleri."""
+    medya, medya_toplam = sorgular.medya_kuyrugu(limit, offset, durum, arama)
+    kaynaklar, kaynak_toplam = sorgular.kaynak_kuyrugu(limit, offset, durum, arama)
+    toplam = max(medya_toplam, kaynak_toplam)
+    son = min(offset + limit, toplam)
+    return _sablonlar.TemplateResponse(
+        request,
+        "dogrulama.html",
+        {
+            "medya": medya,
+            "kaynaklar": kaynaklar,
+            "sayilar": sorgular.dogrulama_sayilari(),
+            "durum": durum,
+            "arama": arama,
+            "offset": offset,
+            "limit": limit,
+            "onceki_var": offset > 0,
+            "sonraki_var": offset + limit < toplam,
+            "onceki_adres": _dogrulama_adresi(max(offset - limit, 0), limit, durum, arama),
+            "sonraki_adres": _dogrulama_adresi(offset + limit, limit, durum, arama),
+            "aralik": f"{offset + 1}–{son} / {toplam}" if toplam else "0 kayıt",
+            "donus": _dogrulama_adresi(offset, limit, durum, arama),
+            "varsayilan_dogrulayan": "kivanc",
+            "mesaj": mesaj,
+            "hata": hata,
+        },
+    )
+
+
+def _dogrulama_sonucu(durum: str, dogrulayan: str, gerekce: str | None) -> str | None:
+    """Form doğrulaması: hata metni ya da None."""
+    if durum not in ("onaylandi", "reddedildi", "bekliyor"):
+        return "Gecersiz durum"
+    if durum != "bekliyor" and not dogrulayan.strip():
+        return "Onay ve ret icin dogrulayan zorunlu"
+    if durum == "reddedildi" and not (gerekce or "").strip():
+        return "Ret icin gerekce zorunlu"
+    return None
+
+
+def _donus_adresi(donus: str, anahtar: str, deger: str) -> str:
+    """Dönüş adresine sorgu parametresi ekler; ayırıcıyı doğru seçer."""
+    ayirici = "&" if "?" in donus else "?"
+    return f"{donus}{ayirici}{anahtar}={deger}"
+
+
+@app.post("/yonetim/dogrulama/medya/{medya_id}", tags=["yonetim"])
+def medya_dogrula_kaydet(
+    medya_id: str,
+    durum: str = Form(...),
+    dogrulayan: str = Form(default=""),
+    gerekce: str = Form(default=""),
+    donus: str = Form(default="/yonetim/dogrulama"),
+):
+    """Tek fotoğraf künyesinin durumunu yazar."""
+    hata = _dogrulama_sonucu(durum, dogrulayan, gerekce)
+    if hata:
+        return RedirectResponse(_donus_adresi(donus, "hata", hata), status_code=303)
+    sorgular.medya_dogrula(medya_id, durum, dogrulayan.strip(), gerekce.strip() or None)
+    return RedirectResponse(
+        _donus_adresi(donus, "mesaj", f"fotograf+{durum}"), status_code=303
+    )
+
+
+@app.post("/yonetim/dogrulama/kaynak/{kaynak_id}", tags=["yonetim"])
+def kaynak_dogrula_kaydet(
+    kaynak_id: str,
+    durum: str = Form(...),
+    dogrulayan: str = Form(default=""),
+    gerekce: str = Form(default=""),
+    donus: str = Form(default="/yonetim/dogrulama"),
+):
+    """Tek kaynak künyesinin durumunu yazar."""
+    hata = _dogrulama_sonucu(durum, dogrulayan, gerekce)
+    if hata:
+        return RedirectResponse(_donus_adresi(donus, "hata", hata), status_code=303)
+    sorgular.kaynak_dogrula(kaynak_id, durum, dogrulayan.strip(), gerekce.strip() or None)
+    return RedirectResponse(
+        _donus_adresi(donus, "mesaj", f"kaynak+{durum}"), status_code=303
+    )
