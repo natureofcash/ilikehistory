@@ -53,6 +53,15 @@ class NoktaDetay extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(nokta.aciklama!,
                         style: const TextStyle(fontSize: 13, height: 1.5)),
+                  ] else if (nokta.onayBekliyor) ...[
+                    Text(nokta.ozet!,
+                        style: const TextStyle(
+                            fontSize: 15, fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 10),
+                    Text(nokta.aciklama!,
+                        style: const TextStyle(fontSize: 13, height: 1.5)),
+                    const SizedBox(height: 12),
+                    const _OnayBekliyor(),
                   ] else
                     const _Dogrulanmadi(),
                 ],
@@ -79,6 +88,35 @@ class NoktaDetay extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           SesKarti(nokta: nokta),
+        ],
+      ),
+    );
+  }
+}
+
+class _OnayBekliyor extends StatelessWidget {
+  const _OnayBekliyor();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E2A3A),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: const Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.fact_check_outlined, color: mvAltin, size: 18),
+          SizedBox(width: 9),
+          Expanded(
+            child: Text(
+              'Metin editör onayı bekliyor. Kaynak künyesi aşağıda; onay '
+              'verilmeden yayına alınmaz.',
+              style: TextStyle(fontSize: 11.5, color: mvMetinSoluk),
+            ),
+          ),
         ],
       ),
     );
