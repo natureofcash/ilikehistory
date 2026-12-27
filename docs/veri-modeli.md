@@ -58,12 +58,14 @@ CREATE INDEX icerik_yayin_idx ON icerik (yayin_durumu) WHERE yayin_durumu = 'yay
 CREATE TABLE kaynak (
     id              uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
     icerik_id       uuid NOT NULL REFERENCES icerik(id) ON DELETE CASCADE,
-    tur             text NOT NULL,       -- kitap, makale, arsiv_belgesi, kurum_envanteri, website
-    kuresel         text NOT NULL,       -- yazar/kurum
+    tur             text NOT NULL,       -- kitap, makale, arsiv_belgesi, kurum_envanteri, website, sozlu_tarih
+    kurum           text NOT NULL,       -- yazar veya kurum (eski ad: kuresel)
     baslik          text NOT NULL,
-    yil             integer,
+    yil             integer CHECK (yil IS NULL OR yil BETWEEN 1000 AND 2100),
     url             text,
-    sayfa           text
+    sayfa           text,
+    bagimsiz        boolean NOT NULL DEFAULT true,  -- iki sayfa aynı kaynaktan kopyalandıysa false
+    olusturma_at    timestamptz NOT NULL DEFAULT now()
 );
 
 -- ── Medya ───────────────────────────────────────────────────────
@@ -71,16 +73,37 @@ CREATE TABLE medya (
     id              uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
     nokta_id        uuid NOT NULL REFERENCES nokta(id) ON DELETE CASCADE,
     tur             text NOT NULL CHECK (tur IN ('foto','ses','video','belge','ar_model')),
-    dosya_yolu      text NOT NULL,        -- nesne depolama anahtarı
-    mime            text NOT NULL,
-    boyut_bayt      bigint,
-    sure_sn         integer,              -- ses/video
-    dil             text,                 -- seslendirme dili
-    kaynak_kurum    text,                 -- arşiv/ajans adı
-    lisans          text,
-    sira            integer NOT NULL DEFAULT 0
+    dosya_yolu      text NOT NULL,        -- yerel yol ya da uzak adres
+    cekim_at        timestamptz,
+    cekim_konum     geography(Point, 4326),
+    kamera_yonu     numeric(5,2) CHECK (kamera_yonu IS NULL OR kamera_yonu BETWEEN 0 AND 360),
+    lisans          text NOT NULL
+                    CHECK (lisans IN ('cc0','cc_by','cc_by_sa','cc_by_nc','cc_by_nd',
+                                      'kamu_mali','kurum_izni','telifli','bilinmiyor')),
+    lisans_surum    text,
+    lisans_metni    text NOT NULL,
+    lisans_url      text,
+    kaynak_url      text,                 -- künyenin bulunduğu sayfa
+    yukleyen        text,
+    dogrulama       text NOT NULL DEFAULT 'bekliyor'
+                    CHECK (dogrulama IN ('bekliyor','onaylandi','reddedildi')),
+    dogrulayan      text,
+    dogrulama_at    timestamptz,
+    red_gerekcesi   text,
+    olusturma_at    timestamptz NOT NULL DEFAULT now(),
+    -- Telifli ve bilinmiyor dışındaki lisanslarda künye bağlantısı aranır
+    CONSTRAINT medya_lisans_url_zorunlu CHECK (
+        lisans IN ('telifli','bilinmiyor') OR lisans_url IS NOT NULL
+    ),
+    CONSTRAINT medya_dogrulayan_zorunlu CHECK (
+        dogrulama = 'bekliyor' OR dogrulayan IS NOT NULL
+    ),
+    CONSTRAINT medya_red_gerekcesi_zorunlu CHECK (
+        dogrulama <> 'reddedildi' OR red_gerekcesi IS NOT NULL
+    )
 );
-CREATE INDEX medya_nokta_idx ON medya (nokta_id, tur, sira);
+CREATE INDEX medya_nokta_idx ON medya (nokta_id, tur, olusturma_at);
+CREATE INDEX medya_dogrulama_idx ON medya (dogrulama);
 
 -- ── Kullanıcı (cihaz merkezli, minimal) ─────────────────────────
 CREATE TABLE kullanici (
