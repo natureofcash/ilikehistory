@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
-Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `ae5d491`
-Durum: **10 / 43 tamam**
+Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `d3d8c9b`
+Durum: **13 / 43 tamam**
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -18,15 +18,15 @@ cihazda denenmediyse işaretlenmez.
 | A4 | Bildirim davranışlarını doğrula | ⬜ | Emülatörde tetikleme denenmedi; 24 saat kuralı test edilmedi |
 | A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 31/31, commit `ae5d491`, APK 0.7.0 |
 
-## B. Veri altyapısı — 5/8
+## B. Veri altyapısı — 8/8
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
 | B1 | Tarihî nokta veri modelini tasarla | ✅ | `docs/veri-modeli.md` — `nokta` tablosu |
 | B2 | Kaynak ve doğrulama tablolarını oluştur | ✅ | `kaynak` tablosu + `icerik.yayin_durumu` (belge düzeyinde) |
-| B3 | Tarihî kişi ve ziyaret tablolarını oluştur | ⬜ | Şemada yok |
-| B4 | Mimari dönüşüm geçmişini tasarla | ⬜ | Şemada yok |
-| B5 | Medya ve lisans kayıtlarını oluştur | ⬜ | `medya.lisans` alanı var; lisans türü kısıtı ve lisans metni yok |
+| B3 | Tarihî kişi ve ziyaret tablolarını oluştur | ✅ | `kisi` + `kisi_nokta`; yayın doğrulama ve yıl sırası kısıtları canlıda sınandı — `db/goc_b3_b4_b5.sql` |
+| B4 | Mimari dönüşüm geçmişini tasarla | ✅ | `mimari_donusum`; tür kapalı küme, boş açıklama reddedildi, `kaynak_id` + `yil` indeksi |
+| B5 | Medya ve lisans kayıtlarını oluştur | ✅ | `medya.lisans` kapalı küme (9 tür), `lisans_metni` zorunlu, CC lisansında `lisans_url` zorunlu |
 | B6 | PostgreSQL + PostGIS kur | ✅ | `C:/pg` + `C:/pgdata`, port 5433, PostGIS 3.7; `EXPLAIN` → `Index Scan using nokta_konum_gix`, 11,097 ms — `docs/postgis-kurulumu-20261227.md`, commit `45100ee` |
 | B7 | Ortak API oluştur | ✅ | `server/` FastAPI, 5 uç, port 8099; `pytest` 16/16 — commit `212e13d` |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |

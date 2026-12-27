@@ -80,11 +80,19 @@ CREATE TABLE medya (
     cekim_at     timestamptz,
     cekim_konum  geography(Point, 4326),
     kamera_yonu  numeric(5,2) CHECK (kamera_yonu IS NULL OR kamera_yonu BETWEEN 0 AND 360),
-    lisans       text NOT NULL,
+    lisans       text NOT NULL
+                 CHECK (lisans IN ('cc0','cc_by','cc_by_sa','cc_by_nc','cc_by_nd',
+                                   'kamu_mali','kurum_izni','telifli','bilinmiyor')),
+    lisans_surum text,
+    lisans_metni text NOT NULL,
     lisans_url   text,
     kaynak_url   text,
     yukleyen     text,
-    olusturma_at timestamptz NOT NULL DEFAULT now()
+    olusturma_at timestamptz NOT NULL DEFAULT now(),
+    -- Telifli ve bilinmiyor dışındaki lisanslarda künye bağlantısı aranır
+    CONSTRAINT medya_lisans_url_zorunlu CHECK (
+        lisans IN ('telifli','bilinmiyor') OR lisans_url IS NOT NULL
+    )
 );
 CREATE INDEX medya_nokta_idx ON medya (nokta_id);
 CREATE INDEX medya_tur_idx ON medya (tur);
@@ -108,19 +116,33 @@ CREATE TABLE kisi (
     id          uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
     slug        text UNIQUE NOT NULL,
     ad          text NOT NULL,
-    dogum_yil   integer,
-    olum_yil    integer,
+    dogum_yil   integer CHECK (dogum_yil IS NULL OR dogum_yil BETWEEN -3000 AND 2100),
+    olum_yil    integer CHECK (olum_yil IS NULL OR olum_yil BETWEEN -3000 AND 2100),
     biyografi   text,
+    kaynak_id   uuid REFERENCES kaynak(id) ON DELETE SET NULL,
     yayin_durumu text NOT NULL DEFAULT 'taslak'
-                CHECK (yayin_durumu IN ('taslak','dogrulama','yayinda','arsiv'))
+                CHECK (yayin_durumu IN ('taslak','dogrulama','yayinda','arsiv')),
+    dogrulayan  text,
+    dogrulama_at timestamptz,
+    -- Kişi de içerik gibi doğrulanmadan yayına girmez (B3)
+    CONSTRAINT kisi_yayinda_dogrulama_zorunlu CHECK (
+        yayin_durumu <> 'yayinda'
+        OR (dogrulayan IS NOT NULL AND dogrulama_at IS NOT NULL)
+    ),
+    CONSTRAINT kisi_yil_sirasi CHECK (
+        dogum_yil IS NULL OR olum_yil IS NULL OR olum_yil >= dogum_yil
+    )
 );
 
 CREATE TABLE kisi_nokta (
     kisi_id   uuid NOT NULL REFERENCES kisi(id) ON DELETE CASCADE,
     nokta_id  uuid NOT NULL REFERENCES nokta(id) ON DELETE CASCADE,
-    iliski    text,             -- dogdu, yasadigi, yaptirdigi, defnedildigi
+    iliski    text NOT NULL
+              CHECK (iliski IN ('dogdu','yasadigi','yaptirdigi','defnedildigi',
+                                'eser_biraktigi','ad_verdigi')),
     PRIMARY KEY (kisi_id, nokta_id, iliski)
 );
+CREATE INDEX kisi_nokta_nokta_idx ON kisi_nokta (nokta_id);
 
 -- ── Ziyaret ve olay kaydı ───────────────────────────────────────
 CREATE TABLE olay (
@@ -143,11 +165,13 @@ CREATE TABLE mimari_donusum (
     nokta_id    uuid NOT NULL REFERENCES nokta(id) ON DELETE CASCADE,
     tur         text NOT NULL
                 CHECK (tur IN ('insa','ekleme','yikim','restorasyon','kullanim_degisikligi')),
-    yil         integer,
-    aciklama    text NOT NULL,
+    yil         integer CHECK (yil IS NULL OR yil BETWEEN -3000 AND 2100),
+    aciklama    text NOT NULL CHECK (length(btrim(aciklama)) > 0),
+    kaynak_id   uuid REFERENCES kaynak(id) ON DELETE SET NULL,
     medya_id    uuid REFERENCES medya(id) ON DELETE SET NULL
 );
 CREATE INDEX mimari_donusum_nokta_idx ON mimari_donusum (nokta_id);
+CREATE INDEX mimari_donusum_yil_idx ON mimari_donusum (yil);
 
 -- ── Güncelleme zamanı tetikleyicisi ─────────────────────────────
 CREATE OR REPLACE FUNCTION nokta_guncelleme_at() RETURNS trigger AS $$
