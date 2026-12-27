@@ -144,6 +144,18 @@ def detay(slug: str) -> dict | None:
         """,
         {"nokta_id": nokta["id"]},
     )
+
+    # Medya: foto, ses, video, belge, AR modeli. Lisans künyesiyle birlikte.
+    nokta["medya"] = sorgula(
+        """
+        SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
+               lisans_metni, lisans_url, kaynak_url, yukleyen
+        FROM medya
+        WHERE nokta_id = %(nokta_id)s::uuid
+        ORDER BY tur, olusturma_at
+        """,
+        {"nokta_id": nokta["id"]},
+    )
     return nokta
 
 

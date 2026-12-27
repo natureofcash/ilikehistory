@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bilesenler/medya_karti.dart';
 import '../bilesenler/ses_karti.dart';
 import '../bilesenler/youtube_karti.dart';
 import '../modeller/nokta.dart';
@@ -82,6 +83,10 @@ class NoktaDetay extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
+          if (nokta.medya.isNotEmpty) ...[
+            MedyaKarti(medya: nokta.medya),
+            const SizedBox(height: 12),
+          ],
           if (nokta.kaynaklar.isNotEmpty) ...[
             _KaynakKart(kaynaklar: nokta.kaynaklar),
             const SizedBox(height: 12),

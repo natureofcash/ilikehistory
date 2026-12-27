@@ -23,6 +23,9 @@ class Nokta {
   /// Gömülecek YouTube videosu; yoksa null. Yalnız gömme — indirme yok.
   final YoutubeRef? youtubeRef;
 
+  /// Foto, ses, video, belge ve AR kayıtları; lisans künyesiyle.
+  final List<Medya> medya;
+
   const Nokta({
     required this.id,
     required this.ad,
@@ -39,6 +42,7 @@ class Nokta {
     this.onemliOlaylar = const [],
     this.kaynaklar = const [],
     this.youtubeRef,
+    this.medya = const [],
   });
 
   factory Nokta.fromJson(Map<String, dynamic> j) {
@@ -68,6 +72,11 @@ class Nokta {
           ? YoutubeRef.fromJson(
               Map<String, dynamic>.from(j['youtube_ref'] as Map))
           : null,
+      medya: (j['medya'] as List?)
+              ?.whereType<Map>()
+              .map((e) => Medya.fromJson(Map<String, dynamic>.from(e)))
+              .toList() ??
+          const [],
     );
   }
 
@@ -106,6 +115,48 @@ class Kaynak {
         yil: (j['yil'] as num?)?.toInt(),
         url: j['url'] as String?,
       );
+}
+
+/// Medya kaydı. `docs/veri-modeli.md` `medya` tablosuyla aynı alanlar.
+///
+/// Lisans kapalı kümedir; künye olmadan fotoğraf gösterilmez.
+class Medya {
+  final String tur;
+  final String dosyaYolu;
+  final String lisans;
+  final String? lisansSurum;
+  final String lisansMetni;
+  final String? lisansUrl;
+  final String? kaynakUrl;
+  final String? yukleyen;
+
+  const Medya({
+    required this.tur,
+    required this.dosyaYolu,
+    required this.lisans,
+    required this.lisansMetni,
+    this.lisansSurum,
+    this.lisansUrl,
+    this.kaynakUrl,
+    this.yukleyen,
+  });
+
+  factory Medya.fromJson(Map<String, dynamic> j) => Medya(
+        tur: (j['tur'] as String?) ?? 'foto',
+        dosyaYolu: (j['dosya_yolu'] as String?) ?? '',
+        lisans: (j['lisans'] as String?) ?? 'bilinmiyor',
+        lisansSurum: j['lisans_surum'] as String?,
+        lisansMetni: (j['lisans_metni'] as String?) ?? '',
+        lisansUrl: j['lisans_url'] as String?,
+        kaynakUrl: j['kaynak_url'] as String?,
+        yukleyen: j['yukleyen'] as String?,
+      );
+
+  bool get fotograf => tur == 'foto' && dosyaYolu.startsWith('http');
+
+  /// Künyede görünen tek satır: sanatçı · lisans.
+  String get kunye =>
+      [yukleyen, lisansMetni].whereType<String>().where((e) => e.isNotEmpty).join(' · ');
 }
 
 /// YouTube başvurusu. Yalnız gömme oynatılır; indirme, önbellek veya

@@ -174,7 +174,8 @@ def test_nokta_mimari_404(istemci):
 
 
 def test_nokta_medya_bos(istemci):
-    yanit = istemci.get("/noktalar/ankara-kalesi/medya")
+    """Anlatımı ve medyası olmayan noktada medya listesi boş."""
+    yanit = istemci.get("/noktalar/15-temmuz-aniti/medya")
     assert yanit.status_code == 200
     assert yanit.json() == []
 
@@ -295,10 +296,12 @@ def test_medya_lisans_okunur(istemci):
         yanit = istemci.get("/noktalar/ankara-kalesi/medya")
         assert yanit.status_code == 200
         govde = yanit.json()
-        assert len(govde) == 1
-        assert govde[0]["lisans"] == "cc_by"
-        assert govde[0]["lisans_metni"] == "CC BY 4.0"
-        assert govde[0]["tur"] == "foto"
+        # Küratörlü fotoğraflar da döner; kendi satırımızı arayarak sınıyoruz.
+        kendi = [m for m in govde if m["dosya_yolu"] == "test/foto.jpg"]
+        assert len(kendi) == 1
+        assert kendi[0]["lisans"] == "cc_by"
+        assert kendi[0]["lisans_metni"] == "CC BY 4.0"
+        assert kendi[0]["tur"] == "foto"
     finally:
         calistir("DELETE FROM medya WHERE dosya_yolu = 'test/foto.jpg'")
 
@@ -437,3 +440,54 @@ def test_nokta_detay_kaynaksiz_nokta(istemci):
     d = yanit.json()
     assert d["kaynaklar"] == []
     assert d["ozet"] is None
+
+
+def test_nokta_detay_medya(istemci):
+    """Detay ucu medya kayıtlarını lisans künyesiyle döndürür."""
+    yanit = istemci.get("/noktalar/ankara-kalesi")
+    assert yanit.status_code == 200
+    d = yanit.json()
+    assert isinstance(d["medya"], list)
+    assert len(d["medya"]) >= 1
+    for m in d["medya"]:
+        assert m["tur"] in ("foto", "ses", "video", "belge", "ar_model")
+        assert m["lisans"] in (
+            "cc0", "cc_by", "cc_by_sa", "cc_by_nc", "cc_by_nd",
+            "kamu_mali", "kurum_izni", "telifli", "bilinmiyor",
+        )
+        assert m["dosya_yolu"].startswith("http")
+        assert m["lisans_metni"]
+
+
+def test_nokta_medya_ucu(istemci):
+    """/noktalar/{slug}/medya ayrı uç olarak da çalışır."""
+    yanit = istemci.get("/noktalar/ankara-kalesi/medya")
+    assert yanit.status_code == 200
+    assert len(yanit.json()) >= 1
+    assert istemci.get("/noktalar/olmayan-nokta/medya").status_code == 404
+
+
+def test_medya_lisans_url_zorunlu(istemci):
+    """telifli/bilinmiyor dışında lisans_url boş olamaz (şema kısıtı)."""
+    from app.veritabani import calistir
+    import psycopg
+
+    with psycopg.connect(
+        "host=127.0.0.1 port=5433 dbname=ilikehistory user=postgres"
+    ) as bag:
+        with bag.cursor() as cur:
+            cur.execute("SELECT id::text FROM nokta WHERE slug='ankara-kalesi'")
+            nokta_id = cur.fetchone()[0]
+        try:
+            with bag.cursor() as cur:
+                cur.execute(
+                    """
+                    INSERT INTO medya (nokta_id, tur, dosya_yolu, lisans,
+                                       lisans_metni, lisans_url)
+                    VALUES (%s::uuid, 'foto', 'x.jpg', 'cc_by', 'CC BY 4.0', NULL)
+                    """,
+                    (nokta_id,),
+                )
+            raise AssertionError("kısıt kabul etti")
+        except psycopg.errors.CheckViolation:
+            bag.rollback()

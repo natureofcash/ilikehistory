@@ -60,6 +60,7 @@ class NoktaDetay(NoktaOzet):
     onemli_olaylar: list[str] | None = None
     anlatim_suresi_sn: int | None = None
     kaynaklar: list[KaynakKaydi] = []
+    medya: list[MedyaKaydi] = []
     osm_kimlik: str | None = None
     youtube_ref: YoutubeRef | None = None
 
