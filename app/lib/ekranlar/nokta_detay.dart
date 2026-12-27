@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bilesenler/ses_karti.dart';
 import '../bilesenler/youtube_karti.dart';
 import '../modeller/nokta.dart';
 import '../tema.dart';
@@ -76,18 +77,8 @@ class NoktaDetay extends StatelessWidget {
             YoutubeKarti(ref: nokta.youtubeRef!),
             const SizedBox(height: 12),
           ],
-          MvKart(
-            child: ListTile(
-              leading: const Icon(Icons.volume_up_outlined),
-              title: const Text('Sesli anlatım'),
-              subtitle: const Text(
-                'Pilot yalnız Türkçe ve standart anlatım (2–3 dk). '
-                'Ses dosyası içerik doğrulandıktan sonra eklenir.',
-                style: TextStyle(fontSize: 12),
-              ),
-              enabled: false,
-            ),
-          ),
+          const SizedBox(height: 12),
+          SesKarti(nokta: nokta),
         ],
       ),
     );
