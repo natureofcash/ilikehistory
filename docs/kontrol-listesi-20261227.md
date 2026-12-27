@@ -1,14 +1,14 @@
 # I Like History — Proje Kontrol Listesi
 
 Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
-Durum: **14 tamam · 4 kısmen · 26 bekliyor** (44 madde)
+Durum: **14 tamam · 5 kısmen · 25 bekliyor** (44 madde)
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
 
 ---
 
-## A. Mevcut uygulama — 2/5
+## A. Mevcut uygulama — 2 tam · 1 kısmen / 5
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
@@ -16,7 +16,7 @@ cihazda denenmediyse işaretlenmez.
 | A2 | GPS ve arka plan testlerini tamamla | ⬜ | Gerçek cihaz yok; `adb devices` yalnız emülatör gördü |
 | A3 | Pil tüketimini ölç | ⬜ | Ölçüm yapılmadı |
 | A4 | Bildirim davranışlarını doğrula | ⬜ | Emülatörde tetikleme denenmedi; 24 saat kuralı test edilmedi |
-| A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 34/34, `pytest` 39/39, commit `a6ee093`, APK 0.7.0 |
+| A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 35/35, `pytest` 39/39, commit `04dd46d`, release APK 0.8.0 |
 
 ## B. Veri altyapısı — 8/8
 

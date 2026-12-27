@@ -8,16 +8,18 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **14 ✅ · 4 🟡 · 26 ⬜ · 0 ⛔**
+Özet: **14 ✅ · 5 🟡 · 25 ⬜ · 0 ⛔**
+
+Testler: `flutter test` **35/35** · `pytest` **39/39** · release APK üretildi (49,5 MB).
 
 ---
 
-## A. Mevcut uygulama — 2 ✅ · 0 🟡 · 3 ⬜
+## A. Mevcut uygulama — 2 ✅ · 1 🟡 · 2 ⬜
 
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
 | A1 | Mevcut kod ve dosya yapısını incele | ✅ | `lib/ekranlar`, `lib/servisler`, `lib/modeller`, `lib/bilesenler` okundu |
-| A2 | GPS ve arka plan testlerini tamamla | ⬜ | Gerçek cihaz yok; `adb devices` yalnız `emulator-5554` gördü |
+| A2 | GPS ve arka plan testlerini tamamla | 🟡 | Release APK emülatörde açıldı, konum izleyici bağlandı; gerçek cihazda ve arka planda denenmedi |
 | A3 | Pil tüketimini ölç | ⬜ | Ölçüm yapılmadı; `dumpsys batterystats` koşulmadı |
 | A4 | Bildirim davranışlarını doğrula | ⬜ | Emülatörde tetikleme denenmedi; 24 saat kuralı test edilmedi |
 | A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 34/34, `pytest` 39/39, commit `a6ee093`, APK 0.7.0 |
@@ -120,9 +122,10 @@ denenmediyse 🟡 ya da ⬜ kalır.
 
 | Sorun | Önem | Neden |
 |---|---|---|
-| Release APK üretilememesi | Kritik | İki deneme başarısız; dağıtım yapılamaz |
-| Gerçek cihaz testi yapılmamış olması | Kritik | Emülatör gerçek telefonu kanıtlamaz |
-| Emülatör ANR'si | Yüksek | `Total frames rendered: 1`, `Width is zero. 0,0` |
+| Release APK üretilememesi | ✅ kapandı | `--no-shrink` ile 799,6 s'de üretildi: 49,5 MB, `com.ilikehistory.app` 0.8.0+8 — commit `04dd46d` sonrası |
+| Release APK debug anahtarıyla imzalı | Kritik | `build.gradle.kts` → `signingConfig = signingConfigs.getByName("debug")`; Play'e yüklenemez, yalnız yan yükleme |
+| Gerçek cihaz testi yapılmamış olması | Kritik | Emülatör gerçek telefonu kanıtlamaz; `adb devices` yalnız `emulator-5554` |
+| Emülatör ANR'si | Yüksek | `wm size 540x1200` + `wm density 240` sonrası ayakta kaldı (`pid 4857`); `Total frames rendered: 1`. `/data/anr/trace_18` → ANR `inputmethod.latin` sürecinde, `System.loadLibrary` kilidi; systemui/settings/gms/dialer/photos da aynı anda ANR |
 | `medya.tur='ses'` modelde yok | Yüksek | Ses kartı bu yüzden kapalı |
 | LICENSE dosyası yok | Yüksek | Dağıtım ve katkı için gerekli |
 | `onemli_olaylar` verisi yok | Orta | Şema hazır, tablo boş |
