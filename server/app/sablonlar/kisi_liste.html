@@ -1,0 +1,54 @@
+{% extends "taban.html" %}
+{% block icerik %}
+{% if mesaj %}<div class="bildirim">{{ mesaj }}</div>{% endif %}
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+
+<div class="ust">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="/yonetim/kisiler"><button type="button" class="{{ 'tikli' if not durum else 'ikincil' }}">Hepsi {{ sayilar.toplam }}</button></a>
+    <a href="/yonetim/kisiler?durum=taslak"><button type="button" class="{{ 'tikli' if durum == 'taslak' else 'ikincil' }}">Taslak {{ sayilar.taslak }}</button></a>
+    <a href="/yonetim/kisiler?durum=dogrulama"><button type="button" class="{{ 'tikli' if durum == 'dogrulama' else 'ikincil' }}">Doğrulama {{ sayilar.dogrulama }}</button></a>
+    <a href="/yonetim/kisiler?durum=yayinda"><button type="button" class="{{ 'tikli' if durum == 'yayinda' else 'ikincil' }}">Yayında {{ sayilar.yayinda }}</button></a>
+    <a href="/yonetim/kisiler?durum=arsiv"><button type="button" class="{{ 'tikli' if durum == 'arsiv' else 'ikincil' }}">Arşiv {{ sayilar.arsiv }}</button></a>
+  </div>
+  <div style="display:flex;gap:8px">
+    <form method="get" action="/yonetim/kisiler">
+      {% if durum %}<input type="hidden" name="durum" value="{{ durum }}">{% endif %}
+      <input type="search" name="arama" value="{{ arama or '' }}" placeholder="Ad veya slug ara">
+      <button type="submit">Ara</button>
+    </form>
+    <a href="/yonetim/kisi/yeni"><button type="button">+ Yeni kişi</button></a>
+  </div>
+</div>
+
+<div class="kart">
+  {% if kisiler %}
+  <table>
+    <thead>
+      <tr><th>Ad</th><th>Slug</th><th>Doğum</th><th>Ölüm</th><th>Nokta</th><th>Yayın</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for k in kisiler %}
+      <tr>
+        <td><strong>{{ k.ad }}</strong></td>
+        <td style="color:var(--soluk);font-size:12px">{{ k.slug }}</td>
+        <td style="font-size:12px">{{ k.dogum_yil or '—' }}</td>
+        <td style="font-size:12px">{{ k.olum_yil or '—' }}</td>
+        <td style="font-size:12px">{{ k.nokta_sayisi }}</td>
+        <td><span class="etiket {{ k.yayin_durumu }}">{{ k.yayin_durumu }}</span></td>
+        <td><a href="/yonetim/kisi/{{ k.slug }}">Düzenle →</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="bos">Henüz kişi yok. <a href="/yonetim/kisi/yeni">İlk kişiyi ekle →</a></div>
+  {% endif %}
+</div>
+
+<div class="sayfa">
+  {% if onceki_var %}<a href="{{ onceki_adres }}"><button type="button" class="ikincil">← Önceki</button></a>{% endif %}
+  {% if sonraki_var %}<a href="{{ sonraki_adres }}"><button type="button" class="ikincil">Sonraki →</button></a>{% endif %}
+  <span>{{ aralik }}</span>
+</div>
+{% endblock %}

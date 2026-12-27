@@ -570,3 +570,161 @@ def kaynak_dogrula(kaynak_id: str, durum: str, dogrulayan: str, gerekce: str | N
             "gerekce": gerekce if durum == "reddedildi" else None,
         },
     )
+
+
+# ── C3: Tarihî kişi yönetimi ──────────────────────────────────
+
+
+def yonetim_kisileri(
+    limit: int, offset: int, arama: str | None = None, durum: str | None = None
+) -> tuple[list[dict], int]:
+    """Kişi listesi: yayın durumu ve bağlı nokta sayısıyla."""
+    kosullar = ["true"]
+    degerler: dict = {}
+    if arama:
+        kosullar.append("(k.ad ILIKE %(arama)s OR k.slug ILIKE %(arama)s)")
+        degerler["arama"] = f"%{arama}%"
+    if durum in ("taslak", "dogrulama", "yayinda", "arsiv"):
+        kosullar.append("k.yayin_durumu = %(durum)s")
+        degerler["durum"] = durum
+    nerede = f"WHERE {' AND '.join(kosullar)}"
+
+    toplam_satir = sorgula_tek(f"SELECT count(*) AS toplam FROM kisi k {nerede}", degerler)
+    toplam = int(toplam_satir["toplam"]) if toplam_satir else 0
+
+    degerler["limit"] = limit
+    degerler["offset"] = offset
+    satirlar = sorgula(
+        f"""
+        SELECT k.id::text AS id, k.slug, k.ad, k.dogum_yil, k.olum_yil,
+               k.yayin_durumu, k.dogrulayan,
+               (SELECT count(*) FROM kisi_nokta kn WHERE kn.kisi_id = k.id) AS nokta_sayisi
+        FROM kisi k
+        {nerede}
+        ORDER BY k.ad
+        LIMIT %(limit)s OFFSET %(offset)s
+        """,
+        degerler,
+    )
+    return satirlar, toplam
+
+
+def yonetim_kisi(slug: str) -> dict | None:
+    """Tek kişi ve bağlı noktaları."""
+    kisi = sorgula_tek(
+        """
+        SELECT id::text AS id, slug, ad, dogum_yil, olum_yil, biyografi,
+               kaynak_id::text AS kaynak_id, yayin_durumu, dogrulayan, dogrulama_at
+        FROM kisi
+        WHERE slug = %(slug)s
+        """,
+        {"slug": slug},
+    )
+    if kisi is None:
+        return None
+    kisi["noktalar"] = sorgula(
+        """
+        SELECT n.slug, n.ad, n.ilce, kn.iliski
+        FROM kisi_nokta kn
+        JOIN nokta n ON n.id = kn.nokta_id
+        WHERE kn.kisi_id = %(kisi_id)s::uuid
+        ORDER BY n.ad, kn.iliski
+        """,
+        {"kisi_id": kisi["id"]},
+    )
+    return kisi
+
+
+def kisi_ekle(alanlar: dict) -> str:
+    """Yeni kişi ekler, slug'ı döndürür."""
+    satir = sorgula_tek(
+        """
+        INSERT INTO kisi (slug, ad, dogum_yil, olum_yil, biyografi,
+                          yayin_durumu, dogrulayan, dogrulama_at)
+        VALUES (%(slug)s, %(ad)s, %(dogum_yil)s, %(olum_yil)s, %(biyografi)s,
+                %(yayin_durumu)s, %(dogrulayan)s,
+                CASE WHEN %(dogrulayan)s::text IS NULL THEN NULL ELSE now() END)
+        RETURNING slug
+        """,
+        alanlar,
+    )
+    return satir["slug"] if satir else alanlar["slug"]
+
+
+def kisi_guncelle(slug: str, alanlar: dict) -> int:
+    """Kişi satırını günceller. Yalnız izin verilen alanlar yazılır."""
+    izinli = {
+        "ad", "dogum_yil", "olum_yil", "biyografi",
+        "yayin_durumu", "dogrulayan", "kaynak_id",
+    }
+    yazilacak = {k: v for k, v in alanlar.items() if k in izinli}
+    if not yazilacak:
+        return 0
+    kumeler = ", ".join(f"{k} = %({k})s" for k in yazilacak)
+    if "dogrulayan" in yazilacak:
+        kumeler += (
+            ", dogrulama_at = CASE WHEN %(dogrulayan)s::text IS NULL THEN NULL ELSE now() END"
+        )
+    yazilacak["slug"] = slug
+    return calistir(f"UPDATE kisi SET {kumeler} WHERE slug = %(slug)s", yazilacak)
+
+
+def kisi_nokta_ekle(kisi_id: str, nokta_slug: str, iliski: str) -> int:
+    """Kişiyi bir noktaya bağlar; bağ zaten varsa hiçbir şey yapmaz."""
+    return calistir(
+        """
+        INSERT INTO kisi_nokta (kisi_id, nokta_id, iliski)
+        SELECT %(kisi_id)s::uuid, n.id, %(iliski)s
+        FROM nokta n
+        WHERE n.slug = %(nokta_slug)s
+        ON CONFLICT (kisi_id, nokta_id, iliski) DO NOTHING
+        """,
+        {"kisi_id": kisi_id, "nokta_slug": nokta_slug, "iliski": iliski},
+    )
+
+
+def kisi_nokta_sil(kisi_id: str, nokta_slug: str, iliski: str) -> int:
+    """Kişi–nokta bağını kaldırır."""
+    return calistir(
+        """
+        DELETE FROM kisi_nokta kn
+        USING nokta n
+        WHERE kn.nokta_id = n.id
+          AND kn.kisi_id = %(kisi_id)s::uuid
+          AND n.slug = %(nokta_slug)s
+          AND kn.iliski = %(iliski)s
+        """,
+        {"kisi_id": kisi_id, "nokta_slug": nokta_slug, "iliski": iliski},
+    )
+
+
+def kisi_sayilari() -> dict:
+    """Kişi listesi başlığındaki sayaçlar."""
+    satir = sorgula_tek(
+        """
+        SELECT count(*) FILTER (WHERE yayin_durumu = 'taslak')    AS taslak,
+               count(*) FILTER (WHERE yayin_durumu = 'dogrulama') AS dogrulama,
+               count(*) FILTER (WHERE yayin_durumu = 'yayinda')   AS yayinda,
+               count(*) FILTER (WHERE yayin_durumu = 'arsiv')     AS arsiv,
+               count(*)                                           AS toplam
+        FROM kisi
+        """
+    ) or {}
+    return {k: int(v or 0) for k, v in satir.items()}
+
+
+def nokta_secenekleri(arama: str | None = None, limit: int = 200) -> list[dict]:
+    """Kişiye bağlanacak nokta seçenekleri."""
+    if arama:
+        return sorgula(
+            """
+            SELECT slug, ad, ilce FROM nokta
+            WHERE aktif AND (ad ILIKE %(arama)s OR slug ILIKE %(arama)s)
+            ORDER BY ad LIMIT %(limit)s
+            """,
+            {"arama": f"%{arama}%", "limit": limit},
+        )
+    return sorgula(
+        "SELECT slug, ad, ilce FROM nokta WHERE aktif ORDER BY ad LIMIT %(limit)s",
+        {"limit": limit},
+    )

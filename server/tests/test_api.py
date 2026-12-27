@@ -681,3 +681,257 @@ def test_dogrulama_donus_adresi_sorgu_ekler(istemci):
         data={"durum": "bekliyor", "donus": "/yonetim/dogrulama"},
         follow_redirects=False,
     )
+
+
+# ── C3: Tarihî kişi yönetimi ──────────────────────────────────
+
+_TEST_SLUG = "c3-test-kisi"
+
+
+def _kisi_temizle() -> None:
+    """Test kişisini ve bağlarını siler (yalnız kendi ürettiği satır)."""
+    from app.veritabani import calistir
+
+    calistir("DELETE FROM kisi WHERE slug = %(slug)s", {"slug": _TEST_SLUG})
+
+
+@pytest.fixture()
+def kisi_istemci(istemci):
+    _kisi_temizle()
+    yield istemci
+    _kisi_temizle()
+
+
+def test_kisi_listesi_bos_ya_dolu(kisi_istemci):
+    """Kişi listesi açılır; sayaçlar basılır."""
+    yanit = kisi_istemci.get("/yonetim/kisiler")
+    assert yanit.status_code == 200
+    assert "Hepsi" in yanit.text
+    assert "Yeni kişi" in yanit.text
+
+
+def test_kisi_yeni_formu(kisi_istemci):
+    """Boş kişi formu açılır; slug ve doğum/ölüm alanları gelir."""
+    yanit = kisi_istemci.get("/yonetim/kisi/yeni")
+    assert yanit.status_code == 200
+    for alan in ('name="ad"', 'name="slug"', 'name="dogum_yil"', 'name="yayin_durumu"'):
+        assert alan in yanit.text
+
+
+def test_kisi_detay_iliski_secenekleri(kisi_istemci):
+    """Kişi detayında nokta bağlama ilişki seçenekleri gelir."""
+    kisi_istemci.post(
+        "/yonetim/kisi/yeni",
+        data={"ad": "Ç3 Test Kişi", "yayin_durumu": "taslak"},
+        follow_redirects=False,
+    )
+    yanit = kisi_istemci.get(f"/yonetim/kisi/{_TEST_SLUG}")
+    assert yanit.status_code == 200
+    for iliski in ("dogdu", "yasadigi", "yaptirdigi", "defnedildigi"):
+        assert iliski in yanit.text
+
+
+def test_kisi_ekle_slug_uretir(kisi_istemci):
+    """Slug boş bırakılınca addan üretilir; Türkçe harfler ASCII'ye döner."""
+    yanit = kisi_istemci.post(
+        "/yonetim/kisi/yeni",
+        data={
+            "ad": "Ç3 Test Kişi",
+            "dogum_yil": "1881",
+            "olum_yil": "1938",
+            "biyografi": "Deneme.",
+            "yayin_durumu": "taslak",
+        },
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert _TEST_SLUG in yanit.headers["location"]
+
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT ad, dogum_yil, olum_yil, yayin_durumu, dogrulayan, dogrulama_at "
+        "FROM kisi WHERE slug = %(slug)s",
+        {"slug": _TEST_SLUG},
+    )
+    assert satir["ad"] == "Ç3 Test Kişi"
+    assert satir["dogum_yil"] == 1881
+    assert satir["olum_yil"] == 1938
+    assert satir["yayin_durumu"] == "taslak"
+    assert satir["dogrulayan"] is None
+    assert satir["dogrulama_at"] is None
+
+
+def test_kisi_ayni_slug_reddedilir(kisi_istemci):
+    """Var olan slug ikinci kez eklenmez."""
+    veri = {"ad": "Ç3 Test Kişi", "yayin_durumu": "taslak"}
+    kisi_istemci.post("/yonetim/kisi/yeni", data=veri, follow_redirects=False)
+    yanit = kisi_istemci.post("/yonetim/kisi/yeni", data=veri, follow_redirects=False)
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+    assert "zaten" in yanit.headers["location"]
+
+
+def test_kisi_yayinda_dogrulayansiz_reddedilir(kisi_istemci):
+    """Yayına almak doğrulayan ister."""
+    yanit = kisi_istemci.post(
+        "/yonetim/kisi/yeni",
+        data={"ad": "Ç3 Test Kişi", "yayin_durumu": "yayinda"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+
+    from app.veritabani import sorgula_tek
+
+    assert sorgula_tek(
+        "SELECT 1 AS v FROM kisi WHERE slug = %(slug)s", {"slug": _TEST_SLUG}
+    ) is None
+
+
+def test_kisi_yayinda_dogrulayanla_yazilir(kisi_istemci):
+    """Doğrulayan verilince yayına alınır ve dogrulama_at dolar."""
+    kisi_istemci.post(
+        "/yonetim/kisi/yeni",
+        data={"ad": "Ç3 Test Kişi", "yayin_durumu": "taslak"},
+        follow_redirects=False,
+    )
+    yanit = kisi_istemci.post(
+        f"/yonetim/kisi/{_TEST_SLUG}",
+        data={
+            "ad": "Ç3 Test Kişi",
+            "dogum_yil": "1881",
+            "olum_yil": "1938",
+            "biyografi": "Deneme.",
+            "yayin_durumu": "yayinda",
+            "dogrulayan": "test",
+        },
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT yayin_durumu, dogrulayan, dogrulama_at FROM kisi WHERE slug = %(slug)s",
+        {"slug": _TEST_SLUG},
+    )
+    assert satir["yayin_durumu"] == "yayinda"
+    assert satir["dogrulayan"] == "test"
+    assert satir["dogrulama_at"] is not None
+
+
+def test_kisi_nokta_bagla_ve_kaldir(kisi_istemci):
+    """Nokta bağlanır, tekrar bağlanmaz, sonra kaldırılır."""
+    kisi_istemci.post(
+        "/yonetim/kisi/yeni",
+        data={"ad": "Ç3 Test Kişi", "yayin_durumu": "taslak"},
+        follow_redirects=False,
+    )
+    bag = {"nokta_slug": "ankara-kalesi", "iliski": "yasadigi"}
+
+    yanit = kisi_istemci.post(
+        f"/yonetim/kisi/{_TEST_SLUG}/nokta", data=bag, follow_redirects=False
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+
+    yanit = kisi_istemci.post(
+        f"/yonetim/kisi/{_TEST_SLUG}/nokta", data=bag, follow_redirects=False
+    )
+    assert "hata=" in yanit.headers["location"]
+
+    from app.veritabani import sorgula_tek
+
+    assert sorgula_tek(
+        """
+        SELECT 1 AS v FROM kisi_nokta kn
+        JOIN kisi k ON k.id = kn.kisi_id
+        WHERE k.slug = %(slug)s
+        """,
+        {"slug": _TEST_SLUG},
+    ) is not None
+
+    yanit = kisi_istemci.post(
+        f"/yonetim/kisi/{_TEST_SLUG}/nokta/sil", data=bag, follow_redirects=False
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+    assert sorgula_tek(
+        """
+        SELECT 1 AS v FROM kisi_nokta kn
+        JOIN kisi k ON k.id = kn.kisi_id
+        WHERE k.slug = %(slug)s
+        """,
+        {"slug": _TEST_SLUG},
+    ) is None
+
+
+def test_kisi_gecersiz_iliski(kisi_istemci):
+    """Kapalı küme dışındaki ilişki yazılmaz."""
+    kisi_istemci.post(
+        "/yonetim/kisi/yeni",
+        data={"ad": "Ç3 Test Kişi", "yayin_durumu": "taslak"},
+        follow_redirects=False,
+    )
+    yanit = kisi_istemci.post(
+        f"/yonetim/kisi/{_TEST_SLUG}/nokta",
+        data={"nokta_slug": "ankara-kalesi", "iliski": "olabilir"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+
+
+def test_kisi_olmayan_nokta(kisi_istemci):
+    """Olmayan nokta bağlanmaz."""
+    kisi_istemci.post(
+        "/yonetim/kisi/yeni",
+        data={"ad": "Ç3 Test Kişi", "yayin_durumu": "taslak"},
+        follow_redirects=False,
+    )
+    yanit = kisi_istemci.post(
+        f"/yonetim/kisi/{_TEST_SLUG}/nokta",
+        data={"nokta_slug": "olmayan-nokta", "iliski": "dogdu"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+
+
+def test_kisi_detay_404(kisi_istemci):
+    """Olmayan kişi 404 döner."""
+    assert kisi_istemci.get("/yonetim/kisi/olmayan-kisi").status_code == 404
+
+
+def test_kisi_durum_suzgeci(kisi_istemci):
+    """Durum süzgeci sayfayı daraltır."""
+    yanit = kisi_istemci.get("/yonetim/kisiler?durum=yayinda")
+    assert yanit.status_code == 200
+    assert "Yayında" in yanit.text
+    assert kisi_istemci.get("/yonetim/kisiler?durum=olabilir").status_code == 200
+
+
+def test_rozet_sayfaya_gore_degisir(istemci):
+    """Üst rozet her bölümde kendi kodunu yazar."""
+    beklenen = {
+        "/yonetim": "C1 · nokta yönetimi",
+        "/yonetim/dogrulama": "C2 · kaynak doğrulama",
+        "/yonetim/kisiler": "C3 · tarihî kişi yönetimi",
+        "/yonetim/kisi/yeni": "C3 · tarihî kişi yönetimi",
+    }
+    for adres, rozet in beklenen.items():
+        yanit = istemci.get(adres)
+        assert yanit.status_code == 200
+        assert rozet in yanit.text, adres
+
+
+def test_ust_sayac_bos_kalmaz(istemci):
+    """Üst sağdaki sayaç her listede sayı yazar."""
+    for adres in ("/yonetim", "/yonetim/dogrulama", "/yonetim/kisiler"):
+        govde = istemci.get(adres).text
+        assert "opacity:.75" in govde
+        parca = govde.split('opacity:.75">', 1)[1].split("<", 1)[0]
+        assert parca.strip().endswith("kayıt"), (adres, parca)
+        assert parca.strip()[0].isdigit(), (adres, parca)

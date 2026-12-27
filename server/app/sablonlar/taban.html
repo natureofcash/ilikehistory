@@ -51,6 +51,8 @@
   .bildirim { padding:9px 12px; border-radius:8px; font-size:13px; margin-bottom:14px;
               background:#e8f5ec; border:1px solid #bfe0c9; color:#1d6b34; }
   .etiket.bekliyor { background:#fdf3e3; border-color:#ecd7b0; color:#8a5b12; }
+  .etiket.dogrulama { background:#fdf3e3; border-color:#ecd7b0; color:#8a5b12; }
+  .etiket.arsiv { background:#f1f3f5; border-color:#dde2e7; color:#6b7785; }
   .etiket.onaylandi { background:#e8f5ec; border-color:#bfe0c9; color:#1d6b34; }
   .etiket.reddedildi { background:#fbeceb; border-color:#f0c9c6; color:#8f2f28; }
   button.tikli { background:var(--altin); color:var(--lacivert); font-weight:600; }
@@ -62,12 +64,14 @@
 <body>
 <header>
   <h1>I Like History — Yönetim</h1>
-  <span class="rozet">C2 · kaynak doğrulama</span>
+  <span class="rozet">{{ rozet or 'Yönetim' }}</span>
   <nav style="margin-left:22px">
-    <a href="/yonetim">Noktalar</a>
-    <a href="/yonetim/dogrulama" class="secili">Doğrulama</a>
+    {% set yol = request.url.path %}
+    <a href="/yonetim" class="{{ 'secili' if yol == '/yonetim' or yol.startswith('/yonetim/nokta') else '' }}">Noktalar</a>
+    <a href="/yonetim/kisiler" class="{{ 'secili' if yol.startswith('/yonetim/kisi') else '' }}">Kişiler</a>
+    <a href="/yonetim/dogrulama" class="{{ 'secili' if yol.startswith('/yonetim/dogrulama') else '' }}">Doğrulama</a>
   </nav>
-  <span style="margin-left:auto;font-size:12px;opacity:.75">{{ toplam }} nokta</span>
+  {% if sayac is defined or toplam %}<span style="margin-left:auto;font-size:12px;opacity:.75">{{ sayac if sayac is defined else toplam }} kayıt</span>{% endif %}
 </header>
 <main>
 {% block icerik %}{% endblock %}

@@ -230,6 +230,7 @@ def yonetim_listesi(
             "onceki_adres": _sayfa_adresi(max(offset - limit, 0), limit, arama),
             "sonraki_adres": _sayfa_adresi(offset + limit, limit, arama),
             "aralik": f"{offset + 1}–{son} / {toplam}" if toplam else "0 kayıt",
+            "rozet": "C1 · nokta yönetimi",
             "mesaj": mesaj,
         },
     )
@@ -259,6 +260,7 @@ def yonetim_detay(
         {
             "n": kayit,
             "durumlar": _durumlar(kayit.get("yayin_durumu")),
+            "rozet": "C1 · nokta yönetimi",
             "mesaj": mesaj,
             "hata": hata,
         },
@@ -377,6 +379,9 @@ def dogrulama_kuyrugu(
             "aralik": f"{offset + 1}–{son} / {toplam}" if toplam else "0 kayıt",
             "donus": _dogrulama_adresi(offset, limit, durum, arama),
             "varsayilan_dogrulayan": "kivanc",
+            "rozet": "C2 · kaynak doğrulama",
+            "toplam": toplam,
+            "sayac": medya_toplam + kaynak_toplam,
             "mesaj": mesaj,
             "hata": hata,
         },
@@ -434,3 +439,235 @@ def kaynak_dogrula_kaydet(
     return RedirectResponse(
         _donus_adresi(donus, "mesaj", f"kaynak+{durum}"), status_code=303
     )
+
+
+# ── C3: Tarihî kişi yönetimi ──────────────────────────────────
+
+_ILISKILER = ("dogdu", "yasadigi", "yaptirdigi", "defnedildigi", "eser_biraktigi", "ad_verdigi")
+_KISI_DURUMLARI = ("taslak", "dogrulama", "yayinda", "arsiv")
+
+
+def _sluglastir(metin: str) -> str:
+    """Türkçe karakterleri ASCII'ye çevirip slug üretir."""
+    esleme = {"ı": "i", "İ": "i", "ş": "s", "Ş": "s", "ğ": "g", "Ğ": "g",
+              "ü": "u", "Ü": "u", "ö": "o", "Ö": "o", "ç": "c", "Ç": "c"}
+    for kaynak, hedef in esleme.items():
+        metin = metin.replace(kaynak, hedef)
+    metin = metin.lower()
+    parcalar = [p for p in "".join(c if c.isalnum() else " " for c in metin).split() if p]
+    return "-".join(parcalar) or "kisi"
+
+
+def _kisi_adresi(slug: str, anahtar: str, deger: str) -> str:
+    return f"/yonetim/kisi/{slug}?{anahtar}={deger}"
+
+
+@app.get("/yonetim/kisiler", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_kisi_listesi(
+    request: Request,
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=_YONETIM_LIMIT, ge=1, le=200),
+    arama: str | None = Query(default=None),
+    durum: str | None = Query(default=None),
+    mesaj: str | None = Query(default=None),
+    hata: str | None = Query(default=None),
+):
+    """Kişi listesi: yayın durumu ve bağlı nokta sayısı."""
+    satirlar, toplam = sorgular.yonetim_kisileri(limit, offset, arama, durum)
+    son = min(offset + limit, toplam)
+    adres = f"/yonetim/kisiler?offset={offset}&limit={limit}"
+    if durum:
+        adres += f"&durum={durum}"
+    if arama:
+        adres += f"&arama={arama}"
+    return _sablonlar.TemplateResponse(
+        request,
+        "kisi_liste.html",
+        {
+            "kisiler": satirlar,
+            "sayilar": sorgular.kisi_sayilari(),
+            "toplam": toplam,
+            "offset": offset,
+            "limit": limit,
+            "arama": arama,
+            "durum": durum,
+            "onceki_var": offset > 0,
+            "sonraki_var": offset + limit < toplam,
+            "onceki_adres": f"/yonetim/kisiler?offset={max(offset - limit, 0)}&limit={limit}"
+            + (f"&durum={durum}" if durum else "")
+            + (f"&arama={arama}" if arama else ""),
+            "sonraki_adres": f"/yonetim/kisiler?offset={offset + limit}&limit={limit}"
+            + (f"&durum={durum}" if durum else "")
+            + (f"&arama={arama}" if arama else ""),
+            "aralik": f"{offset + 1}–{son} / {toplam}" if toplam else "0 kayıt",
+            "rozet": "C3 · tarihî kişi yönetimi",
+            "mesaj": mesaj,
+            "hata": hata,
+        },
+    )
+
+
+def _kisi_formu(kayit: dict | None, durumlar: list[dict], noktalar: list[dict]) -> dict:
+    return {
+        "k": kayit or {},
+        "durumlar": durumlar,
+        "noktalar": noktalar,
+        "ilisikler": _ILISKILER,
+    }
+
+
+@app.get("/yonetim/kisi/yeni", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_kisi_yeni(request: Request, hata: str | None = Query(default=None)):
+    """Boş kişi formu."""
+    return _sablonlar.TemplateResponse(
+        request,
+        "kisi_detay.html",
+        {
+            **_kisi_formu(
+                None,
+                [{"deger": d, "secili": d == "taslak"} for d in _KISI_DURUMLARI],
+                sorgular.nokta_secenekleri(),
+            ),
+            "yeni": True,
+            "rozet": "C3 · tarihî kişi yönetimi",
+            "mesaj": None,
+            "hata": hata,
+        },
+    )
+
+
+@app.post("/yonetim/kisi/yeni", tags=["yonetim"])
+def yonetim_kisi_ekle(
+    ad: str = Form(...),
+    slug: str = Form(default=""),
+    dogum_yil: str = Form(default=""),
+    olum_yil: str = Form(default=""),
+    biyografi: str = Form(default=""),
+    yayin_durumu: str = Form(default="taslak"),
+    dogrulayan: str = Form(default=""),
+):
+    """Yeni kişi ekler; slug boşsa addan üretilir."""
+    ad_temiz = ad.strip()
+    if not ad_temiz:
+        return RedirectResponse("/yonetim/kisi/yeni?hata=Ad+zorunlu", status_code=303)
+    slug_temiz = _sluglastir(slug.strip() or ad_temiz)
+    dogrulayan_temiz = dogrulayan.strip() or None
+    if yayin_durumu == "yayinda" and dogrulayan_temiz is None:
+        return RedirectResponse(
+            "/yonetim/kisi/yeni?hata=Yayina+almak+icin+dogrulayan+zorunlu", status_code=303
+        )
+    if sorgular.yonetim_kisi(slug_temiz) is not None:
+        return RedirectResponse(
+            f"/yonetim/kisi/yeni?hata=Bu+slug+zaten+var:+{slug_temiz}", status_code=303
+        )
+    sorgular.kisi_ekle(
+        {
+            "slug": slug_temiz,
+            "ad": ad_temiz,
+            "dogum_yil": _sayi(dogum_yil, None),
+            "olum_yil": _sayi(olum_yil, None),
+            "biyografi": biyografi.strip() or None,
+            "yayin_durumu": yayin_durumu if yayin_durumu in _KISI_DURUMLARI else "taslak",
+            "dogrulayan": dogrulayan_temiz,
+        }
+    )
+    return RedirectResponse(f"/yonetim/kisiler?mesaj={slug_temiz}+eklendi", status_code=303)
+
+
+@app.get("/yonetim/kisi/{slug}", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_kisi_detay(
+    request: Request,
+    slug: str,
+    mesaj: str | None = Query(default=None),
+    hata: str | None = Query(default=None),
+):
+    """Tek kişinin düzenleme formu ve bağlı noktaları."""
+    kayit = sorgular.yonetim_kisi(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"kisi bulunamadi: {slug}")
+    return _sablonlar.TemplateResponse(
+        request,
+        "kisi_detay.html",
+        {
+            **_kisi_formu(
+                kayit,
+                [{"deger": d, "secili": d == kayit.get("yayin_durumu")} for d in _KISI_DURUMLARI],
+                sorgular.nokta_secenekleri(),
+            ),
+            "yeni": False,
+            "rozet": "C3 · tarihî kişi yönetimi",
+            "sayac": len(kayit.get("noktalar") or []),
+            "mesaj": mesaj,
+            "hata": hata,
+        },
+    )
+
+
+@app.post("/yonetim/kisi/{slug}", tags=["yonetim"])
+def yonetim_kisi_kaydet(
+    slug: str,
+    ad: str = Form(...),
+    dogum_yil: str = Form(default=""),
+    olum_yil: str = Form(default=""),
+    biyografi: str = Form(default=""),
+    yayin_durumu: str = Form(default="taslak"),
+    dogrulayan: str = Form(default=""),
+):
+    """Kişi satırını kaydeder."""
+    kayit = sorgular.yonetim_kisi(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"kisi bulunamadi: {slug}")
+
+    dogrulayan_temiz = dogrulayan.strip() or None
+    if yayin_durumu == "yayinda" and dogrulayan_temiz is None:
+        return RedirectResponse(
+            _kisi_adresi(slug, "hata", "Yayina+almak+icin+dogrulayan+zorunlu"), status_code=303
+        )
+    sorgular.kisi_guncelle(
+        slug,
+        {
+            "ad": ad.strip(),
+            "dogum_yil": _sayi(dogum_yil, None),
+            "olum_yil": _sayi(olum_yil, None),
+            "biyografi": biyografi.strip() or None,
+            "yayin_durumu": yayin_durumu if yayin_durumu in _KISI_DURUMLARI else "taslak",
+            "dogrulayan": dogrulayan_temiz,
+        },
+    )
+    return RedirectResponse(_kisi_adresi(slug, "mesaj", "kaydedildi"), status_code=303)
+
+
+@app.post("/yonetim/kisi/{slug}/nokta", tags=["yonetim"])
+def yonetim_kisi_nokta_ekle(
+    slug: str,
+    nokta_slug: str = Form(...),
+    iliski: str = Form(...),
+):
+    """Kişiyi bir noktaya bağlar."""
+    kayit = sorgular.yonetim_kisi(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"kisi bulunamadi: {slug}")
+    if iliski not in _ILISKILER:
+        return RedirectResponse(_kisi_adresi(slug, "hata", "Gecersiz+iliski"), status_code=303)
+    yazilan = sorgular.kisi_nokta_ekle(kayit["id"], nokta_slug.strip(), iliski)
+    if yazilan == 0:
+        return RedirectResponse(
+            _kisi_adresi(slug, "hata", "Nokta+bulunamadi+ya+da+bag+zaten+var"), status_code=303
+        )
+    return RedirectResponse(_kisi_adresi(slug, "mesaj", "nokta+baglandi"), status_code=303)
+
+
+@app.post("/yonetim/kisi/{slug}/nokta/sil", tags=["yonetim"])
+def yonetim_kisi_nokta_sil(
+    slug: str,
+    nokta_slug: str = Form(...),
+    iliski: str = Form(...),
+):
+    """Kişi–nokta bağını kaldırır."""
+    kayit = sorgular.yonetim_kisi(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"kisi bulunamadi: {slug}")
+    silinen = sorgular.kisi_nokta_sil(kayit["id"], nokta_slug.strip(), iliski)
+    if silinen == 0:
+        return RedirectResponse(_kisi_adresi(slug, "hata", "Bag+bulunamadi"), status_code=303)
+    return RedirectResponse(_kisi_adresi(slug, "mesaj", "bag+kaldirildi"), status_code=303)

@@ -1,0 +1,126 @@
+{% extends "taban.html" %}
+{% block icerik %}
+{% if mesaj %}<div class="bildirim">{{ mesaj }}</div>{% endif %}
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+
+<div class="ust">
+  <div>
+    <a href="/yonetim/kisiler" style="font-size:12px">← Kişi listesi</a>
+    <h2 style="margin:6px 0 0;font-size:18px">
+      {% if yeni %}Yeni kişi{% else %}{{ k.ad }}{% endif %}
+    </h2>
+    {% if not yeni %}
+    <div style="font-size:12px;color:var(--soluk);margin-top:3px">
+      {{ k.slug }} · {{ k.yayin_durumu }}
+      {% if k.dogrulayan %} · doğrulayan: {{ k.dogrulayan }}{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="kart" style="padding:18px 20px;margin-bottom:18px">
+  <form method="post" action="{{ '/yonetim/kisi/yeni' if yeni else '/yonetim/kisi/' ~ k.slug }}">
+    <div class="izgara">
+      <div>
+        <label for="ad">Ad</label>
+        <input type="text" id="ad" name="ad" value="{{ k.ad or '' }}" style="width:100%" required>
+      </div>
+      {% if yeni %}
+      <div>
+        <label for="slug">Slug (boş bırakılırsa addan üretilir)</label>
+        <input type="text" id="slug" name="slug" value="" style="width:100%" placeholder="ornek-kisi">
+      </div>
+      {% else %}
+      <div>
+        <label>Slug</label>
+        <input type="text" value="{{ k.slug }}" style="width:100%" disabled>
+      </div>
+      {% endif %}
+      <div>
+        <label for="dogum_yil">Doğum yılı</label>
+        <input type="text" id="dogum_yil" name="dogum_yil" value="{{ k.dogum_yil if k.dogum_yil is not none else '' }}" style="width:100%" placeholder="1881">
+      </div>
+      <div>
+        <label for="olum_yil">Ölüm yılı</label>
+        <input type="text" id="olum_yil" name="olum_yil" value="{{ k.olum_yil if k.olum_yil is not none else '' }}" style="width:100%" placeholder="1938">
+      </div>
+      <div>
+        <label for="yayin_durumu">Yayın durumu</label>
+        <select id="yayin_durumu" name="yayin_durumu" style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px">
+          {% for d in durumlar %}
+          <option value="{{ d.deger }}" {% if d.secili %}selected{% endif %}>{{ d.deger }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="dogrulayan">Doğrulayan</label>
+        <input type="text" id="dogrulayan" name="dogrulayan" value="{{ k.dogrulayan or '' }}" style="width:100%" placeholder="yayında zorunlu">
+      </div>
+      <div class="tam">
+        <label for="biyografi">Biyografi</label>
+        <textarea id="biyografi" name="biyografi" style="min-height:150px">{{ k.biyografi or '' }}</textarea>
+      </div>
+    </div>
+    <div class="dugme-satiri">
+      <button type="submit">Kaydet</button>
+      <a href="/yonetim/kisiler"><button type="button" class="ikincil">Vazgeç</button></a>
+    </div>
+  </form>
+</div>
+
+{% if not yeni %}
+<div class="kart" style="margin-bottom:18px">
+  <div style="padding:12px 14px;border-bottom:1px solid var(--cizgi);font-size:12px;color:var(--soluk)">
+    <strong style="color:var(--lacivert)">Bağlı noktalar</strong> — {{ k.noktalar|length }} bağ
+  </div>
+  {% if k.noktalar %}
+  <table>
+    <thead><tr><th>Nokta</th><th>İlçe</th><th>İlişki</th><th></th></tr></thead>
+    <tbody>
+    {% for n in k.noktalar %}
+      <tr>
+        <td><a href="/yonetim/nokta/{{ n.slug }}">{{ n.ad }}</a></td>
+        <td style="font-size:12px">{{ n.ilce or '—' }}</td>
+        <td><span class="etiket">{{ n.iliski }}</span></td>
+        <td>
+          <form method="post" action="/yonetim/kisi/{{ k.slug }}/nokta/sil" style="margin:0">
+            <input type="hidden" name="nokta_slug" value="{{ n.slug }}">
+            <input type="hidden" name="iliski" value="{{ n.iliski }}">
+            <button type="submit" class="ikincil" style="padding:4px 9px;font-size:12px">Kaldır</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="bos">Bu kişiye bağlı nokta yok.</div>
+  {% endif %}
+</div>
+
+<div class="kart" style="padding:18px 20px">
+  <div style="font-size:12px;color:var(--soluk);margin-bottom:10px">
+    <strong style="color:var(--lacivert)">Nokta bağla</strong>
+  </div>
+  <form method="post" action="/yonetim/kisi/{{ k.slug }}/nokta" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px">
+      <label for="nokta_slug">Nokta</label>
+      <select id="nokta_slug" name="nokta_slug" required style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px">
+        {% for n in noktalar %}
+        <option value="{{ n.slug }}">{{ n.ad }}{% if n.ilce %} — {{ n.ilce }}{% endif %}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div style="min-width:180px">
+      <label for="iliski">İlişki</label>
+      <select id="iliski" name="iliski" required style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px">
+        {% for i in ilisikler %}
+        <option value="{{ i }}">{{ i }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Bağla</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
