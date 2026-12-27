@@ -33,6 +33,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Emulatorde Impeller/OpenGLES ilk kareyi cizemeyip ANR veriyor;
+             Skia'ya dusuruldu. Fiziksel cihazda kaldirilabilir. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false" />
     </application>
 
     <!-- Android 12+ için açık paket sorgusu: harita karoları ve ses için. -->
