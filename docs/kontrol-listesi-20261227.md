@@ -1,6 +1,6 @@
 # I Like History — Proje Kontrol Listesi
 
-Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `d3d8c9b`
+Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `5adb0b8`
 Durum: **13 / 43 tamam**
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
@@ -24,11 +24,11 @@ cihazda denenmediyse işaretlenmez.
 |---|---|---|---|
 | B1 | Tarihî nokta veri modelini tasarla | ✅ | `docs/veri-modeli.md` — `nokta` tablosu |
 | B2 | Kaynak ve doğrulama tablolarını oluştur | ✅ | `kaynak` tablosu + `icerik.yayin_durumu` (belge düzeyinde) |
-| B3 | Tarihî kişi ve ziyaret tablolarını oluştur | ✅ | `kisi` + `kisi_nokta`; yayın doğrulama ve yıl sırası kısıtları canlıda sınandı — `db/goc_b3_b4_b5.sql` |
-| B4 | Mimari dönüşüm geçmişini tasarla | ✅ | `mimari_donusum`; tür kapalı küme, boş açıklama reddedildi, `kaynak_id` + `yil` indeksi |
-| B5 | Medya ve lisans kayıtlarını oluştur | ✅ | `medya.lisans` kapalı küme (9 tür), `lisans_metni` zorunlu, CC lisansında `lisans_url` zorunlu |
+| B3 | Tarihî kişi ve ziyaret tablolarını oluştur | ✅ | `kisi` + `kisi_nokta`; yayın doğrulama ve yıl sırası kısıtları canlıda sınandı — `db/goc_b3_b4_b5.sql`; API `/kisiler`, `/kisiler/{slug}`, `/noktalar/{slug}/kisiler` |
+| B4 | Mimari dönüşüm geçmişini tasarla | ✅ | `mimari_donusum`; tür kapalı küme, boş açıklama reddedildi; API `/noktalar/{slug}/mimari` eskiden yeniye sıralı |
+| B5 | Medya ve lisans kayıtlarını oluştur | ✅ | `medya.lisans` kapalı küme (9 tür), `lisans_metni` zorunlu, CC lisansında `lisans_url` zorunlu; API `/noktalar/{slug}/medya` |
 | B6 | PostgreSQL + PostGIS kur | ✅ | `C:/pg` + `C:/pgdata`, port 5433, PostGIS 3.7; `EXPLAIN` → `Index Scan using nokta_konum_gix`, 11,097 ms — `docs/postgis-kurulumu-20261227.md`, commit `45100ee` |
-| B7 | Ortak API oluştur | ✅ | `server/` FastAPI, 5 uç, port 8099; `pytest` 16/16 — commit `212e13d` |
+| B7 | Ortak API oluştur | ✅ | `server/` FastAPI, **10 uç**, port 8099; `pytest` 28/28 — commit `212e13d` + B3/B4/B5 uçları |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |
 
 ## C. Yönetim paneli — 0/6

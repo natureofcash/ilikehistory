@@ -10,7 +10,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import sorgular
 from .ayarlar import ayarlar
 from .semalar import (
+    KisiDetay,
+    KisiListesi,
+    MedyaKaydi,
+    MimariDonusum,
     NoktaDetay,
+    NoktaKisisi,
     NoktaListesi,
     Saglik,
     Sayfalama,
@@ -118,3 +123,64 @@ def yakin(
 def kategoriler() -> list[dict]:
     """Kategori listesi ve her kategorideki nokta sayısı."""
     return sorgular.kategoriler()
+
+
+# ── B3: Tarihî kişi ────────────────────────────────────────────
+
+
+@app.get("/kisiler", response_model=KisiListesi, tags=["kisi"])
+def kisiler(
+    limit: int = Query(default=None, ge=1, le=500),
+    offset: int = Query(default=0, ge=0),
+    arama: str | None = Query(default=None, description="Ad içinde metin araması"),
+) -> KisiListesi:
+    """Yayındaki tarihî kişiler, sayfalanmış."""
+    ayar = ayarlar()
+    gercek_limit = min(limit or ayar.varsayilan_limit, ayar.en_yuksek_limit)
+    satirlar, toplam = sorgular.kisi_listesi(gercek_limit, offset, arama)
+    return KisiListesi(
+        sayfalama=Sayfalama(toplam=toplam, limit=gercek_limit, offset=offset),
+        kisiler=satirlar,
+    )
+
+
+@app.get("/kisiler/{slug}", response_model=KisiDetay, tags=["kisi"])
+def kisi_detay(slug: str) -> KisiDetay:
+    """Tek kişi ve bağlı olduğu noktalar."""
+    kayit = sorgular.kisi_detay(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"kisi bulunamadi: {slug}")
+    return KisiDetay(**kayit)
+
+
+@app.get("/noktalar/{slug}/kisiler", response_model=list[NoktaKisisi], tags=["kisi"])
+def nokta_kisileri(slug: str) -> list[NoktaKisisi]:
+    """Bir noktaya bağlı kişiler."""
+    kayit = sorgular.nokta_kisileri(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
+    return [NoktaKisisi(**s) for s in kayit]
+
+
+# ── B4: Mimari dönüşüm ────────────────────────────────────────
+
+
+@app.get("/noktalar/{slug}/mimari", response_model=list[MimariDonusum], tags=["nokta"])
+def nokta_mimari(slug: str) -> list[MimariDonusum]:
+    """Bir noktanın mimari dönüşüm geçmişi."""
+    kayit = sorgular.nokta_mimari(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
+    return [MimariDonusum(**s) for s in kayit]
+
+
+# ── B5: Medya ─────────────────────────────────────────────────
+
+
+@app.get("/noktalar/{slug}/medya", response_model=list[MedyaKaydi], tags=["nokta"])
+def nokta_medya(slug: str) -> list[MedyaKaydi]:
+    """Bir noktanın medya ve lisans kayıtları."""
+    kayit = sorgular.nokta_medya(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
+    return [MedyaKaydi(**s) for s in kayit]

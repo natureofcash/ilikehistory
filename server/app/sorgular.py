@@ -148,3 +148,116 @@ def kategoriler() -> list[dict]:
         ORDER BY adet DESC, kategori
         """
     )
+
+
+# ── B3: Tarihî kişi ────────────────────────────────────────────
+
+
+def kisi_listesi(limit: int, offset: int, arama: str | None = None) -> tuple[list[dict], int]:
+    """Kişi listesi ve toplam sayı. Yalnız yayındaki kişiler döner."""
+    kosullar = ["yayin_durumu = 'yayinda'"]
+    degerler: dict = {}
+    if arama:
+        kosullar.append("ad ILIKE %(arama)s")
+        degerler["arama"] = f"%{arama}%"
+    nerede = f"WHERE {' AND '.join(kosullar)}"
+
+    toplam_satir = sorgula_tek(f"SELECT count(*) AS toplam FROM kisi {nerede}", degerler)
+    toplam = int(toplam_satir["toplam"]) if toplam_satir else 0
+
+    degerler["limit"] = limit
+    degerler["offset"] = offset
+    satirlar = sorgula(
+        f"""
+        SELECT id::text AS id, slug, ad, dogum_yil, olum_yil, biyografi
+        FROM kisi
+        {nerede}
+        ORDER BY ad
+        LIMIT %(limit)s OFFSET %(offset)s
+        """,
+        degerler,
+    )
+    return satirlar, toplam
+
+
+def kisi_detay(slug: str) -> dict | None:
+    """Tek kişi ve bağlı olduğu noktalar."""
+    kisi = sorgula_tek(
+        """
+        SELECT id::text AS id, slug, ad, dogum_yil, olum_yil, biyografi,
+               yayin_durumu, dogrulayan
+        FROM kisi
+        WHERE slug = %(slug)s
+        """,
+        {"slug": slug},
+    )
+    if kisi is None:
+        return None
+    kisi["noktalar"] = sorgula(
+        """
+        SELECT n.slug, n.ad, n.kategori, kn.iliski
+        FROM kisi_nokta kn
+        JOIN nokta n ON n.id = kn.nokta_id
+        WHERE kn.kisi_id = %(kisi_id)s::uuid AND n.aktif
+        ORDER BY n.ad
+        """,
+        {"kisi_id": kisi["id"]},
+    )
+    return kisi
+
+
+def nokta_kisileri(slug: str) -> list[dict] | None:
+    """Bir noktaya bağlı kişiler. Nokta yoksa None."""
+    var_mi = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = %(slug)s", {"slug": slug})
+    if var_mi is None:
+        return None
+    return sorgula(
+        """
+        SELECT k.slug, k.ad, k.dogum_yil, k.olum_yil, kn.iliski
+        FROM kisi_nokta kn
+        JOIN kisi k ON k.id = kn.kisi_id
+        WHERE kn.nokta_id = %(nokta_id)s::uuid
+        ORDER BY k.ad
+        """,
+        {"nokta_id": var_mi["id"]},
+    )
+
+
+# ── B4: Mimari dönüşüm ────────────────────────────────────────
+
+
+def nokta_mimari(slug: str) -> list[dict] | None:
+    """Bir noktanın mimari dönüşüm geçmişi, eskiden yeniye. Nokta yoksa None."""
+    var_mi = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = %(slug)s", {"slug": slug})
+    if var_mi is None:
+        return None
+    return sorgula(
+        """
+        SELECT md.id::text AS id, md.tur, md.yil, md.aciklama,
+               md.kaynak_id::text AS kaynak_id, md.medya_id::text AS medya_id
+        FROM mimari_donusum md
+        WHERE md.nokta_id = %(nokta_id)s::uuid
+        ORDER BY md.yil NULLS LAST, md.tur
+        """,
+        {"nokta_id": var_mi["id"]},
+    )
+
+
+# ── B5: Medya ─────────────────────────────────────────────────
+
+
+def nokta_medya(slug: str) -> list[dict] | None:
+    """Bir noktanın medya kayıtları. Nokta yoksa None."""
+    var_mi = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = %(slug)s", {"slug": slug})
+    if var_mi is None:
+        return None
+    return sorgula(
+        """
+        SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
+               lisans_metni, lisans_url, kaynak_url, yukleyen
+        FROM medya
+        WHERE nokta_id = %(nokta_id)s::uuid
+        ORDER BY tur, olusturma_at
+        """,
+        {"nokta_id": var_mi["id"]},
+    )

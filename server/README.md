@@ -68,4 +68,22 @@ cd server
 ```
 
 Testler canlı veritabanı ister; ayakta değilse `skip` ile atlanır.
-Ölçülen sonuç: **16 test geçti** (27.12.2026).
+Ölçülen sonuç: **28 test geçti** (27.12.2026).
+
+## Uçlar
+
+| Uç | Ne döner |
+|---|---|
+| `GET /saglik` | servis, veritabanı, PostGIS sürümü, nokta sayısı |
+| `GET /noktalar` | süzgeçli, sayfalanmış nokta listesi |
+| `GET /noktalar/{slug}` | tek nokta, açıklama ve YouTube referansı |
+| `GET /yakin` | merkeze yarıçap içindeki noktalar, yakından uzağa |
+| `GET /kategoriler` | kategori ve nokta sayısı |
+| `GET /kisiler` | yayındaki tarihî kişiler, sayfalanmış |
+| `GET /kisiler/{slug}` | tek kişi ve bağlı noktaları |
+| `GET /noktalar/{slug}/kisiler` | noktaya bağlı kişiler |
+| `GET /noktalar/{slug}/mimari` | mimari dönüşüm geçmişi, eskiden yeniye |
+| `GET /noktalar/{slug}/medya` | medya ve lisans kayıtları |
+
+Alt kaynak uçları (`/kisiler`, `/mimari`, `/medya`) nokta yoksa **404** döner;
+nokta varsa ama bağlı kayıt yoksa boş liste `[]` döner.

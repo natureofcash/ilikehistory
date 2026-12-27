@@ -72,3 +72,79 @@ class Saglik(BaseModel):
     veritabani: str
     postgis: str
     nokta_sayisi: int
+
+
+# ── B3: Tarihî kişi ────────────────────────────────────────────
+
+
+class KisiOzet(BaseModel):
+    """Liste yanıtlarında dönen hafif kişi."""
+
+    id: str
+    slug: str
+    ad: str
+    dogum_yil: int | None = None
+    olum_yil: int | None = None
+    biyografi: str | None = None
+
+
+class KisiNoktasi(BaseModel):
+    """Kişinin bağlı olduğu nokta ve ilişki türü."""
+
+    slug: str
+    ad: str
+    kategori: str | None = None
+    iliski: str
+
+
+class KisiDetay(KisiOzet):
+    yayin_durumu: str | None = None
+    dogrulayan: str | None = None
+    noktalar: list[KisiNoktasi] = []
+
+
+class KisiListesi(BaseModel):
+    sayfalama: Sayfalama
+    kisiler: list[KisiOzet]
+
+
+class NoktaKisisi(BaseModel):
+    """Bir noktaya bağlı kişi."""
+
+    slug: str
+    ad: str
+    dogum_yil: int | None = None
+    olum_yil: int | None = None
+    iliski: str
+
+
+# ── B4: Mimari dönüşüm ────────────────────────────────────────
+
+
+class MimariDonusum(BaseModel):
+    id: str
+    tur: str = Field(description="insa, ekleme, yikim, restorasyon, kullanim_degisikligi")
+    yil: int | None = None
+    aciklama: str
+    kaynak_id: str | None = None
+    medya_id: str | None = None
+
+
+# ── B5: Medya ─────────────────────────────────────────────────
+
+
+class MedyaKaydi(BaseModel):
+    id: str
+    tur: str = Field(description="foto, ses, video, belge, ar_model")
+    dosya_yolu: str
+    lisans: str = Field(
+        description=(
+            "cc0, cc_by, cc_by_sa, cc_by_nc, cc_by_nd, kamu_mali, "
+            "kurum_izni, telifli, bilinmiyor"
+        )
+    )
+    lisans_surum: str | None = None
+    lisans_metni: str
+    lisans_url: str | None = None
+    kaynak_url: str | None = None
+    yukleyen: str | None = None

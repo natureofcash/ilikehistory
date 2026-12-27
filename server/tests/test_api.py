@@ -135,3 +135,169 @@ def test_kategoriler(istemci):
 )
 def test_gecersiz_parametre_422(istemci, yol):
     assert istemci.get(yol).status_code == 422
+
+
+# ── B3, B4, B5 uçları ─────────────────────────────────────────
+
+
+def test_kisiler_bos_liste(istemci):
+    yanit = istemci.get("/kisiler")
+    assert yanit.status_code == 200
+    govde = yanit.json()
+    assert "sayfalama" in govde and "kisiler" in govde
+    assert govde["sayfalama"]["offset"] == 0
+    assert isinstance(govde["kisiler"], list)
+
+
+def test_kisi_yok_404(istemci):
+    assert istemci.get("/kisiler/olmayan-kisi").status_code == 404
+
+
+def test_nokta_kisileri_bos(istemci):
+    yanit = istemci.get("/noktalar/ankara-kalesi/kisiler")
+    assert yanit.status_code == 200
+    assert yanit.json() == []
+
+
+def test_nokta_kisileri_404(istemci):
+    assert istemci.get("/noktalar/olmayan-nokta/kisiler").status_code == 404
+
+
+def test_nokta_mimari_bos(istemci):
+    yanit = istemci.get("/noktalar/ankara-kalesi/mimari")
+    assert yanit.status_code == 200
+    assert yanit.json() == []
+
+
+def test_nokta_mimari_404(istemci):
+    assert istemci.get("/noktalar/olmayan-nokta/mimari").status_code == 404
+
+
+def test_nokta_medya_bos(istemci):
+    yanit = istemci.get("/noktalar/ankara-kalesi/medya")
+    assert yanit.status_code == 200
+    assert yanit.json() == []
+
+
+def test_nokta_medya_404(istemci):
+    assert istemci.get("/noktalar/olmayan-nokta/medya").status_code == 404
+
+
+def test_kisi_yayinda_gorunur(istemci):
+    """Yayındaki kişi listede ve detayda görünür; taslak görünmez."""
+    from app.veritabani import calistir, sorgula
+
+    calistir(
+        """
+        INSERT INTO kisi (slug, ad, dogum_yil, olum_yil, yayin_durumu,
+                          dogrulayan, dogrulama_at)
+        VALUES ('test-yayinda-kisi', 'Test Yayinda', 1850, 1900, 'yayinda',
+                'editor', now())
+        ON CONFLICT (slug) DO NOTHING
+        """
+    )
+    calistir(
+        """
+        INSERT INTO kisi (slug, ad, yayin_durumu)
+        VALUES ('test-taslak-kisi', 'Test Taslak', 'taslak')
+        ON CONFLICT (slug) DO NOTHING
+        """
+    )
+    try:
+        liste = istemci.get("/kisiler?limit=500").json()
+        sluglar = {k["slug"] for k in liste["kisiler"]}
+        assert "test-yayinda-kisi" in sluglar
+        assert "test-taslak-kisi" not in sluglar
+
+        detay = istemci.get("/kisiler/test-yayinda-kisi")
+        assert detay.status_code == 200
+        govde = detay.json()
+        assert govde["ad"] == "Test Yayinda"
+        assert govde["dogrulayan"] == "editor"
+        assert govde["noktalar"] == []
+    finally:
+        calistir("DELETE FROM kisi WHERE slug LIKE 'test-%-kisi'")
+
+
+def test_kisi_nokta_bagi(istemci):
+    """Kişi-nokta bağı iki yönden de okunur."""
+    from app.veritabani import calistir, sorgula, sorgula_tek
+
+    nokta = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = 'ankara-kalesi'")
+    assert nokta is not None
+    calistir(
+        """
+        INSERT INTO kisi (slug, ad, yayin_durumu, dogrulayan, dogrulama_at)
+        VALUES ('test-bagli-kisi', 'Test Bagli', 'yayinda', 'editor', now())
+        ON CONFLICT (slug) DO NOTHING
+        """
+    )
+    kisi = sorgula_tek("SELECT id::text AS id FROM kisi WHERE slug = 'test-bagli-kisi'")
+    calistir(
+        """
+        INSERT INTO kisi_nokta (kisi_id, nokta_id, iliski)
+        VALUES (%(k)s::uuid, %(n)s::uuid, 'yasadigi')
+        ON CONFLICT DO NOTHING
+        """,
+        {"k": kisi["id"], "n": nokta["id"]},
+    )
+    try:
+        noktadan = istemci.get("/noktalar/ankara-kalesi/kisiler").json()
+        assert any(k["slug"] == "test-bagli-kisi" for k in noktadan)
+        assert any(k["iliski"] == "yasadigi" for k in noktadan)
+
+        kisiden = istemci.get("/kisiler/test-bagli-kisi").json()
+        assert any(n["slug"] == "ankara-kalesi" for n in kisiden["noktalar"])
+    finally:
+        calistir("DELETE FROM kisi WHERE slug = 'test-bagli-kisi'")
+
+
+def test_mimari_kaydi_okunur(istemci):
+    """Mimari dönüşüm eskiden yeniye sıralanır."""
+    from app.veritabani import calistir, sorgula, sorgula_tek
+
+    nokta = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = 'ankara-kalesi'")
+    calistir(
+        """
+        INSERT INTO mimari_donusum (nokta_id, tur, yil, aciklama)
+        VALUES (%(n)s::uuid, 'restorasyon', 2010, 'Test restorasyon'),
+               (%(n)s::uuid, 'insa', 1200, 'Test insa')
+        """,
+        {"n": nokta["id"]},
+    )
+    try:
+        yanit = istemci.get("/noktalar/ankara-kalesi/mimari")
+        assert yanit.status_code == 200
+        govde = yanit.json()
+        assert len(govde) == 2
+        assert [s["yil"] for s in govde] == [1200, 2010]
+        assert govde[0]["tur"] == "insa"
+    finally:
+        calistir(
+            "DELETE FROM mimari_donusum WHERE aciklama LIKE 'Test %'"
+        )
+
+
+def test_medya_lisans_okunur(istemci):
+    """Medya kaydı lisans alanlarıyla döner."""
+    from app.veritabani import calistir, sorgula, sorgula_tek
+
+    nokta = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = 'ankara-kalesi'")
+    calistir(
+        """
+        INSERT INTO medya (nokta_id, tur, dosya_yolu, lisans, lisans_metni, lisans_url)
+        VALUES (%(n)s::uuid, 'foto', 'test/foto.jpg', 'cc_by', 'CC BY 4.0',
+                'https://creativecommons.org/licenses/by/4.0/')
+        """,
+        {"n": nokta["id"]},
+    )
+    try:
+        yanit = istemci.get("/noktalar/ankara-kalesi/medya")
+        assert yanit.status_code == 200
+        govde = yanit.json()
+        assert len(govde) == 1
+        assert govde[0]["lisans"] == "cc_by"
+        assert govde[0]["lisans_metni"] == "CC BY 4.0"
+        assert govde[0]["tur"] == "foto"
+    finally:
+        calistir("DELETE FROM medya WHERE dosya_yolu = 'test/foto.jpg'")

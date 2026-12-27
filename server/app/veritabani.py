@@ -58,3 +58,14 @@ def saglik_kontrolu() -> dict:
     with baglanti() as conn, conn.cursor() as cur:
         cur.execute("SELECT current_database() AS veritabani, postgis_version() AS postgis")
         return cur.fetchone()
+
+
+def calistir(sql: str, parametreler: tuple | dict | None = None) -> int:
+    """Sonuç döndürmeyen yazma işlemleri (INSERT/UPDATE/DELETE).
+
+    `sorgula` her zaman satır okumaya çalışır; yazma için bu yardımcı kullanılır.
+    Etkilenen satır sayısını döndürür.
+    """
+    with baglanti() as conn, conn.cursor() as cur:
+        cur.execute(sql, parametreler)
+        return cur.rowcount
