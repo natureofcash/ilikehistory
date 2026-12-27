@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 9', () async {
+  test('veri seti 150 nokta ve surum 10', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 9);
+    expect(veri['surum'], 10);
     expect(noktalar.length, 150);
   });
 
@@ -129,11 +129,11 @@ void main() {
     }
   });
 
-  test('medya künyesi 75 noktada ve 107 satır', () {
+  test('medya künyesi 75 noktada ve 106 satır', () {
     final medyali = noktalar.where((n) => n.medya.isNotEmpty).toList();
     expect(medyali.length, 75);
     final satir = noktalar.fold<int>(0, (t, n) => t + n.medya.length);
-    expect(satir, 107);
+    expect(satir, 106);
     for (final n in medyali) {
       for (final m in n.medya) {
         if (m.tur != 'foto') continue;
@@ -163,7 +163,7 @@ void main() {
         expect(n.sesliAnlatim, isNull, reason: '${n.ad}: sesliAnlatim dolu');
       }
     }
-    expect(sesli, 1);
+    expect(sesli, 0);
   });
 
   test('her medya satirinda dogrulama alani kapali kumeden', () {
@@ -178,6 +178,6 @@ void main() {
         );
       }
     }
-    expect(satir, 107);
+    expect(satir, 106);
   });
 }

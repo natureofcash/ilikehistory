@@ -525,7 +525,7 @@ def test_dogrulama_kuyrugu(istemci):
     yanit = istemci.get("/yonetim/dogrulama")
     assert yanit.status_code == 200
     govde = yanit.text
-    assert "Fotoğraf künyeleri" in govde
+    assert "Medya künyeleri" in govde
     assert "Kaynak künyeleri" in govde
     assert "Bekleyen" in govde
 
@@ -1331,3 +1331,164 @@ def test_yayin_toplu_dogrulayansiz(yayin_istemci):
     assert yanit.status_code == 303
     assert "dogrulayan" in yanit.headers["location"]
     assert _c6_durum(_C6_SLUG) == "taslak"
+
+
+# ── C5: Sesli anlatım yönetimi ───────────────────────────────
+
+
+def _ses_ekle(slug: str, durum: str = "bekliyor") -> str:
+    """Test için ses satırı ekler, kimliğini döndürür."""
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        """
+        INSERT INTO medya (nokta_id, tur, dosya_yolu, lisans, lisans_metni,
+                           lisans_url, dogrulama, dogrulayan)
+        SELECT id, 'ses', '/medya-dosya/c5-test.mp3', 'kamu_mali', 'Kamu malı',
+               'https://creativecommons.org/publicdomain/mark/1.0/',
+               %(durum)s, CASE WHEN %(durum)s = 'bekliyor' THEN NULL ELSE 'c5-test' END
+        FROM nokta WHERE slug = %(slug)s
+        RETURNING id::text AS id
+        """,
+        {"slug": slug, "durum": durum},
+    )
+    return satir["id"]
+
+
+def _ses_temizle() -> None:
+    from app.veritabani import calistir
+
+    calistir("DELETE FROM medya WHERE tur = 'ses' AND dosya_yolu LIKE '/medya-dosya/c5-%'")
+
+
+@pytest.fixture()
+def ses_istemci(istemci):
+    _ses_temizle()
+    yield istemci
+    _ses_temizle()
+
+
+def test_ses_panosu(ses_istemci):
+    """Ses panosu açılır; beş süzgeç ve sayaçlar gelir."""
+    yanit = ses_istemci.get("/yonetim/ses")
+    assert yanit.status_code == 200
+    assert "C5 · sesli anlatım" in yanit.text
+    for etiket in ("Sesi olan", "Sesi olmayan", "Onay bekleyen", "Onaylı", "Reddedilen"):
+        assert etiket in yanit.text
+    assert "ses kaydı" in yanit.text
+
+
+def test_ses_suzgecleri(ses_istemci):
+    """Sesli/sessiz süzgeci ses satırı eklenince değişir."""
+    sessiz = ses_istemci.get("/yonetim/ses?durum=sessiz").text
+    assert "150 kayıt" in sessiz
+
+    _ses_ekle("ankara-kalesi")
+    try:
+        sesli = ses_istemci.get("/yonetim/ses?durum=sesli").text
+        assert "1 kayıt" in sesli
+        assert "bekliyor" in sesli
+
+        bekleyen = ses_istemci.get("/yonetim/ses?durum=bekliyor").text
+        assert "1 kayıt" in bekleyen
+
+        sessiz = ses_istemci.get("/yonetim/ses?durum=sessiz").text
+        assert "149 kayıt" in sessiz
+
+        onayli = ses_istemci.get("/yonetim/ses?durum=onaylandi").text
+        assert "0 kayıt" in onayli
+    finally:
+        _ses_temizle()
+
+
+def test_ses_sure_yaz(ses_istemci):
+    """Süre yazılır, sayfada dk:sn olarak görünür, boş bırakılınca silinir."""
+    from app.veritabani import calistir, sorgula_tek
+
+    yanit = ses_istemci.post(
+        "/yonetim/ses/ankara-kalesi/sure",
+        data={"anlatim_suresi_sn": "145", "donus": "/yonetim/ses"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+
+    satir = sorgula_tek(
+        "SELECT i.anlatim_suresi_sn FROM icerik i JOIN nokta n ON n.id = i.nokta_id "
+        "WHERE n.slug = %(s)s",
+        {"s": "ankara-kalesi"},
+    )
+    assert satir["anlatim_suresi_sn"] == 145
+
+    sayfa = ses_istemci.get("/yonetim/ses?arama=ankara-kalesi").text
+    assert "2:25" in sayfa
+
+    bos = ses_istemci.post(
+        "/yonetim/ses/ankara-kalesi/sure",
+        data={"anlatim_suresi_sn": "", "donus": "/yonetim/ses"},
+        follow_redirects=False,
+    )
+    assert bos.status_code == 303
+    satir = sorgula_tek(
+        "SELECT i.anlatim_suresi_sn FROM icerik i JOIN nokta n ON n.id = i.nokta_id "
+        "WHERE n.slug = %(s)s",
+        {"s": "ankara-kalesi"},
+    )
+    assert satir["anlatim_suresi_sn"] is None
+    calistir(
+        "UPDATE icerik i SET anlatim_suresi_sn = NULL FROM nokta n "
+        "WHERE i.nokta_id = n.id AND n.slug = %(s)s",
+        {"s": "ankara-kalesi"},
+    )
+
+
+@pytest.mark.parametrize(
+    "deger, beklenen",
+    [
+        ("abc", "tam sayi"),
+        ("5000", "1-3600"),
+        ("0", "1-3600"),
+    ],
+)
+def test_ses_sure_gecersiz(ses_istemci, deger, beklenen):
+    """Sayı olmayan ve aralık dışı süre reddedilir."""
+    yanit = ses_istemci.post(
+        "/yonetim/ses/ankara-kalesi/sure",
+        data={"anlatim_suresi_sn": deger, "donus": "/yonetim/ses"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    from urllib.parse import unquote
+
+    assert beklenen in unquote(yanit.headers["location"])
+
+
+def test_ses_sure_olmayan_nokta(ses_istemci):
+    """Olmayan noktaya süre yazılmaz."""
+    yanit = ses_istemci.post(
+        "/yonetim/ses/olmayan-nokta/sure",
+        data={"anlatim_suresi_sn": "100", "donus": "/yonetim/ses"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "bulunamadi" in yanit.headers["location"]
+
+
+def test_dogrulama_medya_mesaji(ses_istemci):
+    """Medya doğrulama mesajı tür belirtir, fotoğraf demez."""
+    medya_id = _ses_ekle("ankara-kalesi")
+    yanit = ses_istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "onaylandi", "dogrulayan": "c5-test",
+              "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "medya+onaylandi" in yanit.headers["location"]
+
+    yanit = ses_istemci.post(
+        f"/yonetim/dogrulama/medya/{medya_id}",
+        data={"durum": "bekliyor", "donus": "/yonetim/dogrulama"},
+        follow_redirects=False,
+    )
+    assert "medya+bekliyor" in yanit.headers["location"]

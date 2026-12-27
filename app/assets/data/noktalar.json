@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Anlatımı yazılmış noktalarda dogrulama='dogrulanmis', yayin_durumu='yayinda'; kullanıcı onayı 27.12.2026.",
   "sehir": "Ankara",
-  "surum": 9,
+  "surum": 10,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -64,17 +64,6 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Castle.jpg",
           "sanatci": "Bernard Gagnon"
-        },
-        {
-          "tur": "ses",
-          "dosya_yolu": "https://ornek.test/ses.mp3",
-          "lisans": "kamu_mali",
-          "dogrulama": "bekliyor",
-          "lisans_surum": null,
-          "lisans_metni": "Kamu malı",
-          "lisans_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-          "kaynak_url": null,
-          "sanatci": null
         }
       ]
     },

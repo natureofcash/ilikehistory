@@ -1,0 +1,94 @@
+{% extends "taban.html" %}
+{% block icerik %}
+{% if mesaj %}<div class="bildirim">{{ mesaj }}</div>{% endif %}
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+
+<div class="ust">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="{{ sayfa_adresi() }}" style="padding:6px 12px;border:1px solid var(--cizgi);border-radius:7px;font-size:12px;text-decoration:none;color:inherit;background:{{ '#eef2f8' if not durum else '#fff' }}">Hepsi <strong>{{ sayilar.nokta }}</strong></a>
+    {% for d in durumlar %}
+    <a href="{{ sayfa_adresi(durum=d) }}" style="padding:6px 12px;border:1px solid var(--cizgi);border-radius:7px;font-size:12px;text-decoration:none;color:inherit;background:{{ '#eef2f8' if durum == d else '#fff' }}">{{ etiketler[d] }} <strong>{{ sayilar[d] }}</strong></a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="kart" style="padding:14px 16px;margin-bottom:16px">
+  <div style="font-size:12px;color:var(--soluk);margin-bottom:10px">
+    <strong style="color:var(--lacivert)">Ses durumu</strong> —
+    {{ sayilar.kayit }} ses kaydı, {{ sayilar.sesli }} noktada ·
+    {{ sayilar.onaylandi }} onaylı · {{ sayilar.bekliyor }} bekleyen ·
+    {{ sayilar.sureli }} noktada süre yazılı.
+    Ses dosyası <a href="/yonetim/medya">Medya</a> ekranından yüklenir (tür <code>ses</code>),
+    onay <a href="/yonetim/dogrulama">Doğrulama</a> ekranında verilir.
+  </div>
+  <form method="get" action="/yonetim/ses" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:0">
+    {% if durum %}<input type="hidden" name="durum" value="{{ durum }}">{% endif %}
+    <div style="flex:1;min-width:200px">
+      <label for="arama">Ara</label>
+      <input type="text" id="arama" name="arama" value="{{ arama }}" style="width:100%" placeholder="ad ya da slug">
+    </div>
+    <button type="submit">Ara</button>
+    {% if arama %}<a href="{{ sayfa_adresi(durum=durum) }}"><button type="button" class="ikincil">Temizle</button></a>{% endif %}
+  </form>
+</div>
+
+<div class="kart">
+  {% if satirlar %}
+  <table>
+    <thead>
+      <tr>
+        <th>Nokta</th>
+        <th>İlçe</th>
+        <th>Yayın</th>
+        <th>Metin</th>
+        <th>Süre</th>
+        <th>Ses</th>
+        <th>Süreyi yaz</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for s in satirlar %}
+      <tr>
+        <td><a href="/yonetim/nokta/{{ s.slug }}">{{ s.ad }}</a><div style="font-size:11px;color:var(--soluk)">{{ s.slug }}</div></td>
+        <td style="font-size:12px">{{ s.ilce or '—' }}</td>
+        <td><span class="etiket {{ 'onaylandi' if s.yayin_durumu == 'yayinda' else ('bekliyor' if s.yayin_durumu == 'dogrulama' else '') }}">{{ s.yayin_durumu }}</span></td>
+        <td style="font-size:12px">{{ s.metin_uzunluk }} krkt</td>
+        <td style="font-size:12px">
+          {% if s.anlatim_suresi_sn %}
+            {{ (s.anlatim_suresi_sn // 60) }}:{{ '%02d' % (s.anlatim_suresi_sn % 60) }}
+          {% else %}—{% endif %}
+        </td>
+        <td style="font-size:12px">
+          {% if s.ses_sayisi %}
+            <span class="etiket {{ 'onaylandi' if s.ses_dogrulama == 'onaylandi' else ('bekliyor' if s.ses_dogrulama == 'bekliyor' else 'reddedildi') }}">{{ s.ses_dogrulama }}</span>
+            <a href="{{ s.ses_yolu }}" target="_blank" rel="noopener" style="font-size:11px">aç</a>
+          {% else %}
+            <span style="color:var(--soluk)">yok</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="post" action="/yonetim/ses/{{ s.slug }}/sure" style="display:flex;gap:5px;align-items:center;margin:0">
+            <input type="hidden" name="donus" value="{{ sayfa_adresi(durum=durum, arama=arama, sayfa=sayfa) }}">
+            <input type="text" name="anlatim_suresi_sn" value="{{ s.anlatim_suresi_sn or '' }}" placeholder="sn" style="width:64px;padding:4px 7px;font-size:12px">
+            <button type="submit" class="ikincil" style="padding:4px 9px;font-size:12px">Yaz</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="bos">Bu süzgeçte nokta yok.</div>
+  {% endif %}
+</div>
+
+{% if onceki_adres or sonraki_adres %}
+<div class="ust" style="margin-top:14px;font-size:12px;color:var(--soluk)">
+  <span>{{ toplam }} satır · sayfa {{ sayfa }} / {{ sayfa_sayisi }}</span>
+  <span style="margin-left:auto;display:flex;gap:8px">
+    {% if onceki_adres %}<a href="{{ onceki_adres }}">← önceki</a>{% endif %}
+    {% if sonraki_adres %}<a href="{{ sonraki_adres }}">sonraki →</a>{% endif %}
+  </span>
+</div>
+{% endif %}
+{% endblock %}

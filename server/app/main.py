@@ -421,7 +421,7 @@ def medya_dogrula_kaydet(
         return RedirectResponse(_donus_adresi(donus, "hata", hata), status_code=303)
     sorgular.medya_dogrula(medya_id, durum, dogrulayan.strip(), gerekce.strip() or None)
     return RedirectResponse(
-        _donus_adresi(donus, "mesaj", f"fotograf+{durum}"), status_code=303
+        _donus_adresi(donus, "mesaj", f"medya+{durum}"), status_code=303
     )
 
 
@@ -989,4 +989,114 @@ def yonetim_yayin_degistir(
         )
     return RedirectResponse(
         _donus_adresi(donus, "mesaj", f"{slug} -> {durum}"), status_code=303
+    )
+
+
+# ── C5: Sesli anlatım yönetimi ────────────────────────────────
+
+_SES_DURUMLARI = ("sesli", "sessiz", "bekliyor", "onaylandi", "reddedildi")
+_SES_ETIKETLERI = {
+    "sesli": "Sesi olan",
+    "sessiz": "Sesi olmayan",
+    "bekliyor": "Onay bekleyen",
+    "onaylandi": "Onaylı",
+    "reddedildi": "Reddedilen",
+}
+
+
+def _ses_adresi(
+    durum: str | None = None,
+    arama: str | None = None,
+    sayfa: int | None = None,
+    anahtar: str | None = None,
+    deger: str | None = None,
+) -> str:
+    """Ses panosu adresini parametrelerle kurar."""
+    parcalar: list[str] = []
+    if durum:
+        parcalar.append(f"durum={quote(durum)}")
+    if arama:
+        parcalar.append(f"arama={quote(arama)}")
+    if sayfa and sayfa > 1:
+        parcalar.append(f"sayfa={sayfa}")
+    if anahtar and deger:
+        parcalar.append(f"{anahtar}={quote(deger)}")
+    return "/yonetim/ses" + (f"?{'&'.join(parcalar)}" if parcalar else "")
+
+
+@app.get("/yonetim/ses", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_ses(
+    request: Request,
+    durum: str | None = Query(default=None),
+    arama: str | None = Query(default=None),
+    sayfa: int = Query(default=1, ge=1),
+    mesaj: str | None = Query(default=None),
+    hata: str | None = Query(default=None),
+):
+    """Sesli anlatım panosu: ses kayıtları, süre ve metin uzunluğu."""
+    satirlar, toplam = sorgular.ses_kuyrugu(
+        durum=durum if durum in _SES_DURUMLARI else None,
+        arama=arama,
+        limit=_YONETIM_LIMIT,
+        offset=(sayfa - 1) * _YONETIM_LIMIT,
+    )
+    sayfa_sayisi = max(1, -(-toplam // _YONETIM_LIMIT))
+    return _sablonlar.TemplateResponse(
+        request,
+        "ses_panosu.html",
+        {
+            "satirlar": satirlar,
+            "toplam": toplam,
+            "sayfa": sayfa,
+            "sayfa_sayisi": sayfa_sayisi,
+            "durum": durum if durum in _SES_DURUMLARI else None,
+            "arama": arama or "",
+            "sayilar": sorgular.ses_sayilari(),
+            "durumlar": _SES_DURUMLARI,
+            "etiketler": _SES_ETIKETLERI,
+            "sayfa_adresi": _ses_adresi,
+            "onceki_adres": (
+                _ses_adresi(durum=durum, arama=arama, sayfa=sayfa - 1) if sayfa > 1 else None
+            ),
+            "sonraki_adres": (
+                _ses_adresi(durum=durum, arama=arama, sayfa=sayfa + 1)
+                if sayfa < sayfa_sayisi
+                else None
+            ),
+            "rozet": "C5 · sesli anlatım",
+            "sayac": toplam,
+            "mesaj": mesaj,
+            "hata": hata,
+        },
+    )
+
+
+@app.post("/yonetim/ses/{slug}/sure", tags=["yonetim"])
+def yonetim_ses_sure(
+    slug: str,
+    anlatim_suresi_sn: str = Form(default=""),
+    donus: str = Form(default="/yonetim/ses"),
+):
+    """Anlatım süresini saniye olarak yazar; boş bırakılırsa temizler."""
+    ham = anlatim_suresi_sn.strip()
+    saniye: int | None = None
+    if ham:
+        try:
+            saniye = int(ham)
+        except ValueError:
+            return RedirectResponse(
+                _donus_adresi(donus, "hata", "Sure tam sayi olmali"), status_code=303
+            )
+        if not 1 <= saniye <= 3600:
+            return RedirectResponse(
+                _donus_adresi(donus, "hata", "Sure 1-3600 saniye araliginda olmali"),
+                status_code=303,
+            )
+    etkilenen = sorgular.anlatim_suresi_guncelle(slug, saniye)
+    if etkilenen == 0:
+        return RedirectResponse(
+            _donus_adresi(donus, "hata", f"Nokta bulunamadi: {slug}"), status_code=303
+        )
+    return RedirectResponse(
+        _donus_adresi(donus, "mesaj", f"{slug} suresi guncellendi"), status_code=303
     )

@@ -911,3 +911,95 @@ def yayin_toplu(sluglar: list[str], durum: str, dogrulayan: str | None) -> int:
         """,
         {"sluglar": sluglar, "durum": durum},
     )
+
+
+# ── C5: Sesli anlatım yönetimi ────────────────────────────────
+
+
+def ses_kuyrugu(
+    durum: str | None = None,
+    arama: str | None = None,
+    limit: int = 25,
+    offset: int = 0,
+) -> tuple[list[dict], int]:
+    """Ses kayıtları ve sesi olmayan noktalar; süzgeçli toplam."""
+    kosullar: list[str] = []
+    degerler: dict = {}
+    if durum == "sesli":
+        kosullar.append("EXISTS (SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'ses')")
+    elif durum == "sessiz":
+        kosullar.append("NOT EXISTS (SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'ses')")
+    elif durum in ("bekliyor", "onaylandi", "reddedildi"):
+        kosullar.append(
+            "EXISTS (SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'ses' "
+            "AND m.dogrulama = %(durum)s)"
+        )
+        degerler["durum"] = durum
+    if arama:
+        kosullar.append("(n.ad ILIKE %(arama)s OR n.slug ILIKE %(arama)s)")
+        degerler["arama"] = f"%{arama}%"
+    nerede = f"WHERE {' AND '.join(kosullar)}" if kosullar else ""
+
+    toplam_satir = sorgula_tek(
+        f"SELECT count(*) AS toplam FROM nokta n {nerede}", degerler
+    )
+    toplam = int(toplam_satir["toplam"]) if toplam_satir else 0
+
+    degerler["limit"] = limit
+    degerler["offset"] = offset
+    satirlar = sorgula(
+        f"""
+        SELECT n.slug, n.ad, n.ilce, i.yayin_durumu, i.anlatim_suresi_sn,
+               coalesce(length(i.aciklama), 0) AS metin_uzunluk,
+               (SELECT count(*) FROM medya m
+                 WHERE m.nokta_id = n.id AND m.tur = 'ses') AS ses_sayisi,
+               (SELECT m.id::text FROM medya m
+                 WHERE m.nokta_id = n.id AND m.tur = 'ses'
+                 ORDER BY m.olusturma_at DESC LIMIT 1) AS ses_id,
+               (SELECT m.dosya_yolu FROM medya m
+                 WHERE m.nokta_id = n.id AND m.tur = 'ses'
+                 ORDER BY m.olusturma_at DESC LIMIT 1) AS ses_yolu,
+               (SELECT m.dogrulama FROM medya m
+                 WHERE m.nokta_id = n.id AND m.tur = 'ses'
+                 ORDER BY m.olusturma_at DESC LIMIT 1) AS ses_dogrulama
+        FROM nokta n
+        {_ICERIK}
+        {nerede}
+        ORDER BY (SELECT count(*) FROM medya m
+                   WHERE m.nokta_id = n.id AND m.tur = 'ses') DESC,
+                 n.ad
+        LIMIT %(limit)s OFFSET %(offset)s
+        """,
+        degerler,
+    )
+    return satirlar, toplam
+
+
+def ses_sayilari() -> dict:
+    """Ses panosu sayaçları."""
+    satir = sorgula_tek(
+        """
+        SELECT (SELECT count(*) FROM nokta) AS nokta,
+               (SELECT count(DISTINCT nokta_id) FROM medya WHERE tur = 'ses') AS sesli,
+               (SELECT count(*) FROM nokta n WHERE NOT EXISTS (
+                   SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'ses')) AS sessiz,
+               (SELECT count(*) FROM medya WHERE tur = 'ses') AS kayit,
+               (SELECT count(*) FROM medya WHERE tur = 'ses' AND dogrulama = 'onaylandi') AS onaylandi,
+               (SELECT count(*) FROM medya WHERE tur = 'ses' AND dogrulama = 'bekliyor') AS bekliyor,
+               (SELECT count(*) FROM medya WHERE tur = 'ses' AND dogrulama = 'reddedildi') AS reddedildi,
+               (SELECT count(*) FROM icerik WHERE anlatim_suresi_sn IS NOT NULL) AS sureli
+        """
+    ) or {}
+    return {k: int(v or 0) for k, v in satir.items()}
+
+
+def anlatim_suresi_guncelle(slug: str, saniye: int | None) -> int:
+    """Noktanın anlatım süresini yazar; None ise temizler."""
+    return calistir(
+        """
+        UPDATE icerik i SET anlatim_suresi_sn = %(saniye)s
+        FROM nokta n
+        WHERE i.nokta_id = n.id AND n.slug = %(slug)s
+        """,
+        {"slug": slug, "saniye": saniye},
+    )

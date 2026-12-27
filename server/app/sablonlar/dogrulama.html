@@ -19,20 +19,21 @@
 
 <div class="kart" style="margin-bottom:18px">
   <div style="padding:12px 14px;border-bottom:1px solid var(--cizgi);font-size:12px;color:var(--soluk)">
-    <strong style="color:var(--lacivert)">Fotoğraf künyeleri</strong> —
+    <strong style="color:var(--lacivert)">Medya künyeleri</strong> —
     {{ sayilar.medya.toplam }} satır · {{ sayilar.medya.bekliyor }} bekliyor ·
     {{ sayilar.medya.onaylandi }} onaylı · {{ sayilar.medya.reddedildi }} red
   </div>
   {% if medya %}
   <table>
     <thead>
-      <tr><th>Nokta</th><th>Fotoğraf</th><th>Lisans</th><th>Sanatçı</th><th>Durum</th><th>İşlem</th></tr>
+      <tr><th>Nokta</th><th>Tür</th><th>Görsel / dosya</th><th>Lisans</th><th>Sanatçı</th><th>Durum</th><th>İşlem</th></tr>
     </thead>
     <tbody>
     {% for m in medya %}
       <tr>
         <td><a href="/yonetim/nokta/{{ m.nokta_slug }}">{{ m.nokta_ad }}</a></td>
-        <td><a href="{{ m.dosya_yolu }}" target="_blank" rel="noopener" style="font-size:12px">görseli aç ↗</a></td>
+        <td><span class="etiket">{{ m.tur }}</span></td>
+        <td><a href="{{ m.dosya_yolu }}" target="_blank" rel="noopener" style="font-size:12px">dosyayı aç ↗</a></td>
         <td>
           <span class="etiket">{{ m.lisans }}</span>
           {% if m.lisans_surum %}<span style="font-size:11px;color:var(--soluk)">{{ m.lisans_surum }}</span>{% endif %}
