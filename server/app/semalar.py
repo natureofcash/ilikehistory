@@ -42,9 +42,24 @@ class YoutubeRef(BaseModel):
         return f"https://www.youtube-nocookie.com/embed/{self.video_id}"
 
 
+class KaynakKaydi(BaseModel):
+    """İçeriğin dayandığı kaynak künyesi."""
+
+    tur: str | None = None
+    kurum: str | None = None
+    baslik: str | None = None
+    yil: int | None = None
+    url: str | None = None
+    sayfa: str | None = None
+    bagimsiz: bool | None = None
+
+
 class NoktaDetay(NoktaOzet):
     aciklama: str | None = None
     icerik_baslik: str | None = None
+    onemli_olaylar: list[str] | None = None
+    anlatim_suresi_sn: int | None = None
+    kaynaklar: list[KaynakKaydi] = []
     osm_kimlik: str | None = None
     youtube_ref: YoutubeRef | None = None
 

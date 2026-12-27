@@ -334,14 +334,15 @@ def test_yonetim_detay_404(istemci):
 def test_yonetim_yayinda_dogrulayansiz_reddedilir(istemci):
     """Yayına almak doğrulayan ister; form bunu önceden yakalar."""
     yanit = istemci.post(
-        "/yonetim/nokta/ankara-kalesi",
+        "/yonetim/nokta/15-temmuz-aniti",
         data={
-            "ad": "Ankara Kalesi",
-            "kategori": "kale",
+            "ad": "15 Temmuz Anıtı",
+            "kategori": "anit",
+            "ilce": "Çankaya",
             "etkilesim_yari_capi_m": "150",
             "arac_yari_capi_m": "500",
             "aktif": "1",
-            "baslik": "Ankara Kalesi",
+            "baslik": "15 Temmuz Anıtı",
             "yayin_durumu": "yayinda",
             "dogrulayan": "",
         },
@@ -355,7 +356,7 @@ def test_yonetim_yayinda_dogrulayansiz_reddedilir(istemci):
     satir = sorgula_tek(
         """
         SELECT i.yayin_durumu FROM icerik i JOIN nokta n ON n.id = i.nokta_id
-        WHERE n.slug = 'ankara-kalesi' AND i.dil = 'tr'
+        WHERE n.slug = '15-temmuz-aniti' AND i.dil = 'tr'
         """
     )
     assert satir["yayin_durumu"] != "yayinda"
@@ -369,7 +370,8 @@ def test_yonetim_kaydet_ve_geri_al(istemci):
         "/yonetim/nokta/15-temmuz-aniti",
         data={
             "ad": "15 Temmuz Anıtı",
-            "kategori": "kale",
+            "kategori": "anit",
+            "ilce": "Çankaya",
             "etkilesim_yari_capi_m": "150",
             "arac_yari_capi_m": "500",
             "aktif": "1",
@@ -410,3 +412,28 @@ def test_yonetim_kaydet_ve_geri_al(istemci):
         """
     )
     assert satir["yayin_durumu"] == "taslak"
+
+
+def test_nokta_detay_kaynak_kunyesi(istemci):
+    """Detay ucu kaynak künyesini ve anlatım alanlarını döndürür."""
+    yanit = istemci.get("/noktalar/ankara-kalesi")
+    assert yanit.status_code == 200
+    d = yanit.json()
+    assert d["yayin_durumu"] == "yayinda"
+    assert d["dogrulama"] == "editor"
+    assert d["aciklama"] and len(d["aciklama"]) > 150
+    assert isinstance(d["kaynaklar"], list) and len(d["kaynaklar"]) >= 1
+    ilk = d["kaynaklar"][0]
+    assert ilk["kurum"]
+    assert ilk["baslik"]
+    assert "anlatim_suresi_sn" in d
+    assert "onemli_olaylar" in d
+
+
+def test_nokta_detay_kaynaksiz_nokta(istemci):
+    """Anlatımı yazılmamış noktada kaynaklar boş liste, özet null."""
+    yanit = istemci.get("/noktalar/15-temmuz-aniti")
+    assert yanit.status_code == 200
+    d = yanit.json()
+    assert d["kaynaklar"] == []
+    assert d["ozet"] is None

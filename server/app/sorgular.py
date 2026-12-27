@@ -109,6 +109,8 @@ def detay(slug: str) -> dict | None:
     nokta = sorgula_tek(
         f"""
         SELECT {_SECIM}, i.aciklama AS aciklama, i.baslik AS icerik_baslik,
+               i.onemli_olaylar AS onemli_olaylar,
+               i.anlatim_suresi_sn AS anlatim_suresi_sn,
                n.osm_kimlik AS osm_kimlik
         FROM nokta n
         {_ICERIK}
@@ -130,6 +132,18 @@ def detay(slug: str) -> dict | None:
         {"nokta_id": nokta["id"]},
     )
     nokta["youtube_ref"] = video
+
+    # Kaynak künyesi: metnin dayandığı kurum ve yayınlar.
+    nokta["kaynaklar"] = sorgula(
+        """
+        SELECT k.tur, k.kurum, k.baslik, k.yil, k.url, k.sayfa, k.bagimsiz
+        FROM kaynak k
+        JOIN icerik i ON i.id = k.icerik_id
+        WHERE i.nokta_id = %(nokta_id)s::uuid AND i.dil = 'tr'
+        ORDER BY k.yil NULLS LAST, k.kurum
+        """,
+        {"nokta_id": nokta["id"]},
+    )
     return nokta
 
 
