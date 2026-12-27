@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 10', () async {
+  test('veri seti 150 nokta ve surum 13', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 10);
+    expect(veri['surum'], 13);
     expect(noktalar.length, 150);
   });
 
@@ -97,20 +97,25 @@ void main() {
     }
   });
 
-  test('yazılmış anlatım 30 noktada ve yayında', () {
+  test('yazılmış anlatım 40 noktada; 30 yayında, 10 doğrulamada', () {
     final yazili = noktalar.where((n) => n.ozet != null && n.aciklama != null);
-    expect(yazili.length, 30);
+    expect(yazili.length, 40);
     for (final n in yazili) {
-      expect(n.yayinaHazir, isTrue, reason: '${n.ad} yayına hazır değil');
-      expect(n.onayBekliyor, isFalse, reason: '${n.ad} hâlâ onay bekliyor');
       expect(n.ozet!.length, greaterThan(40), reason: n.ad);
       expect(n.aciklama!.length, greaterThan(150), reason: n.ad);
     }
+    final yayinda = noktalar.where((n) => n.yayinaHazir).toList();
+    expect(yayinda.length, 30);
+    for (final n in yayinda) {
+      expect(n.onayBekliyor, isFalse, reason: '${n.ad} hâlâ onay bekliyor');
+    }
+    final dogrulamada = noktalar.where((n) => n.onayBekliyor).toList();
+    expect(dogrulamada.length, 10);
   });
 
-  test('anlatımı olmayan nokta 120 tane ve içeriksiz', () {
+  test('anlatımı olmayan nokta 110 tane ve içeriksiz', () {
     final bos = noktalar.where((n) => n.icerikYok);
-    expect(bos.length, 120);
+    expect(bos.length, 110);
     for (final n in bos) {
       expect(n.ozet, isNull, reason: n.ad);
       expect(n.aciklama, isNull, reason: n.ad);
@@ -119,8 +124,7 @@ void main() {
 
   test('yayındaki 30 noktanın kaynak künyesi var', () {
     final yazili = noktalar.where((n) => n.yayinaHazir).toList();
-    expect(yazili.length, 30);
-    for (final n in yazili) {
+    expect(yazili.length, 30);    for (final n in yazili) {
       expect(n.kaynaklar.isNotEmpty, isTrue, reason: '${n.ad} kaynaksız');
       for (final k in n.kaynaklar) {
         expect(k.kurum.isNotEmpty, isTrue, reason: n.ad);

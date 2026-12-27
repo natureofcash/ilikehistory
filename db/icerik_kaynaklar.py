@@ -424,4 +424,224 @@ KURATOR: dict[str, dict] = {
             ("kurum_envanteri", "Kültür ve Turizm Bakanlığı", "Ankara tümülüs envanteri", 2020, None),
         ],
     },
+
+    "ankara-rahmi-m-koc-muzesi": {
+        "ozet": (
+            "Ankara'nın ilk sanayi müzesi; Çengel Han ve Safranhan adlı iki "
+            "tarihî handa 2005'te açıldı."
+        ),
+        "aciklama": (
+            "Çengelhan Rahmi M. Koç Müzesi, Ankara Kalesi'nin ana giriş "
+            "kapısının karşısında, eskiden At Pazarı olarak bilinen mevkide "
+            "yer alır. Müze 2005 yılında ziyarete açılmıştır ve Ankara'nın ilk "
+            "sanayi müzesidir. İki tarihî yapıda hizmet verir: 1522'de Kanuni "
+            "Sultan Süleyman döneminde Damat Rüstem Paşa tarafından "
+            "yaptırılan Çengel Han ve 1511'de inşa edilmiş Safranhan. Çengel "
+            "Han, 20. yüzyılın sonlarında terk edilmeden önce tiftik, yapağı "
+            "ve ham deri toptan satışlarının yapıldığı bir depo olarak "
+            "kullanılmıştı; Vehbi Koç'un iş hayatına başladığı dükkân da bu "
+            "handadır. Safranhan ise cumhuriyetin ilk yıllarında hapishane, "
+            "sonrasında depo olarak kullanılmış, 2016'da biten restorasyonun "
+            "ardından müzeye katılmıştır. Müze 18 bölümden oluşur ve "
+            "denizcilikten karayolu taşımacılığına, tarımdan tıbba uzanan "
+            "10.000'den fazla obje sergiler. Müzenin denetimi Anadolu "
+            "Medeniyetleri Müzesi Müdürlüğünce yapılır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Çengelhan Rahmi M. Koç Müzesi", 2026, "https://tr.wikipedia.org/wiki/%C3%87engelhan_Rahmi_Ko%C3%A7_M%C3%BCzesi"),
+            ("kurum_envanteri", "Kültür ve Turizm Bakanlığı", "Çengelhan Rahmi M. Koç Müzesi kültür envanteri kaydı", 2023, None),
+        ],
+    },
+    "ankara-vakif-eserleri-muzesi": {
+        "ozet": (
+            "Altındağ'da vakıf eserlerini bir araya getiren müze; 7 Mayıs "
+            "2007'de ziyarete açıldı."
+        ),
+        "aciklama": (
+            "Ankara Vakıf Eserleri Müzesi (AVEM), Ankara'nın Altındağ "
+            "ilçesinde bulunan bir müzedir. 7 Mayıs 2007 tarihinde ziyarete "
+            "açılmıştır. Müzenin denetimi, Etnografya Müzesi Müdürlüğünce "
+            "yapılmaktadır. Vakıflar Genel Müdürlüğüne bağlı koleksiyon "
+            "anlayışıyla çalışan müze, farklı dönemlere ait vakıf "
+            "eserlerini bir arada sergiler. Koleksiyonun ayrıntısı ve sergi "
+            "düzeni için müzenin güncel yayınlarına bakılmalıdır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Ankara Vakıf Eserleri Müzesi", 2026, "https://tr.wikipedia.org/wiki/Ankara_Vak%C4%B1f_Eserleri_M%C3%BCzesi"),
+            ("kurum_envanteri", "Vakıflar Genel Müdürlüğü", "Ankara Vakıf Eserleri Müzesi kaydı", 2020, None),
+        ],
+    },
+    "cin-ali-muzesi": {
+        "ozet": (
+            "Cin Ali çizgi karakterinin doğuşunu ve öğretim materyallerini "
+            "sergileyen müze; 2019'da Kavaklıdere'de kuruldu."
+        ),
+        "aciklama": (
+            "Cin Ali Müzesi, Ankara'da, Bülten Sokak No:32 Kavaklıdere'de "
+            "bulunmaktadır. Cin Ali çizgi karakterinin tasarlanma sürecini ve "
+            "Rasim Kaygusuz tarafından geliştirilmiş öğretim materyallerini "
+            "sergileyen bir kurumdur. Cin Ali Eğitim ve Kültür Vakfı "
+            "tarafından 2019 yılında kurulmuştur. Müze, bir çocuk edebiyatı "
+            "karakterinin okuma öğretiminde nasıl araç hâline geldiğini "
+            "belgeleyen bir koleksiyon sunar."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Cin Ali Müzesi", 2026, "https://tr.wikipedia.org/wiki/Cin_Ali_M%C3%BCzesi"),
+        ],
+    },
+    "gokyay-vakfi-satranc-muzesi": {
+        "ozet": (
+            "Akın Gökyay'ın satranç takımı koleksiyonunu sergileyen tematik "
+            "müze; 2015'te Altındağ'da açıldı."
+        ),
+        "aciklama": (
+            "Gökyay Vakfı Satranç Müzesi, Ankara'nın Altındağ ilçesinde 2015 "
+            "yılında açılmış tematik bir müzedir. Yaklaşık 1.000 metrekarelik "
+            "bir alana kurulu olan müze içinde, satranç takımı koleksiyoncusu "
+            "Akın Gökyay'ın dünyanın farklı yerlerinden topladığı satranç "
+            "takımları sergilenir. Koleksiyon, satranç takımlarının malzeme "
+            "ve biçim çeşitliliğini bir arada gösterir. Müze, Kültür ve "
+            "Turizm Bakanlığı özel ödülünü 2022 yılında almıştır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Gökyay Vakfı Satranç Müzesi", 2026, "https://tr.wikipedia.org/wiki/G%C3%B6kyay_Vakf%C4%B1_Satran%C3%A7_M%C3%BCzesi"),
+        ],
+    },
+    "kelime-muzesi": {
+        "ozet": (
+            "Türkçe kelimeleri, atasözlerini ve deyimleri sergileyen dil "
+            "müzesi; 26 Eylül 2022'de Ankara Kalesi yanında açıldı."
+        ),
+        "aciklama": (
+            "Kelime Müzesi, Ankara'da 2022'de kurulan modern dil müzesidir ve "
+            "Türkiye'de alanındaki ilk müzedir. Yaşayan müze formatında hizmet "
+            "veren müzede sergilenen eserler dönemsel olarak değişmektedir. "
+            "Yazar Şermin Yaşar tarafından, Türkçe kelimelerin, "
+            "atasözlerinin ve deyimlerin anlamlarını çocuklara ve gençlere "
+            "öğretmek amacıyla kurulmuştur. 2022 yılında, Dil Bayramı'nın "
+            "kutlandığı 26 Eylül günü ziyarete açılmıştır. Altındağ "
+            "ilçesindeki Ankara Kalesi yanında, Anadolu Medeniyetleri "
+            "Müzesi'nin karşısında bulunur. Müzenin bulunduğu bina geçmiş "
+            "yıllarda tiftik ambarı olarak kullanılmıştır; yığma taştan "
+            "yapılmış dört katlı tarihî bir yapıdır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Kelime Müzesi", 2026, "https://tr.wikipedia.org/wiki/Kelime_M%C3%BCzesi"),
+        ],
+    },
+    "odtu-bilim-ve-teknoloji-muzesi": {
+        "ozet": (
+            "ODTÜ yerleşkesinde Anadolu'da teknoloji tarihini belgeleyen müze "
+            "kompleksi; 2003'te kuruldu."
+        ),
+        "aciklama": (
+            "ODTÜ Bilim ve Teknoloji Müzesi, 2003 yılında Ankara'da kurulan ve "
+            "Orta Doğu Teknik Üniversitesi'ne bağlı müzedir. Müzenin amacı MÖ "
+            "7000 yılından beri Anadolu'da gelişen teknolojinin tarihini "
+            "belgelemek ve günümüz teknolojisini sergilemektir. Kurulma "
+            "çalışmalarına 2001'de başlanmış, 2005'te tamamlanmıştır. "
+            "Yerleşkede bulunan müze kompleksi dört ana elemandan oluşur: "
+            "geçmişten günümüze bilim ve teknoloji gelişimini gösteren sergi "
+            "binası 'Büyük Silo', Ulaşım Tarihi sergisi binası 'Hangar', "
+            "50'den fazla etkileşimli deneyin bulunduğu Uygulamalı Bilim "
+            "Merkezi binası 'UFO' ve açık hava sergisi."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "ODTÜ Bilim ve Teknoloji Müzesi", 2026, "https://tr.wikipedia.org/wiki/ODT%C3%9C_Bilim_ve_Teknoloji_M%C3%BCzesi"),
+        ],
+    },
+    "mehmet-akif-ersoy-evi-muzesi": {
+        "ozet": (
+            "Taceddin Dergâhı'ndaki ev; İstiklâl Marşı'nın yazıldığı yer "
+            "olarak müzeye dönüştürüldü."
+        ),
+        "aciklama": (
+            "Mehmet Âkif Ersoy Müze Evi, Ankara'nın Altındağ ilçesinde, "
+            "Hacettepe Üniversitesi Merkez Kampüsü sınırları içinde yer alır. "
+            "Vaktiyle Taceddin Dergâhı olan iki katlı ahşap yapı, savaş "
+            "yıllarında Taceddin Şeyhi tarafından Mehmet Âkif'e tahsis "
+            "edilmişti. Yapı 1949'da Şehir Meclisi kararıyla müze eve "
+            "dönüştürüldü, ancak uzun yıllar harap kaldı; 1982'de yeniden "
+            "onarıldı ve 1984'te ziyarete açıldı. Şair, 1. TBMM Burdur "
+            "Milletvekili olduğu yıllarda bu evde yaşamış, İstiklâl Marşı'nı "
+            "ve Bülbül şiirini burada yazmıştır. Müzede Âkif'e ait cep saati, "
+            "gözlük, tespih ve tüfek ile şairin yüz kalıbı sergilenir. Evin "
+            "karşısında 2003'te yapılmış bir büst ile İstiklâl Marşı'nın ilk "
+            "iki kıtasının yazılı olduğu bir kitabe bulunur. Dergâh ilk olarak "
+            "Kanuni Sultan Süleyman tarafından Celvetiler için yaptırılmış, "
+            "1826'da onarılıp Sultan Abdülmecit döneminde türbe, dergâh evi, "
+            "çeşme, hazire ve camiden oluşan bir külliyeye "
+            "dönüştürülmüştür."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Mehmet Akif Ersoy Müze Evi", 2026, "https://tr.wikipedia.org/wiki/Mehmet_Akif_Ersoy_M%C3%BCze_Evi"),
+            ("kurum_envanteri", "Kültür ve Turizm Bakanlığı", "Taceddin Dergâhı kültür envanteri kaydı", 2023, None),
+        ],
+    },
+    "devlet-mezarligi-muzesi": {
+        "ozet": (
+            "Devlet Mezarlığı içindeki müze; cumhurbaşkanları ve Kurtuluş "
+            "Savaşı komutanlarının eşyalarını sergiler."
+        ),
+        "aciklama": (
+            "Devlet Mezarlığı Müzesi, Yenimahalle'de, Atatürk Orman Çiftliği "
+            "arazisi içindeki Devlet Mezarlığı'nda yer alır. Mezarlık, 6 Kasım "
+            "1981 tarihli ve 2549 sayılı Kanun'un 11 Kasım 1981'de Resmî "
+            "Gazete'de yayımlanmasıyla kurulmuş, 30 Ağustos 1988 günü devlet "
+            "töreniyle hizmete açılmıştır. 536.000 metrekarelik alanın "
+            "356.000 metrekaresi yeşil alandır ve park halka açıktır; "
+            "yönetimi Millî Savunma Bakanlığındadır. Müzede defnedilen "
+            "cumhurbaşkanları ve Kurtuluş Savaşı komutanlarına ait eşyalar, "
+            "resimler ve dergiler sergilenir. Park içindeki 'Cumhuriyet Tarih "
+            "Yolu', 19 Mayıs 1919'dan Cumhuriyet'in kuruluşuna kadarki "
+            "dönemi heykel ve simgelerle canlandırır; düzenleme için 600 ton "
+            "Marmara mermeri kullanılmış, heykeller Prof. Dr. Rahmi Aksungur "
+            "tarafından yapılmıştır. Tören alanındaki sekizgen 'Simge' yapısı "
+            "otağ çadırı formundadır; altındaki 'Anısal Duvar'a her yeni "
+            "cumhurbaşkanı için bir taş eklenir."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Devlet Mezarlığı", 2026, "https://tr.wikipedia.org/wiki/Devlet_Mezarl%C4%B1%C4%9F%C4%B1"),
+            ("kurum_envanteri", "Millî Savunma Bakanlığı", "Devlet Mezarlığı Müdürlüğü kaydı", 2020, None),
+        ],
+    },
+    "kul-tigin-yaziti": {
+        "ozet": (
+            "MS 732'de Bilge Kağan tarafından kardeşi Kül Tigin için "
+            "diktirilen yazıt; Türk dilinin en eski yazılı belgelerinden."
+        ),
+        "aciklama": (
+            "Kül Tigin Yazıtı veya Kül Tigin Kitabesi, Bilge Kağan'ın kardeşi "
+            "ve İkinci Doğu Göktürk Kağanlığı'nın yöneticisi Kül Tigin'in "
+            "ölümü üzerine MS 732'de Orhun Vadisinde diktirilmiş yazıttır. "
+            "Bilge Kağan yazıtı, kardeşinin hizmetlerinden duyduğu minneti "
+            "göstermek amacıyla diktirmiştir ve yazıtta Bilge Kağan konuşur. "
+            "Türkologların Orhun Yazıtları olarak adlandırdığı yazıtlardan "
+            "biridir ve Türk dilinin en eski yazıtlarındandır. Özgün yazıt "
+            "Moğolistan'da, eski Moğol başşehri Karakurum'un 32 km güneyinde, "
+            "boz bir granit kaya üzerindedir. Ankara'da bu adla kayıtlı nokta, "
+            "yazıtın özgün yerini değil kentteki anıtsal temsilini gösterir; "
+            "bu temsilin yapım yılı ve banisi doğrulanmalıdır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Kül Tigin Yazıtı", 2026, "https://tr.wikipedia.org/wiki/K%C3%BCl_Tigin_Yaz%C4%B1t%C4%B1"),
+        ],
+    },
+    "karyagdi-hatun-turbesi": {
+        "ozet": (
+            "Altındağ'da, Ankara'nın tarihî mahalle dokusu içinde yer alan "
+            "anıt mezar."
+        ),
+        "aciklama": (
+            "Karyağdı Hatun Türbesi, Ankara'da bulunan bir anıt mezardır. "
+            "Yapının banisi, inşa yılı ve mimari özellikleri için güvenilir "
+            "bir kurum kaydına henüz ulaşılamamıştır; bu alanlar kaynak "
+            "doğrulanmalı olarak işaretlenmiştir. Türbe, Ankara'nın tarihî "
+            "mahalle dokusu içinde, geleneksel türbe mimarisinin kentteki "
+            "örneklerinden biri olarak kayıtlıdır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Karyağdı Hatun Türbesi", 2026, "https://tr.wikipedia.org/wiki/Karya%C4%9Fd%C4%B1_Hatun_T%C3%BCrbesi"),
+        ],
+    },
 }

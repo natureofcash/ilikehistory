@@ -8,6 +8,9 @@ Ne yapar:
 Ne yapmaz:
 - `yayinda` yapmaz. Yayına alma editör onayı ister
   (docs/anlatim-uretim-plani.md).
+- **Yayındaki satırı geri almaz.** Bir nokta zaten `yayinda` ise metni
+  güncellenir ama durumu korunur; aksi hâlde betiği her çalıştırmak
+  onaylanmış içeriği doğrulamaya düşürürdü.
 - Var olan bir kaynağı silmez.
 
 Çalıştırma:
@@ -58,7 +61,10 @@ def main() -> int:
                     ON CONFLICT (nokta_id, dil) DO UPDATE
                     SET ozet = EXCLUDED.ozet,
                         aciklama = EXCLUDED.aciklama,
-                        yayin_durumu = 'dogrulama'
+                        yayin_durumu = CASE
+                            WHEN icerik.yayin_durumu = 'yayinda' THEN 'yayinda'
+                            ELSE 'dogrulama'
+                        END
                     RETURNING id::text AS id
                     """,
                     (nokta["id"], slug, veri["ozet"], veri["aciklama"]),
