@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
 Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
-Durum: **15 / 44 tamam**
+Durum: **14 tamam · 4 kısmen · 26 bekliyor** (44 madde)
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -28,26 +28,26 @@ cihazda denenmediyse işaretlenmez.
 | B4 | Mimari dönüşüm geçmişini tasarla | ✅ | `mimari_donusum`; tür kapalı küme, boş açıklama reddedildi; API `/noktalar/{slug}/mimari` eskiden yeniye sıralı |
 | B5 | Medya ve lisans kayıtlarını oluştur | ✅ | `medya.lisans` kapalı küme (9 tür), `lisans_metni` zorunlu, CC lisansında `lisans_url` zorunlu; API `/noktalar/{slug}/medya`; **106 medya satırı, 75 nokta** (cc_by_sa 57, kamu_mali 29, cc_by 17, cc0 3) — `db/medya_topla.py`, `db/medya_ara.py`, commit `a6ee093` |
 | B6 | PostgreSQL + PostGIS kur | ✅ | `C:/pg` + `C:/pgdata`, port 5433, PostGIS 3.7; `EXPLAIN` → `Index Scan using nokta_konum_gix`, 11,097 ms — `docs/postgis-kurulumu-20261227.md`, commit `45100ee` |
-| B7 | Ortak API oluştur | ✅ | `server/` FastAPI, **10 uç**, port 8099; `pytest` 28/28 — commit `212e13d` + B3/B4/B5 uçları |
+| B7 | Ortak API oluştur | ✅ | `server/` FastAPI, **10 JSON ucu** + 3 HTML; port 8099; `pytest` **39/39** — commit `212e13d` + B3/B4/B5 uçları |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |
 
-## C. Yönetim paneli — 1/6
+## C. Yönetim paneli — 1 tam · 2 kısmen / 6
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
 | C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` liste + `/yonetim/nokta/{slug}` form; yayında doğrulayan zorunlu, tarayıcıda doğrulandı |
 | C2 | Kaynak doğrulama ekranı | ⬜ |
 | C3 | Tarihî kişi yönetimi | ⬜ |
-| C4 | Fotoğraf ve medya yükleme | ⬜ | Künye toplama var (`db/medya_ara.py`), yükleme ekranı yok |
+| C4 | Fotoğraf ve medya yükleme | 🟡 | Künye toplama var (`db/medya_topla.py`, `db/medya_ara.py`), yükleme ekranı yok |
 | C5 | Sesli anlatım yönetimi | ⬜ |
-| C6 | Yayın ve arşiv kontrolü | ⬜ |
+| C6 | Yayın ve arşiv kontrolü | 🟡 | Yayın durumu formda seçilebiliyor, `yayinda` doğrulayan istiyor; arşiv kuyruğu ve geri alma akışı yok |
 
-## D. Kullanıcı deneyimi — 4/7
+## D. Kullanıcı deneyimi — 3 tam · 1 kısmen / 7
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
-| D1 | Sesli anlatım oynatıcı | ✅ | `lib/bilesenler/ses_karti.dart`, `just_audio ^0.9.39`; ses adresi modelde yok, kart kapalı ve nedenini yazıyor — commit `ae5d491` |
-| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `lib/bilesenler/medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans — commit `a6ee093` |
+| D1 | Sesli anlatım oynatıcı | 🟡 | `lib/bilesenler/ses_karti.dart`, `just_audio ^0.9.39`; oynatıcı var ama ses adresi modelde yok, kart kapalı — commit `ae5d491`. Sesli rehber **tamamlanmadı** |
+| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `lib/bilesenler/medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans — commit `a6ee093`. Geçmiş-bugün karşılaştırması **değil** (E3) |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği var; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | commit `0d04552` — 0,5/1/5/25/100 km kaydırıcı |
 | D4 | Kategori filtreleri | ✅ | `lib/servisler/kategori.dart` + ana ekranda `ChoiceChip` şeridi; 1 km'de 10 kategori, en çok `muze` 17 — commit `4077fc1` |
@@ -76,13 +76,13 @@ cihazda denenmediyse işaretlenmez.
 | F5 | 3D model altyapısı | ⬜ |
 | F6 | İlk tarihî mekân canlandırmaları | ⬜ |
 
-## G. AI ve yayın — 0/6
+## G. AI ve yayın — 0 tam · 1 kısmen / 6
 
 | # | Madde | Durum |
 |---|---|---|
 | G1 | Kaynaklı tarih asistanı | ⬜ |
 | G2 | AI içerik hazırlama sistemi | ⬜ |
-| G3 | Editör onayı | ⬜ |
+| G3 | Editör onayı | 🟡 | `dogrulayan` zorunluluğu iki katmanda çalışıyor, 30 içerik onaylandı; kuyruk/ret gerekçesi ekranı yok |
 | G4 | Web sitesi | ⬜ |
 | G5 | iOS sürümü | ⬜ |
 | G6 | Sosyal medya içerik takvimi | ⬜ |
@@ -92,7 +92,10 @@ cihazda denenmediyse işaretlenmez.
 ## Not
 
 İçerik üretim hedefleri (sayılar) ve şehir genişlemesi bu listede **dikkate alınmıyor**
-(kullanıcı kararı 27.12.2026). Liste yalnız 43 maddelik teknik kontrol listesidir.
+(kullanıcı kararı 27.12.2026). Liste yalnız 44 maddelik teknik kontrol listesidir.
+
+Durum işaretleri: ✅ tamamlandı · 🟡 kısmen · ⬜ bekliyor · ⛔ engelli.
+Satır satır kabul tablosu: `docs/kabul-tablosu-20261227.md`.
 
 Tek istisna: "Doğrulanmış tarihî nokta" maddesi B ve C bölümlerinde zaten geçiyor;
 elimizdeki 150 noktanın hepsi `kaynak_dogrulanmali` durumunda, çünkü OSM varlığı

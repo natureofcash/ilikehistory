@@ -1,0 +1,143 @@
+# I Like History — Kabul Tablosu (44 madde)
+
+Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `02ede09`
+Kaynak: `docs/kontrol-listesi-20261227.md` · Ana plan: `I_Like_History_Ana_Proje_Plani.docx`
+
+Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** · **⛔ engelli**
+
+Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
+denenmediyse 🟡 ya da ⬜ kalır.
+
+Özet: **14 ✅ · 4 🟡 · 26 ⬜ · 0 ⛔**
+
+---
+
+## A. Mevcut uygulama — 2 ✅ · 0 🟡 · 3 ⬜
+
+| # | Madde | Durum | Kanıt / eksik |
+|---|---|---|---|
+| A1 | Mevcut kod ve dosya yapısını incele | ✅ | `lib/ekranlar`, `lib/servisler`, `lib/modeller`, `lib/bilesenler` okundu |
+| A2 | GPS ve arka plan testlerini tamamla | ⬜ | Gerçek cihaz yok; `adb devices` yalnız `emulator-5554` gördü |
+| A3 | Pil tüketimini ölç | ⬜ | Ölçüm yapılmadı; `dumpsys batterystats` koşulmadı |
+| A4 | Bildirim davranışlarını doğrula | ⬜ | Emülatörde tetikleme denenmedi; 24 saat kuralı test edilmedi |
+| A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 34/34, `pytest` 39/39, commit `a6ee093`, APK 0.7.0 |
+
+## B. Veri altyapısı — 8 ✅ · 0 🟡 · 0 ⬜
+
+| # | Madde | Durum | Kanıt |
+|---|---|---|---|
+| B1 | Tarihî nokta veri modelini tasarla | ✅ | `docs/veri-modeli.md` — `nokta` tablosu |
+| B2 | Kaynak ve doğrulama tablolarını oluştur | ✅ | `kaynak` + `icerik.yayin_durumu`; 35 künye yazıldı |
+| B3 | Tarihî kişi ve ziyaret tablolarını oluştur | ✅ | `kisi` + `kisi_nokta`, 11 kısıt canlıda sınandı; 3 API ucu |
+| B4 | Mimari dönüşüm geçmişini tasarla | ✅ | `mimari_donusum`, tür kapalı küme; `/noktalar/{slug}/mimari` |
+| B5 | Medya ve lisans kayıtlarını oluştur | ✅ | 106 satır, 75 nokta; `lisans` kapalı küme, CC'de `lisans_url` zorunlu |
+| B6 | PostgreSQL + PostGIS kur | ✅ | PostGIS 3.7, port 5433; `Index Scan using nokta_konum_gix`, 11,097 ms |
+| B7 | Ortak API oluştur | ✅ | 10 JSON ucu + 3 HTML, port 8099; `pytest` 39/39 |
+| B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 içerik, `INSERT 0 150` ×2 |
+
+## C. Yönetim paneli — 1 ✅ · 2 🟡 · 3 ⬜
+
+| # | Madde | Durum | Kanıt / eksik |
+|---|---|---|---|
+| C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` + `/yonetim/nokta/{slug}`; tarayıcıda doğrulandı |
+| C2 | Kaynak doğrulama ekranı | ⬜ | 106 medya ve 35 künye panelden denetlenemiyor — **sıradaki iş** |
+| C3 | Tarihî kişi yönetimi | ⬜ | Tablolar ve uçlar var, CRUD formu yok, `kisi` tablosu 0 satır |
+| C4 | Fotoğraf ve medya yükleme | 🟡 | Künye toplama var (`db/medya_topla.py`, `db/medya_ara.py`); dosya yükleme ekranı yok |
+| C5 | Sesli anlatım yönetimi | ⬜ | Ses dosyası üretilmedi, yönetim ekranı yok |
+| C6 | Yayın ve arşiv kontrolü | 🟡 | `yayin_durumu` formda seçilebiliyor, `yayinda` doğrulayan istiyor; arşiv kuyruğu ve geri alma akışı yok |
+
+## D. Kullanıcı deneyimi — 3 ✅ · 1 🟡 · 3 ⬜
+
+| # | Madde | Durum | Kanıt / eksik |
+|---|---|---|---|
+| D1 | Sesli anlatım oynatıcı | 🟡 | `ses_karti.dart` + `just_audio` var; ses adresi modelde yok, kart kapalı. **Sesli rehber tamamlanmadı** |
+| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans. **Geçmiş-bugün karşılaştırması değil** (E3) |
+| D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği; ses/fotoğraf indirme yok |
+| D3 | Keşif mesafesi ayarı | ✅ | 0,5/1/5/25/100 km kaydırıcı — commit `0d04552` |
+| D4 | Kategori filtreleri | ✅ | `kategori.dart` + `ChoiceChip` şeridi; 1 km'de 10 kategori |
+| D5 | Rota sistemi | ⬜ | Yok |
+| D6 | Çoklu dil | ⬜ | Yalnız Türkçe |
+
+## E. Geçmiş ve bugün — 0 ✅ · 0 🟡 · 6 ⬜
+
+| # | Madde | Durum | Eksik |
+|---|---|---|---|
+| E1 | Eski fotoğraf arşivi | ⬜ | Arşiv görseli ve çekim tarihi yok |
+| E2 | Kamera açısı ve koordinat eşleştirme | ⬜ | `medya` tablosunda `cekim_konum`, `kamera_yonu` alanları var, veri yok |
+| E3 | Eski-yeni fotoğraf karşılaştırma | ⬜ | Karşılaştırma ekranı yok |
+| E4 | Paylaşım şablonları | ⬜ | Yok |
+| E5 | Dikey kısa video oluşturma | ⬜ | Yok |
+| E6 | Sosyal medya paylaşımı | ⬜ | Yok |
+
+## F. AR ve yön rehberi — 0 ✅ · 0 🟡 · 6 ⬜
+
+| # | Madde | Durum | Eksik |
+|---|---|---|---|
+| F1 | Pusula ve yön testi | ⬜ | `flutter_compass` eklenmedi |
+| F2 | Saat yönüyle rehberlik | ⬜ | Yok |
+| F3 | Kamera üstü tarihî görsel | ⬜ | Yok — ilk AR hedefi bu |
+| F4 | ARCore / ARKit değerlendirmesi | ⬜ | Değerlendirme yapılmadı |
+| F5 | 3D model altyapısı | ⬜ | `medya.tur='ar_model'` var, model yok |
+| F6 | İlk tarihî mekân canlandırmaları | ⬜ | Yok |
+
+## G. AI ve yayın — 0 ✅ · 1 🟡 · 5 ⬜
+
+| # | Madde | Durum | Kanıt / eksik |
+|---|---|---|---|
+| G1 | Kaynaklı tarih asistanı | ⬜ | Yok |
+| G2 | AI içerik hazırlama sistemi | ⬜ | Metinler elle küratörlü yazıldı, üretim hattı yok |
+| G3 | Editör onayı | 🟡 | `dogrulayan` zorunluluğu iki katmanda çalışıyor, 30 içerik onaylandı; kuyruk/ret gerekçesi ekranı yok |
+| G4 | Web sitesi | ⬜ | Flutter web derlemesi var (`127.0.0.1:58049`), tanıtım sitesi yok |
+| G5 | iOS sürümü | ⬜ | Yalnız Android hedefi |
+| G6 | Sosyal medya içerik takvimi | ⬜ | Yok |
+
+---
+
+## 13 iş paketiyle karşılaştırma
+
+| # | İş paketi | Bu tablodaki maddeler | Durum |
+|---|---|---|---|
+| 1 | Mevcut uygulama ve GPS denetimi | A1–A5 | 2 ✅ · 3 ⬜ |
+| 2 | Veritabanı ve API | B1–B8 | 8 ✅ |
+| 3 | Yönetim paneli | C1–C6 | 1 ✅ · 2 🟡 · 3 ⬜ |
+| 4 | Sesli rehber | D1, C5 | 0 ✅ · 1 🟡 · 1 ⬜ |
+| 5 | Tarihî içerik ve kişi arşivi | C3, G2, G3 | 0 ✅ · 1 🟡 · 2 ⬜ |
+| 6 | Fotoğraf karşılaştırma | E1–E3 | 0 ✅ · 3 ⬜ |
+| 7 | Sosyal paylaşım | E4–E6 | 0 ✅ · 3 ⬜ |
+| 8 | Pusula ve yön rehberi | F1–F2 | 0 ✅ · 2 ⬜ |
+| 9 | İlk AR prototipi | F3–F4 | 0 ✅ · 2 ⬜ |
+| 10 | 3D AR | F5–F6 | 0 ✅ · 2 ⬜ |
+| 11 | AI tarih asistanı | G1–G2 | 0 ✅ · 2 ⬜ |
+| 12 | Web ve iOS | G4–G5 | 0 ✅ · 2 ⬜ |
+| 13 | İçerik hedefleri ve büyüme | — | Listede dikkate alınmıyor (kullanıcı kararı) |
+
+**Ayrım korunuyor:** `ses_karti.dart` sesli rehberin tamamlandığı anlamına gelmez (D1 🟡);
+`medya_karti.dart` geçmiş-bugün karşılaştırması değildir (D1b ✅, E3 ⬜).
+
+---
+
+## Teknik borç
+
+| Sorun | Önem | Neden |
+|---|---|---|
+| Release APK üretilememesi | Kritik | İki deneme başarısız; dağıtım yapılamaz |
+| Gerçek cihaz testi yapılmamış olması | Kritik | Emülatör gerçek telefonu kanıtlamaz |
+| Emülatör ANR'si | Yüksek | `Total frames rendered: 1`, `Width is zero. 0,0` |
+| `medya.tur='ses'` modelde yok | Yüksek | Ses kartı bu yüzden kapalı |
+| LICENSE dosyası yok | Yüksek | Dağıtım ve katkı için gerekli |
+| `onemli_olaylar` verisi yok | Orta | Şema hazır, tablo boş |
+| `mimari_donusum` tablosu boş | Orta | Uç var, veri yok |
+| KVMGM envanteri zaman aşımı | Orta | `kvmgm.ktb.gov.tr` yanıt vermiyor |
+
+---
+
+## Sıradaki sıra (kullanıcı onayı bekliyor)
+
+1. C2 — kaynak doğrulama ekranı
+2. C3 — tarihî kişi yönetimi
+3. C4 — medya yükleme ekranı
+4. 150 noktanın içerik hedefi (30/150 anlatım, 75 eksik fotoğraf)
+5. Teknik kararlılık (ANR, release APK, gerçek cihaz, `medya.tur='ses'`)
+6. E — geçmiş-bugün fotoğraf karşılaştırması
+7. F — yön rehberi ve ilk AR prototipi
+8. G — AI, web ve iOS
