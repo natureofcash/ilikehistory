@@ -29,6 +29,10 @@ class Ayarlar(BaseSettings):
     varsayilan_yaricap_m: int = 1000
     en_yuksek_yaricap_m: int = 100_000
 
+    # Medya yükleme
+    yukleme_dizini: str = "yuklemeler"
+    en_yuksek_dosya_mb: int = 25
+
     @property
     def dsn(self) -> str:
         parola = f":{self.db_sifre}" if self.db_sifre else ""

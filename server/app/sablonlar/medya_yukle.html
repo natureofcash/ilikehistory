@@ -1,0 +1,112 @@
+{% extends "taban.html" %}
+{% block icerik %}
+{% if mesaj %}<div class="bildirim">{{ mesaj }}</div>{% endif %}
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+
+<div class="ust">
+  <div style="font-size:12px;color:var(--soluk)">
+    <strong style="color:var(--lacivert)">Medya</strong> —
+    {{ ozet.toplam }} satır · {{ ozet.foto }} foto · {{ ozet.ses }} ses ·
+    {{ ozet.video }} video · {{ ozet.belge }} belge · {{ ozet.ar_model }} AR
+  </div>
+</div>
+
+<div class="kart" style="padding:18px 20px;margin-bottom:18px">
+  <div style="font-size:12px;color:var(--soluk);margin-bottom:12px">
+    <strong style="color:var(--lacivert)">Yeni medya</strong> — dosya yükle ya da uzak adres ver.
+    Satır <code>bekliyor</code> durumunda açılır; onay Doğrulama ekranında verilir.
+  </div>
+  <form method="post" action="/yonetim/medya" enctype="multipart/form-data">
+    <div class="izgara">
+      <div>
+        <label for="nokta_slug">Nokta</label>
+        <select id="nokta_slug" name="nokta_slug" required style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px">
+          {% for n in noktalar %}
+          <option value="{{ n.slug }}">{{ n.ad }}{% if n.ilce %} — {{ n.ilce }}{% endif %}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="tur">Tür</label>
+        <select id="tur" name="tur" required style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px">
+          {% for t in tasarruf %}
+          <option value="{{ t }}">{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="tam">
+        <label for="dosya">Dosya (en çok 25 MB; tür uzantısı eşleşmeli)</label>
+        <input type="file" id="dosya" name="dosya" style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px;background:#fff">
+      </div>
+      <div class="tam">
+        <label for="dosya_url">Ya da uzak adres (dosya seçilmezse kullanılır)</label>
+        <input type="text" id="dosya_url" name="dosya_url" value="" style="width:100%" placeholder="https://upload.wikimedia.org/...">
+      </div>
+      <div>
+        <label for="lisans">Lisans</label>
+        <select id="lisans" name="lisans" required style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px">
+          {% for l in lisanslar %}
+          <option value="{{ l }}">{{ l }} — {{ lisans_metinleri[l] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="lisans_surum">Lisans sürümü</label>
+        <input type="text" id="lisans_surum" name="lisans_surum" value="" style="width:100%" placeholder="4.0">
+      </div>
+      <div>
+        <label for="kaynak_url">Kaynak adresi</label>
+        <input type="text" id="kaynak_url" name="kaynak_url" value="" style="width:100%" placeholder="https://commons.wikimedia.org/wiki/File:...">
+      </div>
+      <div>
+        <label for="yukleyen">Yükleyen / sanatçı</label>
+        <input type="text" id="yukleyen" name="yukleyen" value="" style="width:100%" placeholder="Ad Soyad">
+      </div>
+      <div>
+        <label for="cekim_at">Çekim zamanı</label>
+        <input type="text" id="cekim_at" name="cekim_at" value="" style="width:100%" placeholder="2024-05-18 14:30">
+      </div>
+      <div>
+        <label for="kamera_yonu">Kamera yönü (0–360)</label>
+        <input type="text" id="kamera_yonu" name="kamera_yonu" value="" style="width:100%" placeholder="135">
+      </div>
+    </div>
+    <div class="dugme-satiri">
+      <button type="submit">Yükle</button>
+      <a href="/yonetim/dogrulama"><button type="button" class="ikincil">Doğrulama kuyruğu →</button></a>
+    </div>
+  </form>
+</div>
+
+<div class="kart">
+  <div style="padding:12px 14px;border-bottom:1px solid var(--cizgi);font-size:12px;color:var(--soluk)">
+    <strong style="color:var(--lacivert)">Son yüklenenler</strong> — en yeni 20 satır
+  </div>
+  {% if son_medya %}
+  <table>
+    <thead><tr><th>Nokta</th><th>Tür</th><th>Adres</th><th>Lisans</th><th>Durum</th><th></th></tr></thead>
+    <tbody>
+    {% for m in son_medya %}
+      <tr>
+        <td><a href="/yonetim/nokta/{{ m.nokta_slug }}">{{ m.nokta_ad }}</a></td>
+        <td><span class="etiket">{{ m.tur }}</span></td>
+        <td style="font-size:12px;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+          <a href="{{ m.dosya_yolu }}" target="_blank" rel="noopener">{{ m.dosya_yolu }}</a>
+        </td>
+        <td><span class="etiket">{{ m.lisans }}</span></td>
+        <td><span class="etiket {{ m.dogrulama }}">{{ m.dogrulama }}</span></td>
+        <td>
+          <form method="post" action="/yonetim/medya/{{ m.id }}/sil" style="margin:0"
+                onsubmit="return confirm('Bu medya satırı ve dosyası silinsin mi?');">
+            <button type="submit" class="ikincil" style="padding:4px 9px;font-size:12px">Sil</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="bos">Henüz yüklenmiş medya yok.</div>
+  {% endif %}
+</div>
+{% endblock %}

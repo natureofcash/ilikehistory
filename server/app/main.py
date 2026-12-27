@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Form, HTTPException, Query, Request
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from . import sorgular
@@ -671,3 +672,187 @@ def yonetim_kisi_nokta_sil(
     if silinen == 0:
         return RedirectResponse(_kisi_adresi(slug, "hata", "Bag+bulunamadi"), status_code=303)
     return RedirectResponse(_kisi_adresi(slug, "mesaj", "bag+kaldirildi"), status_code=303)
+
+
+# ── C4: Medya yükleme ─────────────────────────────────────────
+
+_MEDYA_TURLERI = ("foto", "ses", "video", "belge", "ar_model")
+_LISANSLAR = (
+    "cc0", "cc_by", "cc_by_sa", "cc_by_nc", "cc_by_nd",
+    "kamu_mali", "kurum_izni", "telifli", "bilinmiyor",
+)
+_LISANS_METINLERI = {
+    "cc0": "CC0 1.0 (kamu malı)",
+    "cc_by": "CC BY 4.0",
+    "cc_by_sa": "CC BY-SA 4.0",
+    "cc_by_nc": "CC BY-NC 4.0",
+    "cc_by_nd": "CC BY-ND 4.0",
+    "kamu_mali": "Kamu malı",
+    "kurum_izni": "Kurum izniyle",
+    "telifli": "Telifli — izinli kullanım",
+    "bilinmiyor": "Lisans bilinmiyor",
+}
+_LISANS_ADRESLERI = {
+    "cc0": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "cc_by": "https://creativecommons.org/licenses/by/4.0/",
+    "cc_by_sa": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "cc_by_nc": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "cc_by_nd": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "kamu_mali": "https://creativecommons.org/publicdomain/mark/1.0/",
+}
+_UZANTILAR = {
+    "foto": {".jpg", ".jpeg", ".png", ".webp"},
+    "ses": {".mp3", ".m4a", ".ogg", ".wav"},
+    "video": {".mp4", ".webm"},
+    "belge": {".pdf"},
+    "ar_model": {".glb", ".gltf", ".usdz"},
+}
+
+
+def _yukleme_dizini() -> Path:
+    """Yükleme dizinini oluşturur ve yolunu döndürür."""
+    dizin = Path(ayarlar().yukleme_dizini)
+    if not dizin.is_absolute():
+        dizin = Path(__file__).parent.parent / dizin
+    dizin.mkdir(parents=True, exist_ok=True)
+    return dizin
+
+
+def _guvenli_ad(ad: str) -> str:
+    """Dosya adını yol karakterlerinden arındırır."""
+    temiz = "".join(c if (c.isalnum() or c in "._-") else "-" for c in ad)
+    return temiz.strip("-.") or "dosya"
+
+
+@app.get("/yonetim/medya", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_medya(
+    request: Request,
+    mesaj: str | None = Query(default=None),
+    hata: str | None = Query(default=None),
+):
+    """Medya yükleme ekranı: nokta seç, dosya yükle, lisans künyesi gir."""
+    return _sablonlar.TemplateResponse(
+        request,
+        "medya_yukle.html",
+        {
+            "noktalar": sorgular.nokta_secenekleri(limit=500),
+            "tasarruf": _MEDYA_TURLERI,
+            "lisanslar": _LISANSLAR,
+            "lisans_metinleri": _LISANS_METINLERI,
+            "ozet": sorgular.medya_ozeti(),
+            "son_medya": sorgular.medya_kuyrugu(20, 0, None, None)[0],
+            "rozet": "C4 · medya yükleme",
+            "sayac": sorgular.medya_ozeti()["toplam"],
+            "mesaj": mesaj,
+            "hata": hata,
+        },
+    )
+
+
+@app.post("/yonetim/medya", tags=["yonetim"])
+async def yonetim_medya_yukle(
+    nokta_slug: str = Form(...),
+    tur: str = Form(...),
+    lisans: str = Form(...),
+    lisans_surum: str = Form(default=""),
+    kaynak_url: str = Form(default=""),
+    yukleyen: str = Form(default=""),
+    kamera_yonu: str = Form(default=""),
+    cekim_at: str = Form(default=""),
+    dosya: UploadFile | None = File(default=None),
+    dosya_url: str = Form(default=""),
+):
+    """Dosyayı diske yazar, medya satırını `bekliyor` durumunda ekler."""
+    if tur not in _MEDYA_TURLERI:
+        return RedirectResponse("/yonetim/medya?hata=Gecersiz+tur", status_code=303)
+    if lisans not in _LISANSLAR:
+        return RedirectResponse("/yonetim/medya?hata=Gecersiz+lisans", status_code=303)
+
+    adres = dosya_url.strip()
+    if dosya is not None and dosya.filename:
+        uzanti = Path(dosya.filename).suffix.lower()
+        if uzanti not in _UZANTILAR[tur]:
+            return RedirectResponse(
+                f"/yonetim/medya?hata=Bu+tur+icin+uzanti+uygun+degil:+{uzanti or 'yok'}",
+                status_code=303,
+            )
+        icerik = await dosya.read()
+        sinir = ayarlar().en_yuksek_dosya_mb * 1024 * 1024
+        if len(icerik) > sinir:
+            return RedirectResponse(
+                f"/yonetim/medya?hata=Dosya+{ayarlar().en_yuksek_dosya_mb}MB+sinirini+asiyor",
+                status_code=303,
+            )
+        hedef_ad = f"{uuid.uuid4().hex}-{_guvenli_ad(dosya.filename)}"
+        hedef = _yukleme_dizini() / hedef_ad
+        hedef.write_bytes(icerik)
+        adres = f"/medya-dosya/{hedef_ad}"
+    elif not adres:
+        return RedirectResponse("/yonetim/medya?hata=Dosya+ya+da+adres+zorunlu", status_code=303)
+
+    lisans_url = _LISANS_ADRESLERI.get(lisans)
+    if lisans_url is None and lisans not in ("telifli", "bilinmiyor"):
+        lisans_url = kaynak_url.strip() or None
+    if lisans not in ("telifli", "bilinmiyor") and not lisans_url:
+        return RedirectResponse(
+            "/yonetim/medya?hata=Bu+lisans+icin+lisans+adresi+zorunlu", status_code=303
+        )
+
+    yon = None
+    if kamera_yonu.strip():
+        try:
+            yon = float(kamera_yonu.strip().replace(",", "."))
+        except ValueError:
+            return RedirectResponse("/yonetim/medya?hata=Kamera+yonu+sayi+olmali", status_code=303)
+        if not 0 <= yon <= 360:
+            return RedirectResponse(
+                "/yonetim/medya?hata=Kamera+yonu+0-360+araliginda+olmali", status_code=303
+            )
+
+    yeni = sorgular.medya_ekle(
+        {
+            "nokta_slug": nokta_slug.strip(),
+            "tur": tur,
+            "dosya_yolu": adres,
+            "lisans": lisans,
+            "lisans_surum": lisans_surum.strip() or None,
+            "lisans_metni": _LISANS_METINLERI[lisans],
+            "lisans_url": lisans_url,
+            "kaynak_url": kaynak_url.strip() or None,
+            "yukleyen": yukleyen.strip() or None,
+            "cekim_at": cekim_at.strip() or None,
+            "kamera_yonu": yon,
+        }
+    )
+    if yeni is None:
+        return RedirectResponse(
+            f"/yonetim/medya?hata=Nokta+bulunamadi:+{nokta_slug}", status_code=303
+        )
+    return RedirectResponse(
+        f"/yonetim/medya?mesaj={tur}+eklendi+({nokta_slug})", status_code=303
+    )
+
+
+@app.get("/medya-dosya/{ad}", tags=["yonetim"])
+def medya_dosya(ad: str):
+    """Yüklenen dosyayı servis eder."""
+    guvenli = _guvenli_ad(ad)
+    if guvenli != ad:
+        raise HTTPException(status_code=404, detail="dosya bulunamadi")
+    yol = _yukleme_dizini() / guvenli
+    if not yol.is_file():
+        raise HTTPException(status_code=404, detail="dosya bulunamadi")
+    return FileResponse(yol)
+
+
+@app.post("/yonetim/medya/{medya_id}/sil", tags=["yonetim"])
+def yonetim_medya_sil(medya_id: str):
+    """Medya satırını ve diskteki dosyasını siler."""
+    yol = sorgular.medya_sil(medya_id)
+    if yol is None:
+        return RedirectResponse("/yonetim/medya?hata=Medya+bulunamadi", status_code=303)
+    if yol.startswith("/medya-dosya/"):
+        dosya = _yukleme_dizini() / _guvenli_ad(yol.rsplit("/", 1)[-1])
+        if dosya.is_file():
+            dosya.unlink()
+    return RedirectResponse("/yonetim/medya?mesaj=medya+silindi", status_code=303)

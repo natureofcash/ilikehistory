@@ -935,3 +935,216 @@ def test_ust_sayac_bos_kalmaz(istemci):
         parca = govde.split('opacity:.75">', 1)[1].split("<", 1)[0]
         assert parca.strip().endswith("kayıt"), (adres, parca)
         assert parca.strip()[0].isdigit(), (adres, parca)
+
+
+# ── C4: Medya yükleme ────────────────────────────────────────
+
+_PNG = (
+    b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+    b"\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\rIDATx\xdac\xfc\xcf"
+    b"\xc0P\x0f\x00\x04\x85\x01\x80\x84\xa9\x8c!\x00\x00\x00\x00IEND\xaeB`\x82"
+)
+
+
+def _c4_temizle() -> None:
+    """Testin ürettiği medya satırlarını ve dosyalarını siler."""
+    from app.main import _yukleme_dizini
+    from app.veritabani import calistir, sorgula
+
+    satirlar = sorgula(
+        "SELECT id::text AS id, dosya_yolu FROM medya WHERE yukleyen = %(y)s",
+        {"y": "c4-test"},
+    )
+    for s in satirlar:
+        calistir("DELETE FROM medya WHERE id = %(id)s::uuid", {"id": s["id"]})
+        if s["dosya_yolu"].startswith("/medya-dosya/"):
+            dosya = _yukleme_dizini() / s["dosya_yolu"].rsplit("/", 1)[-1]
+            if dosya.is_file():
+                dosya.unlink()
+
+
+@pytest.fixture()
+def medya_istemci(istemci):
+    _c4_temizle()
+    yield istemci
+    _c4_temizle()
+
+
+def test_medya_ekrani(medya_istemci):
+    """Yükleme ekranı açılır; tür ve lisans seçenekleri gelir."""
+    yanit = medya_istemci.get("/yonetim/medya")
+    assert yanit.status_code == 200
+    assert "C4 · medya yükleme" in yanit.text
+    for tur in ("foto", "ses", "video", "belge", "ar_model"):
+        assert f'value="{tur}"' in yanit.text
+    assert 'enctype="multipart/form-data"' in yanit.text
+
+
+def test_medya_dosya_yukle(medya_istemci):
+    """Gerçek dosya diske yazılır, satır bekliyor durumunda açılır."""
+    yanit = medya_istemci.post(
+        "/yonetim/medya",
+        data={
+            "nokta_slug": "ankara-kalesi",
+            "tur": "foto",
+            "lisans": "cc_by_sa",
+            "lisans_surum": "4.0",
+            "yukleyen": "c4-test",
+            "kaynak_url": "https://commons.wikimedia.org/wiki/File:Test.jpg",
+        },
+        files={"dosya": ("deneme.png", _PNG, "image/png")},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+
+    from app.main import _yukleme_dizini
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT dosya_yolu, lisans, lisans_metni, lisans_url, dogrulama "
+        "FROM medya WHERE yukleyen = %(y)s",
+        {"y": "c4-test"},
+    )
+    assert satir["dogrulama"] == "bekliyor"
+    assert satir["lisans"] == "cc_by_sa"
+    assert satir["lisans_metni"] == "CC BY-SA 4.0"
+    assert satir["lisans_url"].startswith("https://creativecommons.org/licenses/by-sa/")
+    assert satir["dosya_yolu"].startswith("/medya-dosya/")
+
+    dosya = _yukleme_dizini() / satir["dosya_yolu"].rsplit("/", 1)[-1]
+    assert dosya.is_file()
+    assert dosya.read_bytes() == _PNG
+
+
+def test_medya_dosya_servisi(medya_istemci):
+    """Yüklenen dosya HTTP üzerinden okunur, yol kaçışı 404 verir."""
+    medya_istemci.post(
+        "/yonetim/medya",
+        data={"nokta_slug": "ankara-kalesi", "tur": "foto", "lisans": "cc_by",
+              "yukleyen": "c4-test"},
+        files={"dosya": ("deneme.png", _PNG, "image/png")},
+        follow_redirects=False,
+    )
+    from app.veritabani import sorgula_tek
+
+    yol = sorgula_tek(
+        "SELECT dosya_yolu FROM medya WHERE yukleyen = %(y)s", {"y": "c4-test"}
+    )["dosya_yolu"]
+    yanit = medya_istemci.get(yol)
+    assert yanit.status_code == 200
+    assert yanit.content == _PNG
+    assert medya_istemci.get("/medya-dosya/..%2F..%2Fapp%2Fmain.py").status_code == 404
+    assert medya_istemci.get("/medya-dosya/yok.png").status_code == 404
+
+
+def test_medya_uzak_adres(medya_istemci):
+    """Dosya seçilmezse uzak adres yazılır."""
+    yanit = medya_istemci.post(
+        "/yonetim/medya",
+        data={
+            "nokta_slug": "ankara-kalesi",
+            "tur": "ses",
+            "lisans": "kamu_mali",
+            "dosya_url": "https://ornek.test/ses.mp3",
+            "yukleyen": "c4-test",
+            "kamera_yonu": "135,5",
+        },
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT dosya_yolu, kamera_yonu, tur FROM medya WHERE yukleyen = %(y)s",
+        {"y": "c4-test"},
+    )
+    assert satir["dosya_yolu"] == "https://ornek.test/ses.mp3"
+    assert satir["tur"] == "ses"
+    assert float(satir["kamera_yonu"]) == 135.5
+
+
+@pytest.mark.parametrize(
+    "veri, beklenen",
+    [
+        ({"tur": "olabilir", "lisans": "cc_by", "dosya_url": "https://x/y.jpg"}, "Gecersiz+tur"),
+        ({"tur": "foto", "lisans": "olabilir", "dosya_url": "https://x/y.jpg"}, "Gecersiz+lisans"),
+        ({"tur": "foto", "lisans": "cc_by"}, "Dosya+ya+da+adres"),
+        ({"tur": "foto", "lisans": "cc_by", "dosya_url": "https://x/y.jpg",
+          "kamera_yonu": "400"}, "Kamera+yonu+0-360"),
+        ({"tur": "foto", "lisans": "cc_by", "dosya_url": "https://x/y.jpg",
+          "kamera_yonu": "abc"}, "Kamera+yonu+sayi"),
+    ],
+)
+def test_medya_gecersiz_girdi(medya_istemci, veri, beklenen):
+    """Geçersiz tür, lisans, eksik dosya ve kamera yönü reddedilir."""
+    govde = {"nokta_slug": "ankara-kalesi", "yukleyen": "c4-test", **veri}
+    yanit = medya_istemci.post("/yonetim/medya", data=govde, follow_redirects=False)
+    assert yanit.status_code == 303
+    assert beklenen in yanit.headers["location"]
+
+    from app.veritabani import sorgula_tek
+
+    assert sorgula_tek(
+        "SELECT 1 AS v FROM medya WHERE yukleyen = %(y)s", {"y": "c4-test"}
+    ) is None
+
+
+def test_medya_yanlis_uzanti(medya_istemci):
+    """Tür ile uzantı eşleşmezse dosya yazılmaz."""
+    yanit = medya_istemci.post(
+        "/yonetim/medya",
+        data={"nokta_slug": "ankara-kalesi", "tur": "foto", "lisans": "cc_by",
+              "yukleyen": "c4-test"},
+        files={"dosya": ("deneme.txt", b"x", "text/plain")},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "uzanti+uygun+degil" in yanit.headers["location"]
+
+
+def test_medya_olmayan_nokta(medya_istemci):
+    """Olmayan noktaya medya eklenmez."""
+    yanit = medya_istemci.post(
+        "/yonetim/medya",
+        data={"nokta_slug": "olmayan-nokta", "tur": "foto", "lisans": "cc_by",
+              "dosya_url": "https://x/y.jpg", "yukleyen": "c4-test"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "Nokta+bulunamadi" in yanit.headers["location"]
+
+
+def test_medya_sil(medya_istemci):
+    """Silme satırı ve dosyayı kaldırır; ikinci silme hata verir."""
+    medya_istemci.post(
+        "/yonetim/medya",
+        data={"nokta_slug": "ankara-kalesi", "tur": "foto", "lisans": "cc_by",
+              "yukleyen": "c4-test"},
+        files={"dosya": ("deneme.png", _PNG, "image/png")},
+        follow_redirects=False,
+    )
+    from app.main import _yukleme_dizini
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT id::text AS id, dosya_yolu FROM medya WHERE yukleyen = %(y)s",
+        {"y": "c4-test"},
+    )
+    dosya = _yukleme_dizini() / satir["dosya_yolu"].rsplit("/", 1)[-1]
+    assert dosya.is_file()
+
+    yanit = medya_istemci.post(
+        f"/yonetim/medya/{satir['id']}/sil", follow_redirects=False
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+    assert not dosya.is_file()
+    assert sorgula_tek(
+        "SELECT 1 AS v FROM medya WHERE yukleyen = %(y)s", {"y": "c4-test"}
+    ) is None
+
+    yanit = medya_istemci.post(
+        f"/yonetim/medya/{satir['id']}/sil", follow_redirects=False
+    )
+    assert "hata=" in yanit.headers["location"]

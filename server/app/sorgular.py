@@ -728,3 +728,68 @@ def nokta_secenekleri(arama: str | None = None, limit: int = 200) -> list[dict]:
         "SELECT slug, ad, ilce FROM nokta WHERE aktif ORDER BY ad LIMIT %(limit)s",
         {"limit": limit},
     )
+
+
+# ── C4: Medya yükleme ─────────────────────────────────────────
+
+
+def medya_ekle(alanlar: dict) -> str | None:
+    """Yeni medya satırı ekler, kimliğini döndürür. Nokta yoksa None."""
+    satir = sorgula_tek(
+        """
+        INSERT INTO medya (nokta_id, tur, dosya_yolu, lisans, lisans_surum,
+                           lisans_metni, lisans_url, kaynak_url, yukleyen,
+                           cekim_at, kamera_yonu)
+        SELECT n.id, %(tur)s, %(dosya_yolu)s, %(lisans)s, %(lisans_surum)s,
+               %(lisans_metni)s, %(lisans_url)s, %(kaynak_url)s, %(yukleyen)s,
+               %(cekim_at)s::timestamptz, %(kamera_yonu)s
+        FROM nokta n
+        WHERE n.slug = %(nokta_slug)s
+        RETURNING id::text AS id
+        """,
+        alanlar,
+    )
+    return satir["id"] if satir else None
+
+
+def medya_sil(medya_id: str) -> str | None:
+    """Medya satırını siler, silinen satırın dosya yolunu döndürür."""
+    satir = sorgula_tek(
+        "DELETE FROM medya WHERE id = %(id)s::uuid RETURNING dosya_yolu",
+        {"id": medya_id},
+    )
+    return satir["dosya_yolu"] if satir else None
+
+
+def nokta_medyalari(slug: str) -> list[dict] | None:
+    """Bir noktanın medya satırları, yükleme ekranı için. Nokta yoksa None."""
+    var_mi = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = %(slug)s", {"slug": slug})
+    if var_mi is None:
+        return None
+    return sorgula(
+        """
+        SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
+               lisans_metni, lisans_url, kaynak_url, yukleyen,
+               dogrulama, dogrulayan, red_gerekcesi, olusturma_at
+        FROM medya
+        WHERE nokta_id = %(nokta_id)s::uuid
+        ORDER BY olusturma_at DESC
+        """,
+        {"nokta_id": var_mi["id"]},
+    )
+
+
+def medya_ozeti() -> dict:
+    """Yükleme ekranı başlığındaki sayaçlar."""
+    satir = sorgula_tek(
+        """
+        SELECT count(*)                                  AS toplam,
+               count(*) FILTER (WHERE tur = 'foto')      AS foto,
+               count(*) FILTER (WHERE tur = 'ses')       AS ses,
+               count(*) FILTER (WHERE tur = 'video')     AS video,
+               count(*) FILTER (WHERE tur = 'belge')     AS belge,
+               count(*) FILTER (WHERE tur = 'ar_model')  AS ar_model
+        FROM medya
+        """
+    ) or {}
+    return {k: int(v or 0) for k, v in satir.items()}
