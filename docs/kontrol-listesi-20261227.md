@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
-Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `23e8aee`
-Durum: **14 / 43 tamam**
+Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
+Durum: **15 / 44 tamam**
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -16,7 +16,7 @@ cihazda denenmediyse işaretlenmez.
 | A2 | GPS ve arka plan testlerini tamamla | ⬜ | Gerçek cihaz yok; `adb devices` yalnız emülatör gördü |
 | A3 | Pil tüketimini ölç | ⬜ | Ölçüm yapılmadı |
 | A4 | Bildirim davranışlarını doğrula | ⬜ | Emülatörde tetikleme denenmedi; 24 saat kuralı test edilmedi |
-| A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 31/31, commit `ae5d491`, APK 0.7.0 |
+| A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 34/34, `pytest` 39/39, commit `a6ee093`, APK 0.7.0 |
 
 ## B. Veri altyapısı — 8/8
 
@@ -26,27 +26,28 @@ cihazda denenmediyse işaretlenmez.
 | B2 | Kaynak ve doğrulama tablolarını oluştur | ✅ | `kaynak` tablosu + `icerik.yayin_durumu` (belge düzeyinde) |
 | B3 | Tarihî kişi ve ziyaret tablolarını oluştur | ✅ | `kisi` + `kisi_nokta`; yayın doğrulama ve yıl sırası kısıtları canlıda sınandı — `db/goc_b3_b4_b5.sql`; API `/kisiler`, `/kisiler/{slug}`, `/noktalar/{slug}/kisiler` |
 | B4 | Mimari dönüşüm geçmişini tasarla | ✅ | `mimari_donusum`; tür kapalı küme, boş açıklama reddedildi; API `/noktalar/{slug}/mimari` eskiden yeniye sıralı |
-| B5 | Medya ve lisans kayıtlarını oluştur | ✅ | `medya.lisans` kapalı küme (9 tür), `lisans_metni` zorunlu, CC lisansında `lisans_url` zorunlu; API `/noktalar/{slug}/medya` |
+| B5 | Medya ve lisans kayıtlarını oluştur | ✅ | `medya.lisans` kapalı küme (9 tür), `lisans_metni` zorunlu, CC lisansında `lisans_url` zorunlu; API `/noktalar/{slug}/medya`; **106 medya satırı, 75 nokta** (cc_by_sa 57, kamu_mali 29, cc_by 17, cc0 3) — `db/medya_topla.py`, `db/medya_ara.py`, commit `a6ee093` |
 | B6 | PostgreSQL + PostGIS kur | ✅ | `C:/pg` + `C:/pgdata`, port 5433, PostGIS 3.7; `EXPLAIN` → `Index Scan using nokta_konum_gix`, 11,097 ms — `docs/postgis-kurulumu-20261227.md`, commit `45100ee` |
 | B7 | Ortak API oluştur | ✅ | `server/` FastAPI, **10 uç**, port 8099; `pytest` 28/28 — commit `212e13d` + B3/B4/B5 uçları |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |
 
 ## C. Yönetim paneli — 1/6
 
-| # | Madde | Durum |
-|---|---|---|
+| # | Madde | Durum | Kanıt |
+|---|---|---|---|
 | C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` liste + `/yonetim/nokta/{slug}` form; yayında doğrulayan zorunlu, tarayıcıda doğrulandı |
 | C2 | Kaynak doğrulama ekranı | ⬜ |
 | C3 | Tarihî kişi yönetimi | ⬜ |
-| C4 | Fotoğraf ve medya yükleme | ⬜ |
+| C4 | Fotoğraf ve medya yükleme | ⬜ | Künye toplama var (`db/medya_ara.py`), yükleme ekranı yok |
 | C5 | Sesli anlatım yönetimi | ⬜ |
 | C6 | Yayın ve arşiv kontrolü | ⬜ |
 
-## D. Kullanıcı deneyimi — 3/6
+## D. Kullanıcı deneyimi — 4/7
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
 | D1 | Sesli anlatım oynatıcı | ✅ | `lib/bilesenler/ses_karti.dart`, `just_audio ^0.9.39`; ses adresi modelde yok, kart kapalı ve nedenini yazıyor — commit `ae5d491` |
+| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `lib/bilesenler/medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans — commit `a6ee093` |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği var; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | commit `0d04552` — 0,5/1/5/25/100 km kaydırıcı |
 | D4 | Kategori filtreleri | ✅ | `lib/servisler/kategori.dart` + ana ekranda `ChoiceChip` şeridi; 1 km'de 10 kategori, en çok `muze` 17 — commit `4077fc1` |
