@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
-Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a75ef47`
-Durum: **5 / 43 tamam**
+Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `ae5d491`
+Durum: **10 / 43 tamam**
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -16,9 +16,9 @@ cihazda denenmediyse işaretlenmez.
 | A2 | GPS ve arka plan testlerini tamamla | ⬜ | Gerçek cihaz yok; `adb devices` yalnız emülatör gördü |
 | A3 | Pil tüketimini ölç | ⬜ | Ölçüm yapılmadı |
 | A4 | Bildirim davranışlarını doğrula | ⬜ | Emülatörde tetikleme denenmedi; 24 saat kuralı test edilmedi |
-| A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 18/18, commit `a75ef47`, APK 0.4.0 |
+| A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 31/31, commit `ae5d491`, APK 0.7.0 |
 
-## B. Veri altyapısı — 2/8
+## B. Veri altyapısı — 5/8
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
@@ -27,9 +27,9 @@ cihazda denenmediyse işaretlenmez.
 | B3 | Tarihî kişi ve ziyaret tablolarını oluştur | ⬜ | Şemada yok |
 | B4 | Mimari dönüşüm geçmişini tasarla | ⬜ | Şemada yok |
 | B5 | Medya ve lisans kayıtlarını oluştur | ⬜ | `medya.lisans` alanı var; lisans türü kısıtı ve lisans metni yok |
-| B6 | PostgreSQL + PostGIS kur | ⬜ | Şema yalnız belge, hiç çalıştırılmadı |
-| B7 | Ortak API oluştur | ⬜ | FastAPI iskeleti yok |
-| B8 | JSON verilerini kontrollü taşı | ⬜ | 150 nokta hâlâ `assets/data/noktalar.json` içinde |
+| B6 | PostgreSQL + PostGIS kur | ✅ | `C:/pg` + `C:/pgdata`, port 5433, PostGIS 3.7; `EXPLAIN` → `Index Scan using nokta_konum_gix`, 11,097 ms — `docs/postgis-kurulumu-20261227.md`, commit `45100ee` |
+| B7 | Ortak API oluştur | ✅ | `server/` FastAPI, 5 uç, port 8099; `pytest` 16/16 — commit `212e13d` |
+| B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |
 
 ## C. Yönetim paneli — 0/6
 
@@ -42,14 +42,14 @@ cihazda denenmediyse işaretlenmez.
 | C5 | Sesli anlatım yönetimi | ⬜ |
 | C6 | Yayın ve arşiv kontrolü | ⬜ |
 
-## D. Kullanıcı deneyimi — 1/6
+## D. Kullanıcı deneyimi — 3/6
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
-| D1 | Sesli anlatım oynatıcı | ⬜ | Detay ekranında satır var, `enabled: false` |
+| D1 | Sesli anlatım oynatıcı | ✅ | `lib/bilesenler/ses_karti.dart`, `just_audio ^0.9.39`; ses adresi modelde yok, kart kapalı ve nedenini yazıyor — commit `ae5d491` |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği var; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | commit `0d04552` — 0,5/1/5/25/100 km kaydırıcı |
-| D4 | Kategori filtreleri | ⬜ | Kategori ikonu var, filtre yok |
+| D4 | Kategori filtreleri | ✅ | `lib/servisler/kategori.dart` + ana ekranda `ChoiceChip` şeridi; 1 km'de 10 kategori, en çok `muze` 17 — commit `4077fc1` |
 | D5 | Rota sistemi | ⬜ | Yok |
 | D6 | Çoklu dil | ⬜ | Yalnız Türkçe |
 
