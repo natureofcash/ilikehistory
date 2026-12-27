@@ -37,11 +37,29 @@ class _AnaEkranState extends State<AnaEkran> {
     _baslat();
   }
 
+  /// `?nokta=<slug>` verilmişse yükleme bitince o noktanın detayını açar.
+  /// Ekran görüntüsü ve paylaşılan bağlantı için; bilinmeyen slug yok sayılır.
+  void _noktaAc(String slug) {
+    // Sunucudan gelen veride `id` uuid, `slug` okunabilir kimlik; gömülü
+    // JSON'da `id` alanı slug'ı taşır. İkisi de eşleşmeli.
+    final eslesen =
+        _depo.noktalar.where((n) => n.slug == slug || n.id == slug);
+    if (eslesen.isEmpty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => NoktaDetay(nokta: eslesen.first),
+      ));
+    });
+  }
+
   Future<void> _baslat() async {
     try {
       await _depo.yukle();
       if (!mounted) return;
       setState(() => _yukleniyor = false);
+      final nokta = Uri.base.queryParameters['nokta'];
+      if (nokta != null && nokta.isNotEmpty) _noktaAc(nokta);
     } catch (e) {
       if (!mounted) return;
       setState(() {

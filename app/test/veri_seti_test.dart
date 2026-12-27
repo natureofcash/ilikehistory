@@ -29,22 +29,23 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 21', () async {
+  test('veri seti 150 nokta ve surum 22', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 21);
+    expect(veri['surum'], 22);
     expect(noktalar.length, 150);
   });
 
-  test('ilçe dağılımı Çankaya 95 + Altındağ 40 + elle 15', () {
+  test('ilçe dağılımı Çankaya 96 + Altındağ 54, boş yok', () {
     final sayim = <String, int>{};
     for (final n in ham) {
       final anahtar = (n['ilce'] as String?) ?? 'elle';
       sayim[anahtar] = (sayim[anahtar] ?? 0) + 1;
     }
-    expect(sayim['Çankaya'], 95);
-    expect(sayim['Altındağ'], 40);
-    expect(sayim['elle'], 15);
+    expect(sayim['Çankaya'], 96);
+    expect(sayim['Altındağ'], 54);
+    expect(sayim.containsKey('elle'), isFalse,
+        reason: 'ilçesi boş nokta kalmamalı: db/ilce_duzelt.sql');
   });
 
   test('kimlik tekrarı yok', () {
@@ -133,11 +134,11 @@ void main() {
     }
   });
 
-  test('medya künyesi 82 noktada ve 136 satır', () {
+  test('medya künyesi 82 noktada ve 140 satır', () {
     final medyali = noktalar.where((n) => n.medya.isNotEmpty).toList();
     expect(medyali.length, 82);
     final satir = noktalar.fold<int>(0, (t, n) => t + n.medya.length);
-    expect(satir, 136);
+    expect(satir, 140);
     for (final n in medyali) {
       for (final m in n.medya) {
         if (m.tur != 'foto') continue;
@@ -193,7 +194,7 @@ void main() {
         );
       }
     }
-    expect(satir, 136);
+    expect(satir, 140);
   });
 
   test('fotograf kunyesi onayli ve kaynak adresi tasiyor', () {
@@ -208,6 +209,6 @@ void main() {
         expect(m.kunye, isNotEmpty, reason: '${n.ad}: kunye satiri bos');
       }
     }
-    expect(foto, 106);
+    expect(foto, 110);
   });
 }

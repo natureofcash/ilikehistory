@@ -149,7 +149,8 @@ def detay(slug: str) -> dict | None:
     nokta["medya"] = sorgula(
         """
         SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
-               lisans_metni, lisans_url, kaynak_url, yukleyen, dogrulama
+               lisans_metni, lisans_url, kaynak_url, yukleyen, dogrulama,
+               cekim_at, arsiv_turu
         FROM medya
         WHERE nokta_id = %(nokta_id)s::uuid
         ORDER BY tur, olusturma_at
@@ -280,7 +281,8 @@ def nokta_medya(slug: str) -> list[dict] | None:
     return sorgula(
         """
         SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
-               lisans_metni, lisans_url, kaynak_url, yukleyen
+               lisans_metni, lisans_url, kaynak_url, yukleyen, cekim_at,
+               arsiv_turu
         FROM medya
         WHERE nokta_id = %(nokta_id)s::uuid
         ORDER BY tur, olusturma_at
@@ -1052,7 +1054,7 @@ def toplu_noktalar() -> list[dict]:
         """
         SELECT nokta_id::text AS nokta_id, id::text AS id, tur, dosya_yolu,
                lisans, lisans_surum, lisans_metni, lisans_url, kaynak_url,
-               yukleyen, dogrulama
+               yukleyen, dogrulama, cekim_at, arsiv_turu
         FROM medya
         WHERE nokta_id = ANY(%(kimlikler)s::uuid[])
         ORDER BY tur, olusturma_at

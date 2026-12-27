@@ -115,6 +115,22 @@ class Nokta {
   List<Medya> get fotograflar =>
       medya.where((m) => m.fotograf).toList(growable: false);
 
+  /// Güncel fotoğraflar: arşiv olmayanlar. Kartlar bunu gösterir.
+  List<Medya> get guncelFotograflar =>
+      fotograflar.where((m) => !m.arsiv).toList(growable: false);
+
+  /// Arşiv fotoğrafları, çekim yılına göre eskiden yeniye (E1).
+  List<Medya> get arsivFotograflari {
+    final liste = fotograflar.where((m) => m.arsiv).toList();
+    liste.sort((a, b) => (a.cekimYili ?? 0).compareTo(b.cekimYili ?? 0));
+    return List.unmodifiable(liste);
+  }
+
+  /// Geçmiş–bugün karşılaştırması yapılabilir mi: en az bir arşiv fotoğrafı
+  /// VE en az bir güncel fotoğraf olmalı. E3 ekranı bunu sorar.
+  bool get karsilastirilabilir =>
+      arsivFotograflari.isNotEmpty && guncelFotograflar.isNotEmpty;
+
   /// İçerik yayına çıkabilir mi: durum `yayinda` VE metin dolu olmalı.
   bool get yayinaHazir =>
       yayinDurumu == 'yayinda' && ozet != null && aciklama != null;
@@ -168,6 +184,12 @@ class Medya {
   final String? kaynakUrl;
   final String? yukleyen;
 
+  /// Çekim tarihi (ISO 8601). Arşiv fotoğrafında dolu; E1/E2.
+  final String? cekimAt;
+
+  /// `null` = güncel fotoğraf, `arsiv` = tarihî arşiv görseli.
+  final String? arsivTuru;
+
   const Medya({
     required this.tur,
     required this.dosyaYolu,
@@ -178,6 +200,8 @@ class Medya {
     this.lisansUrl,
     this.kaynakUrl,
     this.yukleyen,
+    this.cekimAt,
+    this.arsivTuru,
   });
 
   factory Medya.fromJson(Map<String, dynamic> j, {String? taban}) {
@@ -194,6 +218,8 @@ class Medya {
       lisansUrl: j['lisans_url'] as String?,
       kaynakUrl: j['kaynak_url'] as String?,
       yukleyen: (j['sanatci'] as String?) ?? (j['yukleyen'] as String?),
+      cekimAt: j['cekim_at'] as String?,
+      arsivTuru: j['arsiv_turu'] as String?,
     );
   }
 
@@ -211,6 +237,16 @@ class Medya {
   /// Künyede görünen tek satır: sanatçı · lisans.
   String get kunye =>
       [yukleyen, lisansMetni].whereType<String>().where((e) => e.isNotEmpty).join(' · ');
+
+  /// Arşiv görseli mi — karşılaştırma ekranı bunu arar (E1).
+  bool get arsiv => arsivTuru == 'arsiv';
+
+  /// Çekim yılı. Tarih yoksa `null`; yıl uydurulmaz.
+  int? get cekimYili {
+    final ham = cekimAt;
+    if (ham == null || ham.length < 4) return null;
+    return int.tryParse(ham.substring(0, 4));
+  }
 
   /// Kartlarda kullanılacak küçük görsel adresi.
   ///

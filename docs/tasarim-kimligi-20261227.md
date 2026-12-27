@@ -125,9 +125,32 @@ kâğıt renginde sabitlendi.
 metin yüzeyde de >4,5:1, yosun ve kiremit >4,5:1, kehribar üstü yazı >4,5:1.
 Palet sessizce bozulursa test düşer.
 
-## 8. Bilinen eksik
+## 8. Geçmiş–bugün kaydırıcısı (E3)
 
-- **Geçmiş–bugün kaydırıcısı** yok (E3 ⬜). Rehberin "imza özellik" dediği şey
-  bu; ana ekranda 3. sıraya konduğunda yer hazır.
+Detay ekranında, fotoğraf şeridinin üstünde `KarsilastirmaKarti` durur.
+Yalnız `Nokta.karsilastirilabilir` doğruysa çizilir: en az bir arşiv fotoğrafı
+VE en az bir güncel fotoğraf olmalı.
+
+- **Perde**: altta güncel fotoğraf, üstte arşiv. Üstteki katman `ClipRect` +
+  `_SoldanKirp` ile soldan `oran` kadar gösterilir; alttaki `Slider` 0.0–1.0
+  arasını sürer. Ayırıcı çizgi kehribar (`r.kehribar`), 2 px.
+- **Etiketler**: sol üstte yıl (kehribar dolgu, `kehribarUstu` yazı), sağ üstte
+  "Bugün" (orman dolgu, `mvAcik.kagit` yazı). İkisi de iki temada okunur.
+- **Kırpma**: iki fotoğrafın en-boy oranı aynı değil; `BoxFit.cover` kullanılır,
+  hizalama bozulmasın diye. Oran 4:3 sabit.
+- **Birden fazla arşiv**: yıl çipleri (`ChoiceChip`) çıkar, seçilen yıl perdeye
+  gelir. Sıralama eskiden yeniye (`Nokta.arsivFotograflari`).
+- **Künye**: iki fotoğrafın künyesi ayrı satırda yazılır — lisansın istediği
+  atıf perdenin altında da görünür.
+- **Veri**: `medya.cekim_at` + `medya.arsiv_turu='arsiv'`; DB kısıtı
+  `medya_arsiv_cekim_zorunlu` tarihi zorunlu kılar, yıl uydurulmaz.
+- **Test**: `app/test/karsilastirma_test.dart` 9 test (model alanları, sıralama,
+  koşullar, çizim, koyu tema).
+
+## 9. Bilinen eksik
+
+- **Kamera açısı eşleştirmesi** yok (E2 🟡): `cekim_konum` ve `kamera_yonu`
+  alanları tabloda duruyor, 4 arşiv satırında da boş. Çekim noktası
+  bilinmediği için koordinat yazılmadı.
 - Ekran görüntüsünde öne çıkan fotoğraf bazı başsız tarayıcı turlarında
   yüklenmedi (ağ zamanlaması); `tema-07-kesfet.png` yüklenmiş hâli gösterir.

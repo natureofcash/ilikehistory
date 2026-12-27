@@ -67,7 +67,8 @@ def test_noktalar_sayfalama(istemci):
 
 def test_noktalar_ilce_suzgeci(istemci):
     govde = istemci.get("/noktalar?ilce=Altındağ&limit=500").json()
-    assert govde["sayfalama"]["toplam"] == 40
+    # 14 nokta db/ilce_duzelt.sql ile Altındağ'a yazıldı: 40 -> 54.
+    assert govde["sayfalama"]["toplam"] == 54
     assert all(n["ilce"] == "Altındağ" for n in govde["noktalar"])
 
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from pydantic import BaseModel, Field, computed_field
 
 
@@ -166,6 +168,14 @@ class MedyaKaydi(BaseModel):
     lisans_url: str | None = None
     kaynak_url: str | None = None
     yukleyen: str | None = None
+    cekim_at: datetime | None = Field(
+        default=None,
+        description="Çekim tarihi; arşiv fotoğrafında dolu (E1/E2)",
+    )
+    arsiv_turu: str | None = Field(
+        default=None,
+        description="None = güncel fotoğraf, 'arsiv' = tarihî arşiv görseli",
+    )
     dogrulama: str = Field(
         default="bekliyor",
         description="bekliyor, onaylandi, reddedildi — C2 doğrulama kuyruğu",

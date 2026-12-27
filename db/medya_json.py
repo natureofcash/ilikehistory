@@ -43,7 +43,7 @@ def main() -> int:
                 """
                 SELECT n.slug, m.tur, m.dosya_yolu, m.lisans, m.lisans_surum,
                        m.lisans_metni, m.lisans_url, m.kaynak_url, m.yukleyen,
-                       m.dogrulama
+                       m.dogrulama, m.cekim_at, m.arsiv_turu
                 FROM medya m
                 JOIN nokta n ON n.id = m.nokta_id
                 ORDER BY n.slug, m.tur, m.id
@@ -77,6 +77,8 @@ def main() -> int:
                 "lisans_url": s["lisans_url"],
                 "kaynak_url": s["kaynak_url"],
                 "sanatci": s["yukleyen"],
+                "cekim_at": s["cekim_at"].isoformat() if s["cekim_at"] else None,
+                "arsiv_turu": s["arsiv_turu"],
             }
         )
 
