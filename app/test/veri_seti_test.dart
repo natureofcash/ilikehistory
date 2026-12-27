@@ -1,0 +1,99 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ilikehistory/modeller/nokta.dart';
+import 'package:ilikehistory/servisler/nokta_deposu.dart';
+
+/// Paket içindeki gerçek veri setini okuyan sözleşme testleri.
+///
+/// Önbellek hatası (cihazda 15 nokta görünmesi) bu testlerle yakalanır:
+/// veri seti 150 nokta olmalı ve yarıçap süzgeci JSON ile uyuşmalı.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const kaleEnlem = 39.9417;
+  const kaleBoylam = 32.8644;
+
+  late List<Nokta> noktalar;
+  late List<Map<String, dynamic>> ham;
+
+  setUpAll(() async {
+    final metin = await rootBundle.loadString('assets/data/noktalar.json');
+    final veri = jsonDecode(metin) as Map<String, dynamic>;
+    ham = (veri['noktalar'] as List<dynamic>)
+        .map((e) => Map<String, dynamic>.from(e as Map))
+        .toList(growable: false);
+    noktalar = ham
+        .map((e) => Nokta.fromJson(e))
+        .toList(growable: false);
+  });
+
+  test('veri seti 150 nokta ve surum 3', () async {
+    final metin = await rootBundle.loadString('assets/data/noktalar.json');
+    final veri = jsonDecode(metin) as Map<String, dynamic>;
+    expect(veri['surum'], 3);
+    expect(noktalar.length, 150);
+  });
+
+  test('ilçe dağılımı Çankaya 95 + Altındağ 40 + elle 15', () {
+    final sayim = <String, int>{};
+    for (final n in ham) {
+      final anahtar = (n['ilce'] as String?) ?? 'elle';
+      sayim[anahtar] = (sayim[anahtar] ?? 0) + 1;
+    }
+    expect(sayim['Çankaya'], 95);
+    expect(sayim['Altındağ'], 40);
+    expect(sayim['elle'], 15);
+  });
+
+  test('kimlik tekrarı yok', () {
+    final kimlikler = noktalar.map((n) => n.id).toSet();
+    expect(kimlikler.length, noktalar.length);
+  });
+
+  test('koordinatlar Ankara sınırında', () {
+    // En güneydeki nokta Gökçehüyük (39.6659) — Gölbaşı yönünde.
+    for (final n in noktalar) {
+      expect(n.enlem, inInclusiveRange(39.6, 40.1), reason: n.ad);
+      expect(n.boylam, inInclusiveRange(32.5, 33.1), reason: n.ad);
+    }
+  });
+
+  test('yarıçap süzgeci JSON ile uyuşuyor', () {
+    final depo = NoktaDeposu(baslangic: noktalar);
+    expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 500, limit: 500).length, 19);
+    expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 1000, limit: 500).length, 53);
+    expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 5000, limit: 500).length, 103);
+    expect(
+        depo.yaricapIcinde(kaleEnlem, kaleBoylam, 25000, limit: 500).length, 149);
+    expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 100000, limit: 500).length,
+        150);
+  });
+
+  test('1 km içindeki ilk üç nokta ve mesafeleri', () {
+    final depo = NoktaDeposu(baslangic: noktalar);
+    final liste = depo.yaricapIcinde(kaleEnlem, kaleBoylam, 1000, limit: 500);
+    expect(liste[0].nokta.ad, 'Ankara Kalesi');
+    expect(liste[0].mesafe.round(), 0);
+    expect(liste[1].nokta.ad, 'Akkale');
+    expect(liste[1].mesafe.round(), 107);
+    expect(liste[2].nokta.ad, 'Ahi Elvan Camii');
+    expect(liste[2].mesafe.round(), 161);
+  });
+
+  test('mesafe sıralaması artan', () {
+    final depo = NoktaDeposu(baslangic: noktalar);
+    final liste = depo.yaricapIcinde(kaleEnlem, kaleBoylam, 5000, limit: 500);
+    for (var i = 1; i < liste.length; i++) {
+      expect(liste[i].mesafe >= liste[i - 1].mesafe, isTrue,
+          reason: '${liste[i].nokta.ad} sırayı bozuyor');
+    }
+  });
+
+  test('kategori alanı boş değil', () {
+    for (final n in noktalar) {
+      expect(n.kategori.isNotEmpty, isTrue, reason: n.ad);
+    }
+  });
+}
