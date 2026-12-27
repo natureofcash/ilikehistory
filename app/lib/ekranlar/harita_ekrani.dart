@@ -34,7 +34,7 @@ class HaritaEkrani extends StatelessWidget {
                     height: 36,
                     child: GestureDetector(
                       onTap: () => _bilgi(context, n),
-                      child: const Icon(Icons.place, color: mvAltin, size: 34),
+                      child: const Icon(Icons.place, color: mvKiremit, size: 34),
                     ),
                   ),
               ],
@@ -50,7 +50,7 @@ class HaritaEkrani extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Row(
                 children: [
-                  const Icon(Icons.place, color: mvAltin, size: 18),
+                  const Icon(Icons.place, color: mvYosun, size: 18),
                   const SizedBox(width: 8),
                   Text('${noktalar.length} nokta · Ankara',
                       style: const TextStyle(fontSize: 12)),
@@ -69,7 +69,7 @@ class HaritaEkrani extends StatelessWidget {
   void _bilgi(BuildContext context, Nokta n) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: mvLacivertAcik,
+      backgroundColor: mvYuzey,
       builder: (_) => Padding(
         padding: const EdgeInsets.all(18),
         child: Column(

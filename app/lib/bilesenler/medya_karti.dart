@@ -42,7 +42,7 @@ class MedyaKarti extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.photo_library_outlined, color: mvAltin, size: 18),
+              const Icon(Icons.photo_library_outlined, color: mvYosun, size: 18),
               const SizedBox(width: 8),
               const Text('Fotoğraflar',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
@@ -69,14 +69,14 @@ class MedyaKarti extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: Image.network(
-                          m.dosyaYolu,
+                          m.kucukAdres,
                           height: 92,
                           width: 168,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => Container(
                             height: 92,
                             width: 168,
-                            color: mvLacivertAcik,
+                            color: mvKagit,
                             alignment: Alignment.center,
                             child: const Icon(Icons.broken_image_outlined,
                                 color: mvMetinSoluk, size: 20),
@@ -105,7 +105,7 @@ class MedyaKarti extends StatelessWidget {
                                     style: TextStyle(
                                         fontSize: 9,
                                         height: 1.2,
-                                        color: mvAltin)),
+                                        color: mvYosun)),
                               ),
                           ],
                         ),

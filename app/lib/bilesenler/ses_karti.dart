@@ -100,7 +100,7 @@ class _SesKartiState extends State<SesKarti> {
             Row(
               children: [
                 Icon(varMi ? Icons.headphones : Icons.volume_up_outlined,
-                    size: 20, color: varMi ? mvAltin : mvMetinSoluk),
+                    size: 20, color: varMi ? mvYosun : mvMetinSoluk),
                 const SizedBox(width: 8),
                 const Expanded(
                   child: Text('Sesli anlatım',
@@ -118,7 +118,7 @@ class _SesKartiState extends State<SesKarti> {
                           ? Icons.pause_circle_filled
                           : Icons.play_circle_fill,
                       size: 34,
-                      color: mvAltin,
+                      color: mvYosun,
                     ),
                     tooltip: _oynatici.playing ? 'Duraklat' : 'Dinle',
                   ),
@@ -146,9 +146,9 @@ class _SesKartiState extends State<SesKarti> {
                               enabledThumbRadius: 6),
                           overlayShape: const RoundSliderOverlayShape(
                               overlayRadius: 12),
-                          activeTrackColor: mvAltin,
-                          thumbColor: mvAltin,
-                          inactiveTrackColor: mvLacivertAcik,
+                          activeTrackColor: mvOrman,
+                          thumbColor: mvOrman,
+                          inactiveTrackColor: mvCizgi,
                         ),
                         child: Slider(
                           value: oran,
@@ -198,7 +198,7 @@ class _SesKartiState extends State<SesKarti> {
             if (_hata != null) ...[
               const SizedBox(height: 6),
               Text(_hata!,
-                  style: const TextStyle(fontSize: 11, color: Colors.orange)),
+                  style: const TextStyle(fontSize: 11, color: mvKiremit)),
             ],
           ],
         ),

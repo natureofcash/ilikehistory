@@ -111,6 +111,10 @@ class Nokta {
     );
   }
 
+  /// Fotoğraf kayıtları — ses ve diğer türler ayıklanır.
+  List<Medya> get fotograflar =>
+      medya.where((m) => m.fotograf).toList(growable: false);
+
   /// İçerik yayına çıkabilir mi: durum `yayinda` VE metin dolu olmalı.
   bool get yayinaHazir =>
       yayinDurumu == 'yayinda' && ozet != null && aciklama != null;
@@ -189,7 +193,7 @@ class Medya {
       lisansMetni: (j['lisans_metni'] as String?) ?? '',
       lisansUrl: j['lisans_url'] as String?,
       kaynakUrl: j['kaynak_url'] as String?,
-      yukleyen: j['yukleyen'] as String?,
+      yukleyen: (j['sanatci'] as String?) ?? (j['yukleyen'] as String?),
     );
   }
 
@@ -207,6 +211,26 @@ class Medya {
   /// Künyede görünen tek satır: sanatçı · lisans.
   String get kunye =>
       [yukleyen, lisansMetni].whereType<String>().where((e) => e.isNotEmpty).join(' · ');
+
+  /// Kartlarda kullanılacak küçük görsel adresi.
+  ///
+  /// Wikimedia tam boy görseli 6 MB'a çıkabiliyor; kart 168 px yüksekliğinde,
+  /// tam boyu indirmek boşuna. Commons küçük boy adresi
+  /// `/thumb/<a>/<ab>/<ad>/500px-<ad>` biçiminde ve yalnız belirli
+  /// genişlikleri kabul ediyor (250/330/500); 512 ve üstü 400 dönüyor.
+  /// Wikimedia dışı adresler olduğu gibi döner.
+  String get kucukAdres {
+    final u = Uri.tryParse(dosyaYolu);
+    if (u == null || u.host != 'upload.wikimedia.org') return dosyaYolu;
+    final parcalar = u.path.split('/');
+    // `/wikipedia/commons/<a>/<ab>/<ad>` — zaten `thumb` içereni yeniden kurma.
+    if (parcalar.length < 6 || parcalar.contains('thumb')) return dosyaYolu;
+    final ad = parcalar.last;
+    final onek = parcalar.sublist(0, parcalar.length - 3).join('/');
+    final a = parcalar[parcalar.length - 3];
+    final ab = parcalar[parcalar.length - 2];
+    return '${u.scheme}://${u.host}$onek/thumb/$a/$ab/$ad/500px-$ad';
+  }
 }
 
 /// YouTube başvurusu. Yalnız gömme oynatılır; indirme, önbellek veya

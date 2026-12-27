@@ -31,13 +31,13 @@ class NoktaDetay extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: mvAltin.withOpacity(0.16),
+                          color: mvKehribar,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(nokta.donem ?? 'Dönem belirtilmemiş',
                             style: const TextStyle(
                                 fontSize: 11,
-                                color: mvAltin,
+                                color: mvMurekkep,
                                 fontWeight: FontWeight.w600)),
                       ),
                       const Spacer(),
@@ -116,7 +116,7 @@ class _KaynakKart extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Icon(Icons.menu_book_outlined, color: mvAltin, size: 18),
+              Icon(Icons.menu_book_outlined, color: mvYosun, size: 18),
               SizedBox(width: 8),
               Text('Kaynak künyesi',
                   style: TextStyle(
@@ -138,7 +138,7 @@ class _KaynakKart extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: mvAltin),
+                        color: mvYosun),
                   ),
                   const SizedBox(height: 2),
                   Text(k.baslik,
@@ -162,13 +162,13 @@ class _OnayBekliyor extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E2A3A),
+        color: mvKagit,
         borderRadius: BorderRadius.circular(10),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.fact_check_outlined, color: mvAltin, size: 18),
+          Icon(Icons.fact_check_outlined, color: mvYosun, size: 18),
           SizedBox(width: 9),
           Expanded(
             child: Text(
@@ -191,13 +191,13 @@ class _Dogrulanmadi extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF3A2E1A),
+        color: const Color(0xFFF3E4DC),
         borderRadius: BorderRadius.circular(10),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.verified_outlined, color: mvAltin, size: 20),
+          Icon(Icons.verified_outlined, color: mvKiremit, size: 20),
           SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -207,7 +207,7 @@ class _Dogrulanmadi extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: mvAltin)),
+                        color: mvKiremit)),
                 SizedBox(height: 4),
                 Text(
                   'Bu noktanın anlatımı henüz iki bağımsız kaynakla '

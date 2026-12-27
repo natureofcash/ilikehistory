@@ -1,7 +1,7 @@
 name: ilikehistory
 description: I Like History — konum tabanlı tarih ve kültür keşif uygulaması.
 publish_to: "none"
-version: 0.10.0+10
+version: 0.11.0+11
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -34,3 +34,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/noktalar.json
+  fonts:
+    # Alternatif 2 tipografisi — lisansları OFL, Türkçe harf kapsamı doğrulandı.
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+    - family: CormorantGaramond
+      fonts:
+        - asset: assets/fonts/CormorantGaramond.ttf

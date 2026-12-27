@@ -64,7 +64,7 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
           children: [
             Row(
               children: [
-                const Icon(Icons.play_circle_outline, size: 18, color: mvAltin),
+                const Icon(Icons.play_circle_outline, size: 18, color: mvYosun),
                 const SizedBox(width: 8),
                 const Text('Video',
                     style: TextStyle(
@@ -91,7 +91,7 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
                 height: 120,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: mvLacivertAcik,
+                  color: mvKagit,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Text(

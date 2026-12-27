@@ -69,4 +69,42 @@ void main() {
     expect(m.dogrulama, 'bekliyor');
     expect(m.oynatilabilirSes, isFalse);
   });
+
+
+  test('kucukAdres Commons tam boy adresini 500px kucuk boya cevirir', () {
+    final m = Medya.fromJson({
+      'tur': 'foto',
+      'dosya_yolu': 'https://upload.wikimedia.org/wikipedia/commons/8/86/'
+          'Ankara_Castle.jpg?utm_source=commons.wikimedia.org',
+      'lisans': 'cc_by_sa',
+      'lisans_metni': 'CC BY-SA 4.0',
+    });
+    expect(
+      m.kucukAdres,
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/'
+      'Ankara_Castle.jpg/500px-Ankara_Castle.jpg',
+    );
+  });
+
+  test('kucukAdres zaten thumb olan adrese dokunmaz', () {
+    const adres = 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/'
+        'Ankara_Castle.jpg/500px-Ankara_Castle.jpg';
+    final m = Medya.fromJson({
+      'tur': 'foto',
+      'dosya_yolu': adres,
+      'lisans': 'cc_by_sa',
+      'lisans_metni': 'CC BY-SA 4.0',
+    });
+    expect(m.kucukAdres, adres);
+  });
+
+  test('kucukAdres Wikimedia disi adresi oldugu gibi birakir', () {
+    final m = Medya.fromJson({
+      'tur': 'foto',
+      'dosya_yolu': 'https://ornek.test/foto.jpg',
+      'lisans': 'cc_by',
+      'lisans_metni': 'CC BY 4.0',
+    });
+    expect(m.kucukAdres, 'https://ornek.test/foto.jpg');
+  });
 }
