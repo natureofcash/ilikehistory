@@ -1,0 +1,110 @@
+{% extends "taban.html" %}
+{% block icerik %}
+{% if mesaj %}<div class="bildirim">{{ mesaj }}</div>{% endif %}
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+
+<div class="ust">
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a href="{{ sayfa_adresi() }}" class="{{ 'tikli' if not durum else '' }}" style="padding:6px 12px;border:1px solid var(--cizgi);border-radius:7px;font-size:12px;text-decoration:none;color:inherit;background:{{ '#eef2f8' if not durum else '#fff' }}">Hepsi <strong>{{ sayilar.toplam }}</strong></a>
+    {% for d in durumlar %}
+    <a href="{{ sayfa_adresi(durum=d) }}" class="{{ 'tikli' if durum == d else '' }}" style="padding:6px 12px;border:1px solid var(--cizgi);border-radius:7px;font-size:12px;text-decoration:none;color:inherit;background:{{ '#eef2f8' if durum == d else '#fff' }}">{{ etiketler[d] }} <strong>{{ sayilar[d] }}</strong></a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="kart" style="padding:14px 16px;margin-bottom:16px">
+  <form method="get" action="/yonetim/yayin" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:0">
+    {% if durum %}<input type="hidden" name="durum" value="{{ durum }}">{% endif %}
+    <div style="flex:1;min-width:200px">
+      <label for="arama">Ara</label>
+      <input type="text" id="arama" name="arama" value="{{ arama }}" style="width:100%" placeholder="ad ya da slug">
+    </div>
+    <button type="submit">Ara</button>
+    {% if arama %}<a href="{{ sayfa_adresi(durum=durum) }}"><button type="button" class="ikincil">Temizle</button></a>{% endif %}
+  </form>
+</div>
+
+<form method="post" action="/yonetim/yayin/toplu" id="toplu">
+  <input type="hidden" name="donus" value="{{ sayfa_adresi(durum=durum, arama=arama, sayfa=sayfa) }}">
+  <div class="kart">
+    <div style="padding:11px 14px;border-bottom:1px solid var(--cizgi);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--soluk)">
+      <label style="display:flex;gap:6px;align-items:center;margin:0;cursor:pointer">
+        <input type="checkbox" id="hepsi" style="width:auto;margin:0"> <strong style="color:var(--lacivert)">Tümünü seç</strong>
+      </label>
+      <span style="margin-left:auto">Seçili:</span>
+      <select name="durum" style="width:auto;padding:5px 8px;font-size:12px">
+        {% for d in durumlar %}<option value="{{ d }}">{{ etiketler[d] }}</option>{% endfor %}
+      </select>
+      <input type="text" name="dogrulayan" value="" placeholder="doğrulayan (yayında için)" style="width:170px;padding:5px 8px;font-size:12px">
+      <button type="submit" style="padding:5px 11px;font-size:12px">Uygula</button>
+    </div>
+
+    {% if satirlar %}
+    <table>
+      <thead>
+        <tr>
+          <th style="width:34px"></th>
+          <th>Nokta</th>
+          <th>İlçe</th>
+          <th>Durum</th>
+          <th>Doğrulayan</th>
+          <th>Medya</th>
+          <th>Tekli değiştir</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for s in satirlar %}
+        <tr>
+          <td><input type="checkbox" name="sluglar" value="{{ s.slug }}" class="sec" style="width:auto;margin:0"></td>
+          <td><a href="/yonetim/nokta/{{ s.slug }}">{{ s.ad }}</a><div style="font-size:11px;color:var(--soluk)">{{ s.slug }}</div></td>
+          <td style="font-size:12px">{{ s.ilce or '—' }}</td>
+          <td><span class="etiket {{ 'onaylandi' if s.yayin_durumu == 'yayinda' else ('bekliyor' if s.yayin_durumu == 'dogrulama' else '') }}">{{ etiketler[s.yayin_durumu] }}</span></td>
+          <td style="font-size:12px">{{ s.dogrulayan or '—' }}</td>
+          <td style="font-size:12px">{{ s.medya_sayisi }}</td>
+          <td>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              {% for d in durumlar %}
+                {% if d != s.yayin_durumu %}
+                <button type="submit" form="tek-{{ s.slug }}-{{ d }}" class="ikincil" style="padding:3px 8px;font-size:11px">{{ etiketler[d] }}</button>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="bos">Bu süzgeçte nokta yok.</div>
+    {% endif %}
+  </div>
+</form>
+
+{% for s in satirlar %}
+  {% for d in durumlar %}
+    {% if d != s.yayin_durumu %}
+    <form method="post" action="/yonetim/yayin/{{ s.slug }}" id="tek-{{ s.slug }}-{{ d }}" style="display:none">
+      <input type="hidden" name="durum" value="{{ d }}">
+      <input type="hidden" name="donus" value="{{ sayfa_adresi(durum=durum, arama=arama, sayfa=sayfa) }}">
+      <input type="hidden" name="dogrulayan" value="kivanc">
+    </form>
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+{% if onceki_adres or sonraki_adres %}
+<div class="ust" style="margin-top:14px;font-size:12px;color:var(--soluk)">
+  <span>{{ toplam }} satır · sayfa {{ sayfa }} / {{ sayfa_sayisi }}</span>
+  <span style="margin-left:auto;display:flex;gap:8px">
+    {% if onceki_adres %}<a href="{{ onceki_adres }}">← önceki</a>{% endif %}
+    {% if sonraki_adres %}<a href="{{ sonraki_adres }}">sonraki →</a>{% endif %}
+  </span>
+</div>
+{% endif %}
+
+<script>
+  document.getElementById('hepsi').addEventListener('change', function () {
+    document.querySelectorAll('input.sec').forEach(function (k) { k.checked = this.checked; }, this);
+  });
+</script>
+{% endblock %}

@@ -70,6 +70,7 @@
     <a href="/yonetim" class="{{ 'secili' if yol == '/yonetim' or yol.startswith('/yonetim/nokta') else '' }}">Noktalar</a>
     <a href="/yonetim/kisiler" class="{{ 'secili' if yol.startswith('/yonetim/kisi') else '' }}">Kişiler</a>
     <a href="/yonetim/medya" class="{{ 'secili' if yol.startswith('/yonetim/medya') else '' }}">Medya</a>
+    <a href="/yonetim/yayin" class="{{ 'secili' if yol.startswith('/yonetim/yayin') else '' }}">Yayın</a>
     <a href="/yonetim/dogrulama" class="{{ 'secili' if yol.startswith('/yonetim/dogrulama') else '' }}">Doğrulama</a>
   </nav>
   {% if sayac is defined or toplam %}<span style="margin-left:auto;font-size:12px;opacity:.75">{{ sayac if sayac is defined else toplam }} kayıt</span>{% endif %}

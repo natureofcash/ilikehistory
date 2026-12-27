@@ -1148,3 +1148,186 @@ def test_medya_sil(medya_istemci):
         f"/yonetim/medya/{satir['id']}/sil", follow_redirects=False
     )
     assert "hata=" in yanit.headers["location"]
+
+
+# ── C6: Yayın ve arşiv kontrolü ──────────────────────────────
+
+_C6_SLUG = "15-temmuz-aniti"
+
+
+def _c6_durum(slug: str) -> str:
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT i.yayin_durumu FROM icerik i JOIN nokta n ON n.id = i.nokta_id "
+        "WHERE n.slug = %(s)s",
+        {"s": slug},
+    )
+    return satir["yayin_durumu"]
+
+
+@pytest.fixture()
+def yayin_istemci(istemci):
+    """Test noktasını taslak + doğrulayansız bırakır, sonra eski hâline döndürür."""
+    from app.veritabani import calistir, sorgula_tek
+
+    onceki = sorgula_tek(
+        "SELECT i.yayin_durumu, i.dogrulayan FROM icerik i "
+        "JOIN nokta n ON n.id = i.nokta_id WHERE n.slug = %(s)s",
+        {"s": _C6_SLUG},
+    )
+    calistir(
+        "UPDATE icerik i SET yayin_durumu = 'taslak', dogrulayan = NULL, "
+        "dogrulama_at = NULL FROM nokta n "
+        "WHERE i.nokta_id = n.id AND n.slug = %(s)s",
+        {"s": _C6_SLUG},
+    )
+    yield istemci
+    calistir(
+        "UPDATE icerik i SET yayin_durumu = %(d)s, dogrulayan = %(g)s FROM nokta n "
+        "WHERE i.nokta_id = n.id AND n.slug = %(s)s",
+        {"s": _C6_SLUG, "d": onceki["yayin_durumu"], "g": onceki["dogrulayan"]},
+    )
+
+
+def test_yayin_panosu(yayin_istemci):
+    """Pano açılır; dört durum sayacı ve süzgeç düğmeleri gelir."""
+    yanit = yayin_istemci.get("/yonetim/yayin")
+    assert yanit.status_code == 200
+    assert "C6 · yayın ve arşiv" in yanit.text
+    for etiket in ("Taslak", "Doğrulama", "Yayında", "Arşiv"):
+        assert etiket in yanit.text
+    assert "Tümünü seç" in yanit.text
+
+
+def test_yayin_suzgec_ve_arama(yayin_istemci):
+    """Durum süzgeci ve arama sayıyı daraltır."""
+    hepsi = yayin_istemci.get("/yonetim/yayin").text
+    assert "150 kayıt" in hepsi
+
+    arsiv = yayin_istemci.get("/yonetim/yayin?durum=arsiv").text
+    assert "Bu süzgeçte nokta yok" in arsiv or "kayıt" in arsiv
+
+    arama = yayin_istemci.get("/yonetim/yayin?arama=kale").text
+    assert "kale" in arama.lower()
+    assert "150 kayıt" not in arama
+
+
+def test_yayin_tekli_degistir(yayin_istemci):
+    """Tek nokta arşive alınır ve taslağa geri döner."""
+    yanit = yayin_istemci.post(
+        f"/yonetim/yayin/{_C6_SLUG}",
+        data={"durum": "arsiv", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+    assert _c6_durum(_C6_SLUG) == "arsiv"
+
+    yanit = yayin_istemci.post(
+        f"/yonetim/yayin/{_C6_SLUG}",
+        data={"durum": "taslak", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert _c6_durum(_C6_SLUG) == "taslak"
+
+
+def test_yayin_dogrulayansiz_reddedilir(yayin_istemci):
+    """Yayına almak doğrulayan ister; durum değişmez."""
+    yanit = yayin_istemci.post(
+        f"/yonetim/yayin/{_C6_SLUG}",
+        data={"durum": "yayinda", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "dogrulayan" in yanit.headers["location"]
+    assert _c6_durum(_C6_SLUG) == "taslak"
+
+
+def test_yayin_dogrulayanla_yayina(yayin_istemci):
+    """Doğrulayan verilince yayına alınır, damga yazılır."""
+    yanit = yayin_istemci.post(
+        f"/yonetim/yayin/{_C6_SLUG}",
+        data={"durum": "yayinda", "dogrulayan": "c6-test", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert _c6_durum(_C6_SLUG) == "yayinda"
+
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        "SELECT i.dogrulayan, i.dogrulama_at FROM icerik i "
+        "JOIN nokta n ON n.id = i.nokta_id WHERE n.slug = %(s)s",
+        {"s": _C6_SLUG},
+    )
+    assert satir["dogrulayan"] == "c6-test"
+    assert satir["dogrulama_at"] is not None
+
+
+def test_yayin_gecersiz_durum(yayin_istemci):
+    """Kapalı küme dışındaki durum reddedilir."""
+    yanit = yayin_istemci.post(
+        f"/yonetim/yayin/{_C6_SLUG}",
+        data={"durum": "olabilir", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "Gecersiz" in yanit.headers["location"]
+
+
+def test_yayin_olmayan_slug(yayin_istemci):
+    """Olmayan nokta değişmez."""
+    yanit = yayin_istemci.post(
+        "/yonetim/yayin/olmayan-nokta",
+        data={"durum": "arsiv", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+
+
+def test_yayin_toplu(yayin_istemci):
+    """Toplu değişim seçili noktaları etkiler, seçim yoksa reddeder."""
+    bos = yayin_istemci.post(
+        "/yonetim/yayin/toplu",
+        data={"durum": "arsiv", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert bos.status_code == 303
+    assert "secilmedi" in bos.headers["location"]
+
+    yanit = yayin_istemci.post(
+        "/yonetim/yayin/toplu",
+        data={"sluglar": [_C6_SLUG], "durum": "arsiv", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "mesaj=" in yanit.headers["location"]
+    assert _c6_durum(_C6_SLUG) == "arsiv"
+
+    geri = yayin_istemci.post(
+        "/yonetim/yayin/toplu",
+        data={
+            "sluglar": [_C6_SLUG],
+            "durum": "yayinda",
+            "dogrulayan": "c6-test",
+            "donus": "/yonetim/yayin",
+        },
+        follow_redirects=False,
+    )
+    assert geri.status_code == 303
+    assert _c6_durum(_C6_SLUG) == "yayinda"
+
+
+def test_yayin_toplu_dogrulayansiz(yayin_istemci):
+    """Toplu yayına alma da doğrulayan ister."""
+    yanit = yayin_istemci.post(
+        "/yonetim/yayin/toplu",
+        data={"sluglar": [_C6_SLUG], "durum": "yayinda", "donus": "/yonetim/yayin"},
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "dogrulayan" in yanit.headers["location"]
+    assert _c6_durum(_C6_SLUG) == "taslak"

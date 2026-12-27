@@ -793,3 +793,121 @@ def medya_ozeti() -> dict:
         """
     ) or {}
     return {k: int(v or 0) for k, v in satir.items()}
+
+
+# ── C6: Yayın ve arşiv kontrolü ───────────────────────────────
+
+_YAYIN_DURUMLARI = ("taslak", "dogrulama", "yayinda", "arsiv")
+
+
+def yayin_sayilari() -> dict:
+    """Dört yayın durumunun nokta sayısı."""
+    satir = sorgula_tek(
+        """
+        SELECT count(*) FILTER (WHERE i.yayin_durumu = 'taslak')    AS taslak,
+               count(*) FILTER (WHERE i.yayin_durumu = 'dogrulama') AS dogrulama,
+               count(*) FILTER (WHERE i.yayin_durumu = 'yayinda')   AS yayinda,
+               count(*) FILTER (WHERE i.yayin_durumu = 'arsiv')     AS arsiv,
+               count(*)                                             AS toplam
+        FROM nokta n
+        {icerik}
+        """.format(icerik=_ICERIK)
+    ) or {}
+    return {k: int(v or 0) for k, v in satir.items()}
+
+
+def yayin_panosu(
+    durum: str | None = None,
+    arama: str | None = None,
+    limit: int = 25,
+    offset: int = 0,
+) -> tuple[list[dict], int]:
+    """Yayın panosu satırları ve süzgeçli toplam."""
+    kosullar: list[str] = []
+    degerler: dict = {}
+    if durum in _YAYIN_DURUMLARI:
+        kosullar.append("i.yayin_durumu = %(durum)s")
+        degerler["durum"] = durum
+    if arama:
+        kosullar.append("(n.ad ILIKE %(arama)s OR n.slug ILIKE %(arama)s)")
+        degerler["arama"] = f"%{arama}%"
+    nerede = f"WHERE {' AND '.join(kosullar)}" if kosullar else ""
+
+    toplam_satir = sorgula_tek(
+        f"SELECT count(*) AS toplam FROM nokta n {_ICERIK} {nerede}", degerler
+    )
+    toplam = int(toplam_satir["toplam"]) if toplam_satir else 0
+
+    degerler["limit"] = limit
+    degerler["offset"] = offset
+    satirlar = sorgula(
+        f"""
+        SELECT n.slug, n.ad, n.kategori, n.ilce,
+               i.yayin_durumu, i.dogrulayan, i.dogrulama_at,
+               i.anlatim_suresi_sn,
+               (SELECT count(*) FROM medya m WHERE m.nokta_id = n.id) AS medya_sayisi
+        FROM nokta n
+        {_ICERIK}
+        {nerede}
+        ORDER BY CASE i.yayin_durumu
+                   WHEN 'dogrulama' THEN 1
+                   WHEN 'taslak'    THEN 2
+                   WHEN 'yayinda'   THEN 3
+                   ELSE 4 END,
+                 n.ad
+        LIMIT %(limit)s OFFSET %(offset)s
+        """,
+        degerler,
+    )
+    return satirlar, toplam
+
+
+def yayin_degistir(slug: str, durum: str, dogrulayan: str | None) -> int:
+    """Tek noktanın yayın durumunu değiştirir."""
+    if durum not in _YAYIN_DURUMLARI:
+        return 0
+    if durum == "yayinda":
+        return calistir(
+            """
+            UPDATE icerik i SET yayin_durumu = 'yayinda',
+                   dogrulayan = %(dogrulayan)s, dogrulama_at = now()
+            FROM nokta n
+            WHERE i.nokta_id = n.id AND n.slug = %(slug)s
+              AND %(dogrulayan)s::text IS NOT NULL
+            """,
+            {"slug": slug, "dogrulayan": dogrulayan},
+        )
+    return calistir(
+        """
+        UPDATE icerik i SET yayin_durumu = %(durum)s
+        FROM nokta n
+        WHERE i.nokta_id = n.id AND n.slug = %(slug)s
+        """,
+        {"slug": slug, "durum": durum},
+    )
+
+
+def yayin_toplu(sluglar: list[str], durum: str, dogrulayan: str | None) -> int:
+    """Seçili noktaların yayın durumunu topluca değiştirir."""
+    if not sluglar or durum not in _YAYIN_DURUMLARI:
+        return 0
+    if durum == "yayinda":
+        if not dogrulayan:
+            return 0
+        return calistir(
+            """
+            UPDATE icerik i SET yayin_durumu = 'yayinda',
+                   dogrulayan = %(dogrulayan)s, dogrulama_at = now()
+            FROM nokta n
+            WHERE i.nokta_id = n.id AND n.slug = ANY(%(sluglar)s)
+            """,
+            {"sluglar": sluglar, "dogrulayan": dogrulayan},
+        )
+    return calistir(
+        """
+        UPDATE icerik i SET yayin_durumu = %(durum)s
+        FROM nokta n
+        WHERE i.nokta_id = n.id AND n.slug = ANY(%(sluglar)s)
+        """,
+        {"sluglar": sluglar, "durum": durum},
+    )

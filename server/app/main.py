@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import uuid
+from urllib.parse import quote
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -856,3 +857,136 @@ def yonetim_medya_sil(medya_id: str):
         if dosya.is_file():
             dosya.unlink()
     return RedirectResponse("/yonetim/medya?mesaj=medya+silindi", status_code=303)
+
+
+# ── C6: Yayın ve arşiv kontrolü ───────────────────────────────
+
+_YAYIN_DURUMLARI = ("taslak", "dogrulama", "yayinda", "arsiv")
+_YAYIN_ETIKETLERI = {
+    "taslak": "Taslak",
+    "dogrulama": "Doğrulama",
+    "yayinda": "Yayında",
+    "arsiv": "Arşiv",
+}
+
+
+@app.get("/yonetim/yayin", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_yayin(
+    request: Request,
+    durum: str | None = Query(default=None),
+    arama: str | None = Query(default=None),
+    sayfa: int = Query(default=1, ge=1),
+    mesaj: str | None = Query(default=None),
+    hata: str | None = Query(default=None),
+):
+    """Yayın panosu: dört durum, süzgeç, arama, tekli ve toplu durum değişimi."""
+    satirlar, toplam = sorgular.yayin_panosu(
+        durum=durum,
+        arama=arama,
+        limit=_YONETIM_LIMIT,
+        offset=(sayfa - 1) * _YONETIM_LIMIT,
+    )
+    return _sablonlar.TemplateResponse(
+        request,
+        "yayin_panosu.html",
+        {
+            "satirlar": satirlar,
+            "toplam": toplam,
+            "sayfa": sayfa,
+            "sayfa_sayisi": max(1, -(-toplam // _YONETIM_LIMIT)),
+            "durum": durum if durum in _YAYIN_DURUMLARI else None,
+            "arama": arama or "",
+            "sayilar": sorgular.yayin_sayilari(),
+            "durumlar": _YAYIN_DURUMLARI,
+            "etiketler": _YAYIN_ETIKETLERI,
+            "sayfa_adresi": _yayin_adresi,
+            "onceki_adres": (
+                _yayin_adresi(durum=durum, arama=arama, sayfa=sayfa - 1) if sayfa > 1 else None
+            ),
+            "sonraki_adres": (
+                _yayin_adresi(durum=durum, arama=arama, sayfa=sayfa + 1)
+                if sayfa < max(1, -(-toplam // _YONETIM_LIMIT))
+                else None
+            ),
+            "rozet": "C6 · yayın ve arşiv",
+            "sayac": toplam,
+            "mesaj": mesaj,
+            "hata": hata,
+        },
+    )
+
+
+def _yayin_adresi(
+    durum: str | None = None,
+    arama: str | None = None,
+    sayfa: int | None = None,
+    anahtar: str | None = None,
+    deger: str | None = None,
+) -> str:
+    """Yayın panosu adresini parametrelerle kurar."""
+    parcalar: list[str] = []
+    if durum:
+        parcalar.append(f"durum={quote(durum)}")
+    if arama:
+        parcalar.append(f"arama={quote(arama)}")
+    if sayfa and sayfa > 1:
+        parcalar.append(f"sayfa={sayfa}")
+    if anahtar and deger:
+        parcalar.append(f"{anahtar}={quote(deger)}")
+    return "/yonetim/yayin" + (f"?{'&'.join(parcalar)}" if parcalar else "")
+
+
+@app.post("/yonetim/yayin/toplu", tags=["yonetim"])
+def yonetim_yayin_toplu(
+    sluglar: list[str] = Form(default=[]),
+    durum: str = Form(...),
+    dogrulayan: str = Form(default=""),
+    donus: str = Form(default="/yonetim/yayin"),
+):
+    """Seçili noktaların yayın durumunu topluca değiştirir."""
+    if durum not in _YAYIN_DURUMLARI:
+        return RedirectResponse(_donus_adresi(donus, "hata", "Gecersiz durum"), status_code=303)
+    if not sluglar:
+        return RedirectResponse(
+            _donus_adresi(donus, "hata", "Hic nokta secilmedi"), status_code=303
+        )
+    dogrulayan_temiz = dogrulayan.strip() or None
+    if durum == "yayinda" and dogrulayan_temiz is None:
+        return RedirectResponse(
+            _donus_adresi(donus, "hata", "Yayina almak icin dogrulayan zorunlu"),
+            status_code=303,
+        )
+    etkilenen = sorgular.yayin_toplu(sluglar, durum, dogrulayan_temiz)
+    if etkilenen == 0:
+        return RedirectResponse(
+            _donus_adresi(donus, "hata", "Hicbir satir degismedi"), status_code=303
+        )
+    return RedirectResponse(
+        _donus_adresi(donus, "mesaj", f"{etkilenen} nokta -> {durum}"), status_code=303
+    )
+
+
+@app.post("/yonetim/yayin/{slug}", tags=["yonetim"])
+def yonetim_yayin_degistir(
+    slug: str,
+    durum: str = Form(...),
+    dogrulayan: str = Form(default=""),
+    donus: str = Form(default="/yonetim/yayin"),
+):
+    """Tek noktanın yayın durumunu değiştirir."""
+    if durum not in _YAYIN_DURUMLARI:
+        return RedirectResponse(_donus_adresi(donus, "hata", "Gecersiz durum"), status_code=303)
+    dogrulayan_temiz = dogrulayan.strip() or None
+    if durum == "yayinda" and dogrulayan_temiz is None:
+        return RedirectResponse(
+            _donus_adresi(donus, "hata", "Yayina almak icin dogrulayan zorunlu"),
+            status_code=303,
+        )
+    etkilenen = sorgular.yayin_degistir(slug, durum, dogrulayan_temiz)
+    if etkilenen == 0:
+        return RedirectResponse(
+            _donus_adresi(donus, "hata", f"Degisiklik yapilmadi: {slug}"), status_code=303
+        )
+    return RedirectResponse(
+        _donus_adresi(donus, "mesaj", f"{slug} -> {durum}"), status_code=303
+    )
