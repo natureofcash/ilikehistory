@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 13', () async {
+  test('veri seti 150 nokta ve surum 18', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 13);
+    expect(veri['surum'], 18);
     expect(noktalar.length, 150);
   });
 
@@ -133,11 +133,11 @@ void main() {
     }
   });
 
-  test('medya künyesi 75 noktada ve 106 satır', () {
+  test('medya künyesi 82 noktada ve 136 satır', () {
     final medyali = noktalar.where((n) => n.medya.isNotEmpty).toList();
-    expect(medyali.length, 75);
+    expect(medyali.length, 82);
     final satir = noktalar.fold<int>(0, (t, n) => t + n.medya.length);
-    expect(satir, 106);
+    expect(satir, 136);
     for (final n in medyali) {
       for (final m in n.medya) {
         if (m.tur != 'foto') continue;
@@ -167,7 +167,18 @@ void main() {
         expect(n.sesliAnlatim, isNull, reason: '${n.ad}: sesliAnlatim dolu');
       }
     }
-    expect(sesli, 0);
+    expect(sesli, 30);
+  });
+
+  test('sesli anlatimi olan nokta sayisi 30 ve sureleri olculu', () {
+    final sesli = noktalar.where((n) => n.sesliAnlatim != null).toList();
+    expect(sesli.length, 30);
+    for (final n in sesli) {
+      expect(n.sesliAnlatim!.dosyaYolu, isNotEmpty, reason: n.ad);
+      expect(n.anlatimSuresiSn, isNotNull, reason: '${n.ad}: sure yok');
+      expect(n.anlatimSuresiSn! >= 20 && n.anlatimSuresiSn! <= 600, isTrue,
+          reason: '${n.ad}: sure ${n.anlatimSuresiSn} aralik disi');
+    }
   });
 
   test('her medya satirinda dogrulama alani kapali kumeden', () {
@@ -182,6 +193,6 @@ void main() {
         );
       }
     }
-    expect(satir, 106);
+    expect(satir, 136);
   });
 }

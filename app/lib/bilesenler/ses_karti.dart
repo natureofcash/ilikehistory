@@ -6,9 +6,13 @@ import '../tema.dart';
 
 /// Sesli anlatım oynatıcısı.
 ///
-/// Pilot kuralı (docs/anlatim-uretim-plani.md §4): ses dosyası gelene kadar
-/// oynatıcı kapalı görünür ve neden kapalı olduğunu yazar. Ses adresi
-/// (`medya.tur = 'ses'`) eklendiğinde aynı kart oynatılabilir hâle gelir.
+/// Tek kaynak metin kuralı (`docs/anlatim-uretim-plani.md` §4): ses,
+/// `icerik.ozet` + `icerik.aciklama` metninden üretilir; süre gerçek ölçümle
+/// `icerik.anlatim_suresi_sn` alanına yazılır.
+///
+/// Doğrulama kapısı iki katmanda: sunucu yalnız `dogrulama` alanını taşır,
+/// model `onaylandi` olmayan sesi `sesliAnlatim` getter'ından geçirmez.
+/// Onaysız ses oynatıcıya hiç gitmez.
 class SesKarti extends StatefulWidget {
   const SesKarti({super.key, required this.nokta});
   final Nokta nokta;
@@ -26,11 +30,13 @@ class _SesKartiState extends State<SesKarti> {
   /// Ses dosyası adresi: onaylanmış ilk `ses` kaydı; yoksa null.
   String? get _adres => widget.nokta.sesliAnlatim?.dosyaYolu;
 
-  /// Onay bekleyen ya da reddedilen ses var mı — kartın neden kapalı olduğunu
-  /// yazmak için.
+  /// Onay bekleyen ya da reddedilen ses var mı — kartın neden kapalı
+  /// olduğunu yazmak için.
   Medya? get _bekleyenSes {
     for (final m in widget.nokta.medya) {
-      if (m.tur == 'ses' && m.dosyaYolu.isNotEmpty && !m.oynatilabilirSes) return m;
+      if (m.tur == 'ses' && m.dosyaYolu.isNotEmpty && !m.oynatilabilirSes) {
+        return m;
+      }
     }
     return null;
   }
@@ -56,6 +62,11 @@ class _SesKartiState extends State<SesKarti> {
           await _oynatici.setUrl(adres);
           _hazir = true;
         }
+        // Sonuna gelinmişse baştan başlat.
+        final toplam = _oynatici.duration;
+        if (toplam != null && _oynatici.position >= toplam) {
+          await _oynatici.seek(Duration.zero);
+        }
         await _oynatici.play();
       }
     } catch (e) {
@@ -64,9 +75,22 @@ class _SesKartiState extends State<SesKarti> {
     if (mounted) setState(() => _yukleniyor = false);
   }
 
+  Future<void> _sar(Duration konum) async {
+    if (!_hazir) return;
+    await _oynatici.seek(konum);
+  }
+
+  static String _sure(Duration d) {
+    final dk = d.inMinutes;
+    final sn = d.inSeconds % 60;
+    return '$dk:${sn.toString().padLeft(2, '0')}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final varMi = _adres != null;
+    // Sunucudan gelen ölçülmüş süre; oynatıcı hazır olunca gerçek süre öncelikli.
+    final olculen = widget.nokta.anlatimSuresiSn;
     return MvKart(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -82,6 +106,10 @@ class _SesKartiState extends State<SesKarti> {
                   child: Text('Sesli anlatım',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
+                if (olculen != null && varMi)
+                  Text(_sure(Duration(seconds: olculen)),
+                      style: const TextStyle(
+                          fontSize: 12, color: mvMetinSoluk)),
                 if (varMi)
                   IconButton(
                     onPressed: _yukleniyor ? null : _acKapat,
@@ -96,17 +124,77 @@ class _SesKartiState extends State<SesKarti> {
                   ),
               ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              varMi
-                  ? 'Tek kaynak metinden üretilmiş ses. Okuma hızı pilotta 1,0×.'
-                  : (_bekleyenSes != null
-                      ? 'Ses kaydı var, doğrulama bekliyor (${_bekleyenSes!.dogrulama}). '
-                          'Onaylanınca bu kart oynatılabilir olur.'
+            if (varMi) ...[
+              const SizedBox(height: 2),
+              // Konum çubuğu: yalnız yüklenmiş sesde anlamlı.
+              StreamBuilder<Duration>(
+                stream: _oynatici.positionStream,
+                builder: (context, anlik) {
+                  final konum = anlik.data ?? Duration.zero;
+                  final toplam = _oynatici.duration ??
+                      Duration(seconds: olculen ?? 0);
+                  final oran = toplam.inMilliseconds == 0
+                      ? 0.0
+                      : (konum.inMilliseconds / toplam.inMilliseconds)
+                          .clamp(0.0, 1.0);
+                  return Column(
+                    children: [
+                      SliderTheme(
+                        data: SliderTheme.of(context).copyWith(
+                          trackHeight: 2,
+                          thumbShape: const RoundSliderThumbShape(
+                              enabledThumbRadius: 6),
+                          overlayShape: const RoundSliderOverlayShape(
+                              overlayRadius: 12),
+                          activeTrackColor: mvAltin,
+                          thumbColor: mvAltin,
+                          inactiveTrackColor: mvLacivertAcik,
+                        ),
+                        child: Slider(
+                          value: oran,
+                          onChanged: _hazir
+                              ? (v) => _sar(Duration(
+                                  milliseconds:
+                                      (toplam.inMilliseconds * v).round()))
+                              : null,
+                        ),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(_sure(konum),
+                              style: const TextStyle(
+                                  fontSize: 11, color: mvMetinSoluk)),
+                          Text(_sure(toplam),
+                              style: const TextStyle(
+                                  fontSize: 11, color: mvMetinSoluk)),
+                        ],
+                      ),
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 4),
+              Text(
+                widget.nokta.sesliAnlatim?.kunye.isNotEmpty == true
+                    ? 'Tek kaynak metinden üretilmiş ses · '
+                        '${widget.nokta.sesliAnlatim!.kunye}'
+                    : 'Tek kaynak metinden üretilmiş ses.',
+                style: const TextStyle(fontSize: 11, color: mvMetinSoluk),
+              ),
+            ] else
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  _bekleyenSes != null
+                      ? 'Ses kaydı var, doğrulama bekliyor '
+                          '(${_bekleyenSes!.dogrulama}). Onaylanınca bu kart '
+                          'oynatılabilir olur.'
                       : 'Pilot yalnız Türkçe ve standart anlatım (2–3 dk). '
-                          'Ses dosyası içerik doğrulandıktan sonra eklenir.'),
-              style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
-            ),
+                          'Ses dosyası içerik doğrulandıktan sonra eklenir.',
+                  style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
+                ),
+              ),
             if (_hata != null) ...[
               const SizedBox(height: 6),
               Text(_hata!,

@@ -69,10 +69,12 @@ class Nokta {
     this.medya = const [],
   });
 
-  factory Nokta.fromJson(Map<String, dynamic> j) {
+  factory Nokta.fromJson(Map<String, dynamic> j, {String? medyaTaban}) {
     return Nokta(
       id: j['id'] as String,
-      slug: (j['slug'] as String?) ?? '',
+      // Gömülü JSON'da `id` alanı slug'ı taşır (uuid yok); sunucu ikisini
+      // ayrı verir. İkisi de tek alana okunur.
+      slug: (j['slug'] as String?) ?? (j['id'] as String? ?? ''),
       ad: j['ad'] as String,
       enlem: (j['enlem'] as num).toDouble(),
       boylam: (j['boylam'] as num).toDouble(),
@@ -102,7 +104,8 @@ class Nokta {
           : null,
       medya: (j['medya'] as List?)
               ?.whereType<Map>()
-              .map((e) => Medya.fromJson(Map<String, dynamic>.from(e)))
+              .map((e) => Medya.fromJson(Map<String, dynamic>.from(e),
+                  taban: medyaTaban))
               .toList() ??
           const [],
     );
@@ -173,17 +176,22 @@ class Medya {
     this.yukleyen,
   });
 
-  factory Medya.fromJson(Map<String, dynamic> j) => Medya(
-        tur: (j['tur'] as String?) ?? 'foto',
-        dosyaYolu: (j['dosya_yolu'] as String?) ?? '',
-        lisans: (j['lisans'] as String?) ?? 'bilinmiyor',
-        dogrulama: (j['dogrulama'] as String?) ?? 'bekliyor',
-        lisansSurum: j['lisans_surum'] as String?,
-        lisansMetni: (j['lisans_metni'] as String?) ?? '',
-        lisansUrl: j['lisans_url'] as String?,
-        kaynakUrl: j['kaynak_url'] as String?,
-        yukleyen: j['yukleyen'] as String?,
-      );
+  factory Medya.fromJson(Map<String, dynamic> j, {String? taban}) {
+    final ham = (j['dosya_yolu'] as String?) ?? '';
+    return Medya(
+      tur: (j['tur'] as String?) ?? 'foto',
+      // Sunucu göreli adres döner (`/medya-dosya/x.mp3`); oynatıcı mutlak
+      // adres ister. Gömülü JSON'da adres zaten https olduğu için dokunulmaz.
+      dosyaYolu: ham.startsWith('/') && taban != null ? '$taban$ham' : ham,
+      lisans: (j['lisans'] as String?) ?? 'bilinmiyor',
+      dogrulama: (j['dogrulama'] as String?) ?? 'bekliyor',
+      lisansSurum: j['lisans_surum'] as String?,
+      lisansMetni: (j['lisans_metni'] as String?) ?? '',
+      lisansUrl: j['lisans_url'] as String?,
+      kaynakUrl: j['kaynak_url'] as String?,
+      yukleyen: j['yukleyen'] as String?,
+    );
+  }
 
   bool get fotograf => tur == 'foto' && dosyaYolu.startsWith('http');
 

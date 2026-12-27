@@ -51,6 +51,19 @@ def main() -> int:
             )
             satirlar = cur.fetchall()
 
+            # Anlatım süresi `icerik` tablosunda; ses üretildikçe ölçülüp
+            # yazılır. Uygulama süreyi oynatıcı açılmadan gösterebilsin diye
+            # JSON'a da taşınır.
+            cur.execute(
+                """
+                SELECT n.slug, i.anlatim_suresi_sn
+                FROM icerik i
+                JOIN nokta n ON n.id = i.nokta_id
+                WHERE i.dil = 'tr' AND i.anlatim_suresi_sn IS NOT NULL
+                """
+            )
+            sureler = {s["slug"]: s["anlatim_suresi_sn"] for s in cur.fetchall()}
+
     gruplu: dict[str, list[dict]] = {}
     for s in satirlar:
         gruplu.setdefault(s["slug"], []).append(
@@ -77,6 +90,11 @@ def main() -> int:
             yazilan_satir += len(medya)
         else:
             nokta.pop("medya", None)
+        sure = sureler.get(nokta["id"])
+        if sure is not None:
+            nokta["anlatim_suresi_sn"] = sure
+        else:
+            nokta.pop("anlatim_suresi_sn", None)
 
     veri["surum"] = eski_surum + 1
 

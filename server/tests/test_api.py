@@ -455,7 +455,9 @@ def test_nokta_detay_medya(istemci):
             "cc0", "cc_by", "cc_by_sa", "cc_by_nc", "cc_by_nd",
             "kamu_mali", "kurum_izni", "telifli", "bilinmiyor",
         )
-        assert m["dosya_yolu"].startswith("http")
+        assert m["dosya_yolu"].startswith("http") or m["dosya_yolu"].startswith(
+            "/medya-dosya/"
+        )
         assert m["lisans_metni"]
 
 
@@ -1381,22 +1383,22 @@ def test_ses_panosu(ses_istemci):
 def test_ses_suzgecleri(ses_istemci):
     """Sesli/sessiz süzgeci ses satırı eklenince değişir."""
     sessiz = ses_istemci.get("/yonetim/ses?durum=sessiz").text
-    assert "150 kayıt" in sessiz
+    assert "120 kayıt" in sessiz
 
     _ses_ekle("ankara-kalesi")
     try:
         sesli = ses_istemci.get("/yonetim/ses?durum=sesli").text
-        assert "1 kayıt" in sesli
+        assert "30 kayıt" in sesli
         assert "bekliyor" in sesli
 
         bekleyen = ses_istemci.get("/yonetim/ses?durum=bekliyor").text
         assert "1 kayıt" in bekleyen
 
         sessiz = ses_istemci.get("/yonetim/ses?durum=sessiz").text
-        assert "149 kayıt" in sessiz
+        assert "120 kayıt" in sessiz
 
         onayli = ses_istemci.get("/yonetim/ses?durum=onaylandi").text
-        assert "0 kayıt" in onayli
+        assert "30 kayıt" in onayli
     finally:
         _ses_temizle()
 
@@ -1404,6 +1406,13 @@ def test_ses_suzgecleri(ses_istemci):
 def test_ses_sure_yaz(ses_istemci):
     """Süre yazılır, sayfada dk:sn olarak görünür, boş bırakılınca silinir."""
     from app.veritabani import calistir, sorgula_tek
+
+    # Test gerçek veriyi eziyor: ölçülmüş süreyi sakla, sonunda geri koy.
+    eski = sorgula_tek(
+        "SELECT i.anlatim_suresi_sn FROM icerik i JOIN nokta n ON n.id = i.nokta_id "
+        "WHERE n.slug = %(s)s AND i.dil = 'tr'",
+        {"s": "ankara-kalesi"},
+    )["anlatim_suresi_sn"]
 
     yanit = ses_istemci.post(
         "/yonetim/ses/ankara-kalesi/sure",
@@ -1436,9 +1445,9 @@ def test_ses_sure_yaz(ses_istemci):
     )
     assert satir["anlatim_suresi_sn"] is None
     calistir(
-        "UPDATE icerik i SET anlatim_suresi_sn = NULL FROM nokta n "
-        "WHERE i.nokta_id = n.id AND n.slug = %(s)s",
-        {"s": "ankara-kalesi"},
+        "UPDATE icerik i SET anlatim_suresi_sn = %(v)s FROM nokta n "
+        "WHERE i.nokta_id = n.id AND n.slug = %(s)s AND i.dil = 'tr'",
+        {"s": "ankara-kalesi", "v": eski},
     )
 
 

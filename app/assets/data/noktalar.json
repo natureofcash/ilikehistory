@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Yayın durumu veritabanındaki icerik.yayin_durumu alanından okunmuştur.",
   "sehir": "Ankara",
-  "surum": 13,
+  "surum": 18,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -64,8 +64,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Castle.jpg",
           "sanatci": "Bernard Gagnon"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-ankara-kalesi-8386d61b.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 49
     },
     {
       "id": "ahi-elvan-camii",
@@ -87,7 +99,21 @@
           "yil": 2018,
           "url": null
         }
-      ]
+      ],
+      "medya": [
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-ahi-elvan-camii-3692982b.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
+        }
+      ],
+      "anlatim_suresi_sn": 31
     },
     {
       "id": "arslanhane-camii",
@@ -150,8 +176,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Arslanhani_Camii_Aussen.JPG",
           "sanatci": "Elelicht"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-arslanhane-camii-8f2f502f.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 36
     },
     {
       "id": "cengelhan",
@@ -180,7 +218,21 @@
           "yil": 2023,
           "url": "https://www.rmk-museum.org.tr/"
         }
-      ]
+      ],
+      "medya": [
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-cengelhan-f12efdd6.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
+        }
+      ],
+      "anlatim_suresi_sn": 36
     },
     {
       "id": "karacabey-hamami",
@@ -202,7 +254,21 @@
           "yil": 2019,
           "url": null
         }
-      ]
+      ],
+      "medya": [
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-karacabey-hamami-2d74af6f.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
+        }
+      ],
+      "anlatim_suresi_sn": 32
     },
     {
       "id": "hamamonu-evleri",
@@ -277,8 +343,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AugustusAnkara3.jpg",
           "sanatci": "Klaus-Peter Simon"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-augustus-tapinagi-659e0fd3.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 43
     },
     {
       "id": "haci-bayram-camii",
@@ -312,8 +390,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Haci_Bayram_Mosque_02.jpg",
           "sanatci": "Bernard Gagnon"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-haci-bayram-camii-cdd525be.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 36
     },
     {
       "id": "julianus-sutunu",
@@ -369,8 +459,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:J%C3%BClian_S%C3%BCtunu_03.jpg",
           "sanatci": "Gargarapalvin"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-julianus-sutunu-68959845.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 30
     },
     {
       "id": "roma-tiyatrosu",
@@ -451,8 +553,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Ancient_Roman_Bath_sarcophagus%27s_inscription.JPG",
           "sanatci": "Blcksprt"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-roma-hamami-6de3e64c.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 37
     },
     {
       "id": "anadolu-medeniyetleri",
@@ -508,8 +622,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumKargamisch.jpg",
           "sanatci": "Klaus-Peter Simon"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-anadolu-medeniyetleri-6651e46a.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 26
     },
     {
       "id": "birinci-tbmm",
@@ -565,8 +691,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_(I._T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi_Binas%C4%B1),_2023_157.jpg",
           "sanatci": "Gargarapalvin"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-birinci-tbmm-e76ed005.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 45
     },
     {
       "id": "ikinci-tbmm",
@@ -634,8 +772,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara-Turkey-viewP5280008.JPG",
           "sanatci": "Kafkasmurat"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-etnografya-muzesi-4a266e56.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 41
     },
     {
       "id": "mehmet-akif-ersoy-aniti",
@@ -720,8 +870,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Kale_i%C3%A7.jpg",
           "sanatci": "LordReco"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-kale-kapisi-ve-saat-kulesi-4a8325c7.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 27
     },
     {
       "id": "somut-olmayan-kulturel-miras-muzesi",
@@ -796,7 +958,21 @@
           "yil": 2022,
           "url": null
         }
-      ]
+      ],
+      "medya": [
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-aziz-klemens-kilisesi-1c5e3878.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
+        }
+      ],
+      "anlatim_suresi_sn": 30
     },
     {
       "id": "hamamonu-tarihi-ankara-evleri",
@@ -820,7 +996,21 @@
           "yil": 2020,
           "url": null
         }
-      ]
+      ],
+      "medya": [
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-hamamonu-tarihi-ankara-evleri-6b2bf5e9.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
+        }
+      ],
+      "anlatim_suresi_sn": 35
     },
     {
       "id": "turkiye-is-bankasi-iktisadi-bagimsizlik-muzesi",
@@ -894,8 +1084,20 @@
           "lisans_url": "https://creativecommons.org/publicdomain/mark/1.0/",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Almancesmesi.JPG",
           "sanatci": "Bedri Kullari"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-ankara-resim-ve-heykel-muzesi-777e6b72.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 36
     },
     {
       "id": "anadolu-medeniyetleri-muzesi",
@@ -960,8 +1162,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumKargamisch.jpg",
           "sanatci": "Klaus-Peter Simon"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-anadolu-medeniyetleri-muzesi-c60d0e18.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 44
     },
     {
       "id": "ulucanlar-cezaevi-muzesi",
@@ -1090,8 +1304,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Erimtan.jpg",
           "sanatci": "Nedim Ardoğa"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-erimtan-arkeoloji-ve-sanat-muzesi-7b8c8888.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 31
     },
     {
       "id": "ceritoglu-konagi",
@@ -1191,8 +1417,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Castle.jpg",
           "sanatci": "Bernard Gagnon"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-akkale-8707becf.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 32
     },
     {
       "id": "cukur-han",
@@ -1228,8 +1466,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kale,_Alt%C4%B1nda%C4%9F_(2023)_45.jpg",
           "sanatci": "Gargarapalvin"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-cukur-han-0a6e8cdb.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 28
     },
     {
       "id": "ankara-rahmi-m-koc-muzesi",
@@ -1348,7 +1598,21 @@
           "yil": 2018,
           "url": null
         }
-      ]
+      ],
+      "medya": [
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-kursunlu-camii-ab85852c.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
+        }
+      ],
+      "anlatim_suresi_sn": 29
     },
     {
       "id": "pirinc-han",
@@ -1372,7 +1636,21 @@
           "yil": 2017,
           "url": null
         }
-      ]
+      ],
+      "medya": [
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-pirinc-han-45aeb745.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
+        }
+      ],
+      "anlatim_suresi_sn": 29
     },
     {
       "id": "hasan-fehmi-atac-apartmani",
@@ -1512,8 +1790,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:The_Roman_Theatre_of_Ancyra,_2nd_half_of_the_1st_century_AD_-_beg_of_the_2nd_century_AD,_Ankara,_Turkey_(25743100044).jpg",
           "sanatci": "Carole Raddato from Frankfurt, Germany"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-ankara-roma-tiyatrosu-f227fe5a.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 30
     },
     {
       "id": "karyagdi-hatun-turbesi",
@@ -3043,8 +3333,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:CerModern_02.jpg",
           "sanatci": "Sadrettin"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-cermodern-dc5a6653.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 31
     },
     {
       "id": "kemal-kurdas-aniti",
@@ -3234,8 +3536,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_in_Turkey.svg",
           "sanatci": "TUBS"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-gokcehuyuk-a63b2aa5.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 33
     },
     {
       "id": "15-temmuz",
@@ -3355,8 +3669,20 @@
           "lisans_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Bin_Tepe,_large_tumulus.jpg",
           "sanatci": "Jona Lendering"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-buyuk-tumulus-32e8769a.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 26
     },
     {
       "id": "kucuk-tumulus",
@@ -3488,8 +3814,20 @@
           "lisans_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Alt%C4%B1nk%C3%B6y_A%C3%A7%C4%B1k_Hava_M%C3%BCzesi_03.jpg",
           "sanatci": "gokhanksm"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-altinkoy-acik-hava-muzesi-b766183a.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 31
     },
     {
       "id": "roma-hamami-orenyeri",
@@ -3607,8 +3945,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:PTT_Pul_M%C3%BCzesi,_2023_08.jpg",
           "sanatci": "Gargarapalvin"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-ptt-pul-muzesi-5d60df64.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 30
     },
     {
       "id": "turk-hava-kurumu-muzesi",
@@ -3693,8 +4043,20 @@
           "lisans_url": "https://creativecommons.org/publicdomain/mark/1.0/",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:1928_11_29_Serveti_Funun_Meclis_Binasi_2.jpg",
           "sanatci": "Servet-i Fünun Dergisi"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-cumhuriyet-muzesi-bc0c5652.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 35
     },
     {
       "id": "kurtulus-savasi-muzesi",
@@ -3807,8 +4169,20 @@
           "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:IMG-20180928-WA0055_31.jpg",
           "sanatci": "Gargarapalvin"
+        },
+        {
+          "tur": "ses",
+          "dosya_yolu": "/medya-dosya/ses-ankara-palas-793fcd62.mp3",
+          "lisans": "telifli",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "I Like History üretimi (edge-tts, tr-TR-EmelNeural)",
+          "lisans_url": null,
+          "kaynak_url": null,
+          "sanatci": "edge-tts tr-TR-EmelNeural"
         }
-      ]
+      ],
+      "anlatim_suresi_sn": 35
     },
     {
       "id": "ataturk-kosku",

@@ -123,7 +123,8 @@ class NoktaDeposu {
     final kok = veri ?? jsonDecode(metin!) as Map<String, dynamic>;
     final liste = (kok['noktalar'] as List<dynamic>);
     return liste
-        .map((e) => Nokta.fromJson(e as Map<String, dynamic>))
+        .map((e) => Nokta.fromJson(e as Map<String, dynamic>,
+            medyaTaban: _tabanAdres))
         .toList(growable: false);
   }
 

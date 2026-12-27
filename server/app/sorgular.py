@@ -21,6 +21,7 @@ _SECIM = """
     n.sehir                 AS sehir,
     n.osm_kimlik            AS osm_kimlik,
     i.ozet                  AS ozet,
+    i.anlatim_suresi_sn     AS anlatim_suresi_sn,
     i.yayin_durumu          AS yayin_durumu,
     CASE
         WHEN i.dogrulayan IS NOT NULL THEN 'editor'
@@ -110,8 +111,7 @@ def detay(slug: str) -> dict | None:
     nokta = sorgula_tek(
         f"""
         SELECT {_SECIM}, i.aciklama AS aciklama, i.baslik AS icerik_baslik,
-               i.onemli_olaylar AS onemli_olaylar,
-               i.anlatim_suresi_sn AS anlatim_suresi_sn
+               i.onemli_olaylar AS onemli_olaylar
         FROM nokta n
         {_ICERIK}
         WHERE n.slug = %(slug)s
@@ -1021,8 +1021,7 @@ def toplu_noktalar() -> list[dict]:
     satirlar = sorgula(
         f"""
         SELECT {_SECIM}, i.aciklama AS aciklama, i.baslik AS icerik_baslik,
-               i.onemli_olaylar AS onemli_olaylar,
-               i.anlatim_suresi_sn AS anlatim_suresi_sn
+               i.onemli_olaylar AS onemli_olaylar
         FROM nokta n
         {_ICERIK}
         WHERE n.aktif
