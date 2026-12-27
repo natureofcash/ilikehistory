@@ -4,6 +4,9 @@ __pycache__/
 venv/
 .env
 data/
+# Uygulamanin gomulu veri seti surumlenir (assets/data), sunucu verisi degil
+!app/assets/data/
+!app/assets/data/**
 *.db
 *.sqlite3
 node_modules/
