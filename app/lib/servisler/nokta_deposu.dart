@@ -15,25 +15,37 @@ class NoktaDeposu {
   NoktaDeposu({List<Nokta>? baslangic}) : _noktalar = baslangic ?? const [];
 
   static const _onbellekAnahtar = 'noktalar_v1';
+  static const _surumAnahtar = 'noktalar_surum_v1';
 
   List<Nokta> _noktalar;
   List<Nokta> get noktalar => _noktalar;
 
+  /// Paket içindeki veri setini okur; önbellek eski sürümdeyse yeniler.
+  ///
+  /// Önbellek yalnız sürüm aynıysa kullanılır. Aksi hâlde uygulama güncellenip
+  /// veri seti büyüdüğünde cihaz eski listeyi göstermeye devam ediyordu
+  /// (150 nokta yerine 15 nokta).
   Future<void> yukle() async {
     final onbellek = await SharedPreferences.getInstance();
+    final metin = await rootBundle.loadString('assets/data/noktalar.json');
+    final veri = jsonDecode(metin) as Map<String, dynamic>;
+    final surum = (veri['surum'] as num?)?.toInt() ?? 0;
+
     final ham = onbellek.getString(_onbellekAnahtar);
-    if (ham != null) {
-      _noktalar = _coz(ham);
+    final eskiSurum = onbellek.getInt(_surumAnahtar);
+    if (ham != null && eskiSurum == surum) {
+      _noktalar = _coz(metin: ham);
       if (_noktalar.isNotEmpty) return;
     }
-    final metin = await rootBundle.loadString('assets/data/noktalar.json');
-    _noktalar = _coz(metin);
+
+    _noktalar = _coz(veri: veri);
     await onbellek.setString(_onbellekAnahtar, metin);
+    await onbellek.setInt(_surumAnahtar, surum);
   }
 
-  List<Nokta> _coz(String metin) {
-    final veri = jsonDecode(metin) as Map<String, dynamic>;
-    final liste = (veri['noktalar'] as List<dynamic>);
+  List<Nokta> _coz({String? metin, Map<String, dynamic>? veri}) {
+    final kok = veri ?? jsonDecode(metin!) as Map<String, dynamic>;
+    final liste = (kok['noktalar'] as List<dynamic>);
     return liste
         .map((e) => Nokta.fromJson(e as Map<String, dynamic>))
         .toList(growable: false);
