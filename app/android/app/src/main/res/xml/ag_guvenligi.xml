@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Geliştirme sunucusu düz HTTP üzerinde çalışıyor (127.0.0.1:8099).
+  Android 9+ varsayılan olarak cleartext trafiği engeller; bu yüzden izin
+  yalnız iki yerel adrese veriliyor, dünyaya açık değil.
+  10.0.2.2 Android emülatöründe bu makineyi gösterir.
+  Üretimde API HTTPS olacak; bu dosya o zaman kaldırılır.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

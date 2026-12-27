@@ -4,6 +4,9 @@
 /// aynıdır; uygulama yeniden adlandırma yapmaz.
 class Nokta {
   final String id;
+
+  /// Sunucudaki okunabilir kimlik; JSON'da yoksa boş.
+  final String slug;
   final String ad;
   final double enlem;
   final double boylam;
@@ -14,6 +17,15 @@ class Nokta {
   final int aracYariCapiM;
   final String? ozet;
   final String? aciklama;
+
+  /// Anlatımın başlığı (`icerik.baslik`); JSON'da yoksa null.
+  final String? icerikBaslik;
+
+  /// Sesli anlatım süresi, saniye; yoksa null.
+  final int? anlatimSuresiSn;
+
+  /// OpenStreetMap kimliği, örn. `way/363095473`.
+  final String? osmKimlik;
 
   /// `docs/veri-modeli.md` ile aynı: taslak | dogrulama | yayinda | arsiv
   final String yayinDurumu;
@@ -36,6 +48,7 @@ class Nokta {
 
   const Nokta({
     required this.id,
+    this.slug = '',
     required this.ad,
     required this.enlem,
     required this.boylam,
@@ -46,6 +59,9 @@ class Nokta {
     this.aracYariCapiM = 500,
     this.ozet,
     this.aciklama,
+    this.icerikBaslik,
+    this.anlatimSuresiSn,
+    this.osmKimlik,
     this.yayinDurumu = 'taslak',
     this.onemliOlaylar = const [],
     this.kaynaklar = const [],
@@ -56,6 +72,7 @@ class Nokta {
   factory Nokta.fromJson(Map<String, dynamic> j) {
     return Nokta(
       id: j['id'] as String,
+      slug: (j['slug'] as String?) ?? '',
       ad: j['ad'] as String,
       enlem: (j['enlem'] as num).toDouble(),
       boylam: (j['boylam'] as num).toDouble(),
@@ -66,6 +83,9 @@ class Nokta {
       aracYariCapiM: (j['arac_yari_capi_m'] as num?)?.toInt() ?? 500,
       ozet: j['ozet'] as String?,
       aciklama: j['aciklama'] as String?,
+      icerikBaslik: j['icerik_baslik'] as String?,
+      anlatimSuresiSn: (j['anlatim_suresi_sn'] as num?)?.toInt(),
+      osmKimlik: (j['osm_kimlik'] ?? j['osm']) as String?,
       yayinDurumu: (j['yayin_durumu'] as String?) ?? 'taslak',
       onemliOlaylar: (j['onemli_olaylar'] as List?)
               ?.map((e) => e.toString())

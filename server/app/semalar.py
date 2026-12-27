@@ -25,6 +25,9 @@ class NoktaOzet(BaseModel):
     mesafe_m: float | None = Field(
         default=None, description="Yakınlık sorgusunda merkeze uzaklık (metre)"
     )
+    osm_kimlik: str | None = Field(
+        default=None, description="OpenStreetMap kimliği, örn. way/363095473"
+    )
 
 
 class YoutubeRef(BaseModel):
@@ -61,7 +64,6 @@ class NoktaDetay(NoktaOzet):
     anlatim_suresi_sn: int | None = None
     kaynaklar: list[KaynakKaydi] = []
     medya: list[MedyaKaydi] = []
-    osm_kimlik: str | None = None
     youtube_ref: YoutubeRef | None = None
 
 
@@ -164,3 +166,15 @@ class MedyaKaydi(BaseModel):
     lisans_url: str | None = None
     kaynak_url: str | None = None
     yukleyen: str | None = None
+    dogrulama: str = Field(
+        default="bekliyor",
+        description="bekliyor, onaylandi, reddedildi — C2 doğrulama kuyruğu",
+    )
+
+
+class VeriSeti(BaseModel):
+    """Uygulamanın çevrimdışı veri seti; `noktalar.json` ile aynı biçim."""
+
+    surum: int = Field(description="Nokta + künye + medya satır sayısı")
+    sehir: str = "Ankara"
+    noktalar: list[NoktaDetay] = []

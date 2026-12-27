@@ -18,7 +18,7 @@ class AnaEkran extends StatefulWidget {
 }
 
 class _AnaEkranState extends State<AnaEkran> {
-  final _depo = NoktaDeposu();
+  final _depo = NoktaDeposu(tabanAdres: NoktaDeposu.varsayilanTaban);
   int _sekme = 0;
   bool _yukleniyor = true;
   String? _hata;
@@ -92,7 +92,7 @@ class _AnaEkranState extends State<AnaEkran> {
       case 1:
         return HaritaEkrani(noktalar: _depo.noktalar);
       default:
-        return const _HakkindaSekmesi();
+        return _HakkindaSekmesi(depo: _depo);
     }
   }
 }
@@ -496,41 +496,60 @@ class _NoktaKarti extends StatelessWidget {
 }
 
 class _HakkindaSekmesi extends StatelessWidget {
-  const _HakkindaSekmesi();
+  const _HakkindaSekmesi({required this.depo});
+  final NoktaDeposu depo;
+
+  /// Verinin nereden geldiğini tek satırda söyler.
+  String get _kaynakMetni => switch (depo.kaynak) {
+        'sunucu' => 'Sunucudan alındı',
+        'onbellek' => 'Cihaz önbelleğinden',
+        'gomulu' => 'Gömülü veri seti (çevrimdışı)',
+        _ => 'Yüklenmedi',
+      };
 
   @override
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      children: const [
+      children: [
         MvKart(
           child: Padding(
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('I Like History',
+                const Text('I Like History',
                     style:
                         TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                SizedBox(height: 6),
-                Text('Konum tabanlı tarih ve kültür keşif uygulaması.',
+                const SizedBox(height: 6),
+                const Text('Konum tabanlı tarih ve kültür keşif uygulaması.',
                     style: TextStyle(color: mvMetinSoluk)),
-                SizedBox(height: 14),
-                Text('Pilot: Ankara · 150 nokta · yalnız Türkçe',
-                    style: TextStyle(fontWeight: FontWeight.w600)),
-                SizedBox(height: 6),
-                Text(
+                const SizedBox(height: 14),
+                Text('Pilot: Ankara · ${depo.noktalar.length} nokta · yalnız Türkçe',
+                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                const SizedBox(height: 6),
+                const Text(
                   'Çankaya ve Altındağ. Noktalar kaynak doğrulanmalı '
                   'durumunda; koordinat ve kaynak tamamlanmadan içerik '
                   'yayımlanmaz.',
                   style: TextStyle(fontSize: 12, color: mvMetinSoluk),
                 ),
+                const SizedBox(height: 10),
+                Text('Veri: $_kaynakMetni',
+                    style: const TextStyle(fontSize: 12, color: mvAltin)),
+                if (depo.agHatasi != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text('Sunucuya ulaşılamadı: ${depo.agHatasi}',
+                        style: const TextStyle(
+                            fontSize: 11, color: mvMetinSoluk)),
+                  ),
               ],
             ),
           ),
         ),
-        SizedBox(height: 12),
-        MvKart(
+        const SizedBox(height: 12),
+        const MvKart(
           child: Padding(
             padding: EdgeInsets.all(16),
             child: Column(

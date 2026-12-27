@@ -12,6 +12,7 @@
     <application
         android:label="I Like History"
         android:name="${applicationName}"
+        android:networkSecurityConfig="@xml/ag_guvenligi"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

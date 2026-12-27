@@ -1492,3 +1492,62 @@ def test_dogrulama_medya_mesaji(ses_istemci):
         follow_redirects=False,
     )
     assert "medya+bekliyor" in yanit.headers["location"]
+
+
+# ── 7. paket: uygulamanın toplu veri ucu ──────────────────────
+
+
+def test_veri_seti_150_nokta(istemci):
+    """Uygulama veri seti tek yanıtta 150 nokta taşır."""
+    yanit = istemci.get("/veri-seti")
+    assert yanit.status_code == 200
+    veri = yanit.json()
+    assert veri["sehir"] == "Ankara"
+    assert len(veri["noktalar"]) == 150
+    assert veri["surum"] > 150
+
+
+def test_veri_seti_nokta_alanlari(istemci):
+    """Her nokta uygulamanın okuduğu alanları taşır."""
+    veri = istemci.get("/veri-seti").json()
+    n = veri["noktalar"][0]
+    for alan in ("id", "slug", "ad", "enlem", "boylam", "kategori",
+                 "kaynaklar", "medya", "yayin_durumu"):
+        assert alan in n, alan
+    assert isinstance(n["kaynaklar"], list)
+    assert isinstance(n["medya"], list)
+
+
+def test_veri_seti_kunye_ve_medya(istemci):
+    """Künye ve medya noktaya bağlı gelir."""
+    veri = istemci.get("/veri-seti").json()
+    kale = [n for n in veri["noktalar"] if n["slug"] == "ankara-kalesi"][0]
+    assert len(kale["kaynaklar"]) >= 1
+    assert len(kale["medya"]) >= 1
+    assert kale["medya"][0]["dogrulama"] in ("bekliyor", "onaylandi", "reddedildi")
+
+
+def test_veri_seti_surum_satir_sayisi(istemci):
+    """surum = nokta + künye + medya satır sayısı."""
+    veri = istemci.get("/veri-seti").json()
+    beklenen = sum(
+        1 + len(n["kaynaklar"]) + len(n["medya"]) for n in veri["noktalar"]
+    )
+    assert veri["surum"] == beklenen
+
+
+def test_veri_seti_medya_dogrulama_kapali_kume(istemci):
+    """Medya doğrulama alanı kapalı kümeden gelir."""
+    veri = istemci.get("/veri-seti").json()
+    for n in veri["noktalar"]:
+        for m in n["medya"]:
+            assert m["dogrulama"] in ("bekliyor", "onaylandi", "reddedildi")
+
+
+def test_osm_kimlik_liste_ve_detayda(istemci):
+    """osm_kimlik hem listede hem detayda döner."""
+    liste = istemci.get("/noktalar?limit=5").json()
+    dolu = [n for n in liste["noktalar"] if n["osm_kimlik"]]
+    assert dolu, "en az bir noktada osm_kimlik olmalı"
+    detay = istemci.get("/noktalar/anadolu-medeniyetleri-muzesi").json()
+    assert detay["osm_kimlik"] == "way/363095473"

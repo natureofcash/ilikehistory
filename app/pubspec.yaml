@@ -1,7 +1,7 @@
 name: ilikehistory
 description: I Like History — konum tabanlı tarih ve kültür keşif uygulaması.
 publish_to: "none"
-version: 0.9.0+9
+version: 0.10.0+10
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -23,6 +23,7 @@ dependencies:
   youtube_player_iframe: ^6.0.4
   # Ses oynatma — sesli anlatım (D1)
   just_audio: ^0.9.39
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:

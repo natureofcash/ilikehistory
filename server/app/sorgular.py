@@ -19,6 +19,7 @@ _SECIM = """
     n.donem                 AS donem,
     n.ilce                  AS ilce,
     n.sehir                 AS sehir,
+    n.osm_kimlik            AS osm_kimlik,
     i.ozet                  AS ozet,
     i.yayin_durumu          AS yayin_durumu,
     CASE
@@ -110,8 +111,7 @@ def detay(slug: str) -> dict | None:
         f"""
         SELECT {_SECIM}, i.aciklama AS aciklama, i.baslik AS icerik_baslik,
                i.onemli_olaylar AS onemli_olaylar,
-               i.anlatim_suresi_sn AS anlatim_suresi_sn,
-               n.osm_kimlik AS osm_kimlik
+               i.anlatim_suresi_sn AS anlatim_suresi_sn
         FROM nokta n
         {_ICERIK}
         WHERE n.slug = %(slug)s
@@ -149,7 +149,7 @@ def detay(slug: str) -> dict | None:
     nokta["medya"] = sorgula(
         """
         SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
-               lisans_metni, lisans_url, kaynak_url, yukleyen
+               lisans_metni, lisans_url, kaynak_url, yukleyen, dogrulama
         FROM medya
         WHERE nokta_id = %(nokta_id)s::uuid
         ORDER BY tur, olusturma_at
@@ -1003,3 +1003,66 @@ def anlatim_suresi_guncelle(slug: str, saniye: int | None) -> int:
         """,
         {"slug": slug, "saniye": saniye},
     )
+
+
+# ── 7. paket: uygulamaya toplu veri ───────────────────────────
+
+
+def toplu_noktalar() -> list[dict]:
+    """Uygulamanın çevrimdışı veri seti: 150 nokta, içerik ve medyayla.
+
+    `NoktaDeposu.yukle()` bu ucu bir kez çağırır. Nokta başına ayrı istek
+    atmak 150 gidiş-dönüş demek olurdu; tek yanıt 150 noktayı birlikte taşır.
+
+    Medya tüm doğrulama durumlarıyla döner: fotoğraf künyesi `bekliyor` olsa da
+    gösterilir (mevcut uygulama davranışı), ses ise istemcide `onaylandi`
+    kapısından geçmeden oynatılmaz. Kapı iki katmanda: DB kısıtı + model.
+    """
+    satirlar = sorgula(
+        f"""
+        SELECT {_SECIM}, i.aciklama AS aciklama, i.baslik AS icerik_baslik,
+               i.onemli_olaylar AS onemli_olaylar,
+               i.anlatim_suresi_sn AS anlatim_suresi_sn
+        FROM nokta n
+        {_ICERIK}
+        WHERE n.aktif
+        ORDER BY n.ad
+        """
+    )
+    if not satirlar:
+        return []
+
+    kimlikler = [s["id"] for s in satirlar]
+
+    # Kaynak künyeleri tek sorguda, nokta kimliğine göre gruplanır.
+    kaynaklar: dict[str, list[dict]] = {k: [] for k in kimlikler}
+    for k in sorgula(
+        """
+        SELECT i.nokta_id::text AS nokta_id, k.tur, k.kurum, k.baslik, k.yil, k.url
+        FROM kaynak k
+        JOIN icerik i ON i.id = k.icerik_id
+        WHERE i.dil = 'tr' AND i.nokta_id = ANY(%(kimlikler)s::uuid[])
+        ORDER BY k.yil NULLS LAST, k.kurum
+        """,
+        {"kimlikler": kimlikler},
+    ):
+        kaynaklar[k.pop("nokta_id")].append(k)
+
+    medyalar: dict[str, list[dict]] = {k: [] for k in kimlikler}
+    for m in sorgula(
+        """
+        SELECT nokta_id::text AS nokta_id, id::text AS id, tur, dosya_yolu,
+               lisans, lisans_surum, lisans_metni, lisans_url, kaynak_url,
+               yukleyen, dogrulama
+        FROM medya
+        WHERE nokta_id = ANY(%(kimlikler)s::uuid[])
+        ORDER BY tur, olusturma_at
+        """,
+        {"kimlikler": kimlikler},
+    ):
+        medyalar[m.pop("nokta_id")].append(m)
+
+    for s in satirlar:
+        s["kaynaklar"] = kaynaklar.get(s["id"], [])
+        s["medya"] = medyalar.get(s["id"], [])
+    return satirlar

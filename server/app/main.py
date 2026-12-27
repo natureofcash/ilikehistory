@@ -24,6 +24,7 @@ from .semalar import (
     NoktaListesi,
     Saglik,
     Sayfalama,
+    VeriSeti,
     YakinListesi,
 )
 from .veritabani import havuz, havuzu_kapat, saglik_kontrolu
@@ -128,6 +129,22 @@ def yakin(
 def kategoriler() -> list[dict]:
     """Kategori listesi ve her kategorideki nokta sayısı."""
     return sorgular.kategoriler()
+
+
+@app.get("/veri-seti", response_model=VeriSeti, tags=["nokta"])
+def veri_seti() -> VeriSeti:
+    """Uygulamanın çevrimdışı veri seti: 150 nokta, içerik, künye ve medya.
+
+    `NoktaDeposu.yukle()` bu ucu bir kez çağırır. `surum` alanı nokta, içerik,
+    künye ve medya satırlarının toplamından türetilir; herhangi biri değişince
+    artar ve cihaz önbelleği yenilenir.
+    """
+    noktalar = sorgular.toplu_noktalar()
+    surum = sum(
+        1 + len(n.get("kaynaklar") or []) + len(n.get("medya") or [])
+        for n in noktalar
+    )
+    return VeriSeti(surum=surum, sehir="Ankara", noktalar=noktalar)
 
 
 # ── B3: Tarihî kişi ────────────────────────────────────────────
