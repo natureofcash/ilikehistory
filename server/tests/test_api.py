@@ -366,14 +366,14 @@ def test_yonetim_kaydet_ve_geri_al(istemci):
     from app.veritabani import calistir, sorgula_tek
 
     yanit = istemci.post(
-        "/yonetim/nokta/ankara-kalesi",
+        "/yonetim/nokta/15-temmuz-aniti",
         data={
-            "ad": "Ankara Kalesi",
+            "ad": "15 Temmuz Anıtı",
             "kategori": "kale",
             "etkilesim_yari_capi_m": "150",
             "arac_yari_capi_m": "500",
             "aktif": "1",
-            "baslik": "Ankara Kalesi",
+            "baslik": "15 Temmuz Anıtı",
             "ozet": "Test ozet",
             "aciklama": "Test aciklama",
             "yayin_durumu": "yayinda",
@@ -385,7 +385,7 @@ def test_yonetim_kaydet_ve_geri_al(istemci):
     assert "kaydedildi" in yanit.headers["location"]
 
     try:
-        detay = istemci.get("/noktalar/ankara-kalesi").json()
+        detay = istemci.get("/noktalar/15-temmuz-aniti").json()
         assert detay["yayin_durumu"] == "yayinda"
         assert detay["dogrulama"] == "editor"
         assert detay["ozet"] == "Test ozet"
@@ -399,14 +399,14 @@ def test_yonetim_kaydet_ve_geri_al(istemci):
                 dogrulayan = NULL,
                 dogrulama_at = NULL
             FROM nokta n
-            WHERE n.id = i.nokta_id AND n.slug = 'ankara-kalesi' AND i.dil = 'tr'
+            WHERE n.id = i.nokta_id AND n.slug = '15-temmuz-aniti' AND i.dil = 'tr'
             """
         )
 
     satir = sorgula_tek(
         """
         SELECT i.yayin_durumu FROM icerik i JOIN nokta n ON n.id = i.nokta_id
-        WHERE n.slug = 'ankara-kalesi' AND i.dil = 'tr'
+        WHERE n.slug = '15-temmuz-aniti' AND i.dil = 'tr'
         """
     )
     assert satir["yayin_durumu"] == "taslak"
