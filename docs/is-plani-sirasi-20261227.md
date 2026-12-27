@@ -41,7 +41,7 @@ olan önce, (c) geri dönüşü olmayan karar en sona.
 | 6 | FastAPI iskeleti + 3 uç nokta | 3 gün | `/noktalar`, `/noktalar/{slug}`, `/yakin` | 5 |
 | 7 | Uygulamayı API'ye geçirme | 2 gün | `NoktaDeposu.yukle()` gövdesi değişir | 6 |
 | 8 | Yönetim paneli (taslak→yayın) | 2 hafta | İçerik girişi, kaynak doğrulama | 6 |
-| 9 | Sesli anlatım (TTS + oynatıcı) | 1 hafta | 15 nokta sesli, çevrimdışı indirme | 8 |
+| 9 | Sesli anlatım (TTS + oynatıcı) | 1 hafta | ✅ 30 nokta sesli (15:51, edge-tts `tr-TR-EmelNeural`), oynatıcıda konum çubuğu + ölçülü süre, onay kapısı DB kısıtıyla — commit `259f536`; çevrimdışı indirme yok (D2 ⬜) | 8 |
 | 10 | Eski/yeni fotoğraf karşılaştırma | 2-3 hafta | Kaydırmalı karşılaştırma + paylaşım | 8 |
 | 11 | Pusula / yön rehberi | 2-4 hafta | Baktığın yöndeki noktalar | 7 |
 | 12 | AR prototipi | 3-5 hafta | Kamera üstü katman | 10 |

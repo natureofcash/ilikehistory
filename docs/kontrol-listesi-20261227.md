@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
 Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
-Durum: **19 tamam · 3 kısmen · 22 bekliyor** (44 madde)
+Durum: **20 tamam · 2 kısmen · 22 bekliyor** (44 madde)
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -42,12 +42,12 @@ cihazda denenmediyse işaretlenmez.
 | C5 | Sesli anlatım yönetimi | ✅ | `/yonetim/ses` altı süzgeç, arama, süre yazma, ses durumu; `pytest` 92/92. Ses dosyası henüz yok |
 | C6 | Yayın ve arşiv kontrolü | ✅ | `/yonetim/yayin` dört durum, arama, tekli + toplu değişim, arşivden geri alma; `pytest` 84/84 |
 
-## D. Kullanıcı deneyimi — 3 tam · 1 kısmen / 7
+## D. Kullanıcı deneyimi — 4 tam · 0 kısmen / 7
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
-| D1 | Sesli anlatım oynatıcı | 🟡 | `lib/bilesenler/ses_karti.dart`, `just_audio ^0.9.39`; `Medya.tur='ses'` ve `dogrulama` modelde tanındı, `Nokta.sesliAnlatim` yalnız `onaylandi` kaydı veriyor, onaysız ses oynatılmıyor — `flutter test` 43/43. Onaylı ses dosyası henüz yok. Sesli rehber **tamamlanmadı** |
-| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `lib/bilesenler/medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans — commit `a6ee093`. Geçmiş-bugün karşılaştırması **değil** (E3) |
+| D1 | Sesli anlatım oynatıcı | ✅ | 30 noktada onaylı ses (edge-tts `tr-TR-EmelNeural`, toplam 15:51, 26–49 sn), süreler ffprobe ile ölçülüp `icerik.anlatim_suresi_sn`'e yazıldı — commit `259f536`. `ses_karti.dart`: konum çubuğu, `konum / süre`, ölçülü süre başlıkta, sona gelince baştan. Onaysız ses oynatılmıyor (DB kısıtı + `Medya.oynatilabilirSes`) — `flutter test` 52/52. Kapsam 30/150 nokta |
+| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `lib/bilesenler/medya_karti.dart`; 82 noktada 136 medya satırı (106 fotoğraf + 30 ses), altında sanatçı · lisans; künyeye dokununca Commons kaynak sayfası açılıyor. 106 künyenin hepsi `onaylandi`. Geçmiş-bugün karşılaştırması **değil** (E3) |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği var; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | commit `0d04552` — 0,5/1/5/25/100 km kaydırıcı |
 | D4 | Kategori filtreleri | ✅ | `lib/servisler/kategori.dart` + ana ekranda `ChoiceChip` şeridi; 1 km'de 10 kategori, en çok `muze` 17 — commit `4077fc1` |

@@ -8,9 +8,9 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **19 ✅ · 3 🟡 · 22 ⬜ · 0 ⛔**
+Özet: **20 ✅ · 2 🟡 · 22 ⬜ · 0 ⛔**
 
-Testler: `flutter test` **43/43** · `pytest` **92/92** · release APK üretildi (49,5 MB).
+Testler: `flutter test` **52/52** · `pytest` **98/98** · release APK üretildi (49,5 MB).
 
 ---
 
@@ -45,15 +45,15 @@ Testler: `flutter test` **43/43** · `pytest` **92/92** · release APK üretildi
 | C2 | Kaynak doğrulama ekranı | ✅ | `/yonetim/dogrulama` — 106 medya + 35 künye, durum süzgeci, arama, onayla/reddet/geri al; tarayıcıda doğrulandı, `pytest` 49/49 |
 | C3 | Tarihî kişi yönetimi | ✅ | `/yonetim/kisiler`, `/yonetim/kisi/yeni`, `/yonetim/kisi/{slug}`; nokta bağlama ve kaldırma; `pytest` 63/63 |
 | C4 | Fotoğraf ve medya yükleme | ✅ | `/yonetim/medya` — dosya veya uzak adres, tür-uzantı eşleşmesi, 25 MB sınır, lisans kapalı kümesi, `/medya-dosya/{ad}` servisi, silme; 16 yol canlıda sınandı, `pytest` 75/75 |
-| C5 | Sesli anlatım yönetimi | ✅ | `/yonetim/ses` — altı süzgeç, arama, sayfalama, metin uzunluğu, süre yazma (dk:sn), ses doğrulama durumu; tarayıcıda ölçüldü, `pytest` 92/92. **Ses dosyası henüz üretilmedi** — ekran hazır, kayıt yok |
+| C5 | Sesli anlatım yönetimi | ✅ | `/yonetim/ses` — altı süzgeç, arama, sayfalama, metin uzunluğu, süre yazma (dk:sn), ses doğrulama durumu; tarayıcıda ölçüldü, `pytest` 98/98. 30 noktanın sesi üretildi, süreler ölçülüp yazıldı (`sesli 30 / sessiz 120 / onaylandi 30`) |
 | C6 | Yayın ve arşiv kontrolü | ✅ | `/yonetim/yayin` — dört durum çipi, arama, sayfalama, tekli ve toplu durum değişimi, arşivden geri alma; tarayıcıda ölçüldü, `pytest` 84/84 |
 
-## D. Kullanıcı deneyimi — 3 ✅ · 1 🟡 · 3 ⬜
+## D. Kullanıcı deneyimi — 4 ✅ · 0 🟡 · 3 ⬜
 
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
-| D1 | Sesli anlatım oynatıcı | 🟡 | `ses_karti.dart` + `just_audio`; `Medya.tur='ses'` ve `dogrulama` modelde tanındı, `Nokta.sesliAnlatim` onaylı kaydı veriyor, onaysız ses oynatılmıyor (`flutter test` 43/43). **Onaylı ses dosyası henüz yok** — sesli rehber tamamlanmadı |
-| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `medya_karti.dart`; 75 noktada 106 fotoğraf, altında sanatçı · lisans. **Geçmiş-bugün karşılaştırması değil** (E3) |
+| D1 | Sesli anlatım oynatıcı | ✅ | 30 noktada onaylı ses (edge-tts `tr-TR-EmelNeural`, toplam 15:51, 26–49 sn). `ses_karti.dart` + `just_audio`: konum çubuğu, `konum / süre`, ölçülü süre başlıkta, künye satırı, sona gelince baştan. Onaysız ses oynatılmıyor (`Medya.oynatilabilirSes` + DB kısıtı). `flutter test` 52/52 |
+| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `medya_karti.dart`; 82 noktada 136 medya satırı (106 fotoğraf + 30 ses). Her fotoğrafın altında sanatçı · lisans; künyeye dokununca Commons kaynak sayfası açılıyor. 106 künyenin hepsi `onaylandi`, atıf adresi dolu (`flutter test` 52/52). **Geçmiş-bugün karşılaştırması değil** (E3) |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | 0,5/1/5/25/100 km kaydırıcı — commit `0d04552` |
 | D4 | Kategori filtreleri | ✅ | `kategori.dart` + `ChoiceChip` şeridi; 1 km'de 10 kategori |
@@ -113,7 +113,7 @@ Testler: `flutter test` **43/43** · `pytest` **92/92** · release APK üretildi
 | 12 | Web ve iOS | G4–G5 | 0 ✅ · 2 ⬜ |
 | 13 | İçerik hedefleri ve büyüme | — | Listede dikkate alınmıyor (kullanıcı kararı) |
 
-**Ayrım korunuyor:** `ses_karti.dart` sesli rehberin tamamlandığı anlamına gelmez (D1 🟡);
+**Ayrım korunuyor:** `ses_karti.dart` sesli rehberin tamamlandığı anlamına gelmez (D1 ✅, 30/150 nokta);
 `medya_karti.dart` geçmiş-bugün karşılaştırması değildir (D1b ✅, E3 ⬜).
 
 ---

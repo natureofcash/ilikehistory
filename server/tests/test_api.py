@@ -498,11 +498,40 @@ def test_medya_lisans_url_zorunlu(istemci):
 # ── C2: Kaynak ve medya doğrulama ─────────────────────────────
 
 
-def _ilk_medya() -> str:
+def _bekleyen_medya_ekle() -> str:
+    """Doğrulama testleri için `bekliyor` durumunda geçici medya satırı ekler.
+
+    Kuyruk boşaltıldıktan sonra gerçek satırların hepsi `onaylandi` olduğu
+    için test kendi satırını kurar; sonunda siler.
+    """
     from app.veritabani import sorgula_tek
 
-    satir = sorgula_tek("SELECT id::text AS id FROM medya ORDER BY olusturma_at LIMIT 1")
+    satir = sorgula_tek(
+        """
+        INSERT INTO medya (nokta_id, tur, dosya_yolu, lisans, lisans_metni,
+                           lisans_url, dogrulama)
+        SELECT id, 'foto', 'test/c2-gecici.jpg', 'cc_by', 'CC BY 4.0',
+               'https://creativecommons.org/licenses/by/4.0/', 'bekliyor'
+        FROM nokta WHERE slug = 'ankara-kalesi'
+        RETURNING id::text AS id
+        """
+    )
     return satir["id"]
+
+
+def _bekleyen_medya_sil() -> None:
+    from app.veritabani import calistir
+
+    calistir("DELETE FROM medya WHERE dosya_yolu = 'test/c2-gecici.jpg'")
+
+
+@pytest.fixture()
+def bekleyen_medya():
+    """Her testte taze `bekliyor` satırı; test bitince silinir."""
+    _bekleyen_medya_sil()
+    medya_id = _bekleyen_medya_ekle()
+    yield medya_id
+    _bekleyen_medya_sil()
 
 
 def _ilk_kaynak() -> str:
@@ -547,9 +576,9 @@ def test_dogrulama_arama(istemci):
     assert "Ankara Kalesi" in yanit.text
 
 
-def test_medya_onayla_ve_geri_al(istemci):
+def test_medya_onayla_ve_geri_al(istemci, bekleyen_medya):
     """Onay dogrulayan ve zaman yazar; geri alma hepsini temizler."""
-    medya_id = _ilk_medya()
+    medya_id = bekleyen_medya
     assert _medya_durumu(medya_id)[0] == "bekliyor"
 
     yanit = istemci.post(
@@ -573,9 +602,9 @@ def test_medya_onayla_ve_geri_al(istemci):
     assert (durum, dogrulayan, gerekce) == ("bekliyor", None, None)
 
 
-def test_medya_ret_gerekcesiz_reddedilir(istemci):
+def test_medya_ret_gerekcesiz_reddedilir(istemci, bekleyen_medya):
     """Ret gerekçesiz yazılmaz; satır bekliyor kalır."""
-    medya_id = _ilk_medya()
+    medya_id = bekleyen_medya
     yanit = istemci.post(
         f"/yonetim/dogrulama/medya/{medya_id}",
         data={"durum": "reddedildi", "dogrulayan": "test", "donus": "/yonetim/dogrulama"},
@@ -586,9 +615,9 @@ def test_medya_ret_gerekcesiz_reddedilir(istemci):
     assert _medya_durumu(medya_id)[0] == "bekliyor"
 
 
-def test_medya_ret_gerekceli_yazilir(istemci):
+def test_medya_ret_gerekceli_yazilir(istemci, bekleyen_medya):
     """Gerekçeli ret yazılır, sonra geri alınır."""
-    medya_id = _ilk_medya()
+    medya_id = bekleyen_medya
     yanit = istemci.post(
         f"/yonetim/dogrulama/medya/{medya_id}",
         data={
@@ -611,9 +640,9 @@ def test_medya_ret_gerekceli_yazilir(istemci):
     assert _medya_durumu(medya_id)[0] == "bekliyor"
 
 
-def test_medya_onay_dogrulayansiz_reddedilir(istemci):
+def test_medya_onay_dogrulayansiz_reddedilir(istemci, bekleyen_medya):
     """Onay doğrulayan olmadan yazılmaz."""
-    medya_id = _ilk_medya()
+    medya_id = bekleyen_medya
     yanit = istemci.post(
         f"/yonetim/dogrulama/medya/{medya_id}",
         data={"durum": "onaylandi", "donus": "/yonetim/dogrulama"},
@@ -654,9 +683,9 @@ def test_kaynak_onayla_ve_geri_al(istemci):
     assert (satir["dogrulama"], satir["dogrulayan"]) == ("bekliyor", None)
 
 
-def test_dogrulama_gecersiz_durum(istemci):
+def test_dogrulama_gecersiz_durum(istemci, bekleyen_medya):
     """Kapalı küme dışındaki durum yazılmaz."""
-    medya_id = _ilk_medya()
+    medya_id = bekleyen_medya
     yanit = istemci.post(
         f"/yonetim/dogrulama/medya/{medya_id}",
         data={"durum": "olabilir", "dogrulayan": "test", "donus": "/yonetim/dogrulama"},
@@ -667,9 +696,9 @@ def test_dogrulama_gecersiz_durum(istemci):
     assert _medya_durumu(medya_id)[0] == "bekliyor"
 
 
-def test_dogrulama_donus_adresi_sorgu_ekler(istemci):
+def test_dogrulama_donus_adresi_sorgu_ekler(istemci, bekleyen_medya):
     """Dönüş adresinde zaten ? varsa & ile eklenir."""
-    medya_id = _ilk_medya()
+    medya_id = bekleyen_medya
     yanit = istemci.post(
         f"/yonetim/dogrulama/medya/{medya_id}",
         data={"durum": "onaylandi", "dogrulayan": "test", "donus": "/yonetim/dogrulama?durum=bekliyor"},

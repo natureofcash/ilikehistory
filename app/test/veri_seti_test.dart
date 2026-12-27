@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 18', () async {
+  test('veri seti 150 nokta ve surum 21', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 18);
+    expect(veri['surum'], 21);
     expect(noktalar.length, 150);
   });
 
@@ -194,5 +194,20 @@ void main() {
       }
     }
     expect(satir, 136);
+  });
+
+  test('fotograf kunyesi onayli ve kaynak adresi tasiyor', () {
+    var foto = 0;
+    for (final n in noktalar) {
+      for (final m in n.medya) {
+        if (m.tur != 'foto') continue;
+        foto++;
+        expect(m.dogrulama, 'onaylandi', reason: '${n.ad}: kunye onaysiz');
+        expect(m.kaynakUrl ?? m.lisansUrl, isNotNull,
+            reason: '${n.ad}: atif adresi yok');
+        expect(m.kunye, isNotEmpty, reason: '${n.ad}: kunye satiri bos');
+      }
+    }
+    expect(foto, 106);
   });
 }
