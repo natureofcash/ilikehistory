@@ -174,8 +174,8 @@ def test_nokta_mimari_404(istemci):
 
 
 def test_nokta_medya_bos(istemci):
-    """Anlatımı ve medyası olmayan noktada medya listesi boş."""
-    yanit = istemci.get("/noktalar/15-temmuz-aniti/medya")
+    """Medyası olmayan noktada medya listesi boş."""
+    yanit = istemci.get("/noktalar/1-inci-derece-nirengi-pilyesi/medya")
     assert yanit.status_code == 200
     assert yanit.json() == []
 
