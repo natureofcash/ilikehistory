@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 5', () async {
+  test('veri seti 150 nokta ve surum 6', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 5);
+    expect(veri['surum'], 6);
     expect(noktalar.length, 150);
   });
 
@@ -97,12 +97,12 @@ void main() {
     }
   });
 
-  test('yazılmış anlatım 30 noktada ve onay bekliyor', () {
+  test('yazılmış anlatım 30 noktada ve yayında', () {
     final yazili = noktalar.where((n) => n.ozet != null && n.aciklama != null);
     expect(yazili.length, 30);
     for (final n in yazili) {
-      expect(n.onayBekliyor, isTrue, reason: '${n.ad} durumu onay_bekliyor değil');
-      expect(n.yayinaHazir, isFalse, reason: '${n.ad} yayına hazır olmamalı');
+      expect(n.yayinaHazir, isTrue, reason: '${n.ad} yayına hazır değil');
+      expect(n.onayBekliyor, isFalse, reason: '${n.ad} hâlâ onay bekliyor');
       expect(n.ozet!.length, greaterThan(40), reason: n.ad);
       expect(n.aciklama!.length, greaterThan(150), reason: n.ad);
     }
