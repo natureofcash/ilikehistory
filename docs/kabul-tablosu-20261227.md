@@ -8,9 +8,9 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **17 ✅ · 4 🟡 · 23 ⬜ · 0 ⛔**
+Özet: **18 ✅ · 3 🟡 · 23 ⬜ · 0 ⛔**
 
-Testler: `flutter test` **35/35** · `pytest` **75/75** · release APK üretildi (49,5 MB).
+Testler: `flutter test` **35/35** · `pytest` **84/84** · release APK üretildi (49,5 MB).
 
 ---
 
@@ -37,7 +37,7 @@ Testler: `flutter test` **35/35** · `pytest` **75/75** · release APK üretildi
 | B7 | Ortak API oluştur | ✅ | 10 JSON ucu + 3 HTML, port 8099; `pytest` 39/39 |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 içerik, `INSERT 0 150` ×2 |
 
-## C. Yönetim paneli — 4 ✅ · 1 🟡 · 1 ⬜
+## C. Yönetim paneli — 5 ✅ · 0 🟡 · 1 ⬜
 
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Testler: `flutter test` **35/35** · `pytest` **75/75** · release APK üretildi
 | C3 | Tarihî kişi yönetimi | ✅ | `/yonetim/kisiler`, `/yonetim/kisi/yeni`, `/yonetim/kisi/{slug}`; nokta bağlama ve kaldırma; `pytest` 63/63 |
 | C4 | Fotoğraf ve medya yükleme | ✅ | `/yonetim/medya` — dosya veya uzak adres, tür-uzantı eşleşmesi, 25 MB sınır, lisans kapalı kümesi, `/medya-dosya/{ad}` servisi, silme; 16 yol canlıda sınandı, `pytest` 75/75 |
 | C5 | Sesli anlatım yönetimi | ⬜ | Ses dosyası üretilmedi, yönetim ekranı yok |
-| C6 | Yayın ve arşiv kontrolü | 🟡 | `yayin_durumu` formda seçilebiliyor, `yayinda` doğrulayan istiyor; arşiv kuyruğu ve geri alma akışı yok |
+| C6 | Yayın ve arşiv kontrolü | ✅ | `/yonetim/yayin` — dört durum çipi, arama, sayfalama, tekli ve toplu durum değişimi, arşivden geri alma; tarayıcıda ölçüldü, `pytest` 84/84 |
 
 ## D. Kullanıcı deneyimi — 3 ✅ · 1 🟡 · 3 ⬜
 

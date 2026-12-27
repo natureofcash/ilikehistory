@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
 Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
-Durum: **17 tamam · 4 kısmen · 23 bekliyor** (44 madde)
+Durum: **18 tamam · 3 kısmen · 23 bekliyor** (44 madde)
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -31,7 +31,7 @@ cihazda denenmediyse işaretlenmez.
 | B7 | Ortak API oluştur | ✅ | `server/` FastAPI, **10 JSON ucu** + 3 HTML; port 8099; `pytest` **39/39** — commit `212e13d` + B3/B4/B5 uçları |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |
 
-## C. Yönetim paneli — 4 tam · 1 kısmen / 6
+## C. Yönetim paneli — 5 tam · 0 kısmen / 6
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
@@ -40,7 +40,7 @@ cihazda denenmediyse işaretlenmez.
 | C3 | Tarihî kişi yönetimi | ✅ | Liste + yeni + düzenle, nokta bağla/kaldır, slug üretimi; `pytest` 63/63 |
 | C4 | Fotoğraf ve medya yükleme | ✅ | `/yonetim/medya` dosya + uzak adres, uzantı/boyut/lisans doğrulaması, silme; `pytest` 75/75 |
 | C5 | Sesli anlatım yönetimi | ⬜ |
-| C6 | Yayın ve arşiv kontrolü | 🟡 | Yayın durumu formda seçilebiliyor, `yayinda` doğrulayan istiyor; arşiv kuyruğu ve geri alma akışı yok |
+| C6 | Yayın ve arşiv kontrolü | ✅ | `/yonetim/yayin` dört durum, arama, tekli + toplu değişim, arşivden geri alma; `pytest` 84/84 |
 
 ## D. Kullanıcı deneyimi — 3 tam · 1 kısmen / 7
 
