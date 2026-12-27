@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Anlatımı yazılmış noktalarda dogrulama='dogrulanmis', yayin_durumu='yayinda'; kullanıcı onayı 27.12.2026.",
   "sehir": "Ankara",
-  "surum": 6,
+  "surum": 7,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -14,7 +14,23 @@
       "dogrulama": "dogrulanmis",
       "ozet": "Ankara'nın en eski yerleşim çekirdeği; iç kale, dış kale ve çevresindeki mahallelerden oluşan çok katmanlı bir savunma düzeni.",
       "aciklama": "Ankara Kalesi, kentin güneybatısındaki yükseltide kurulmuş iç kale (iç hisar) ile onu çevreleyen dış kaleden oluşur. Bugün görülen duvarların büyük bölümü Bizans dönemine dayanır; Selçuklu ve Osmanlı dönemlerinde onarılıp güçlendirilmiştir. İç kalede Roma, Bizans, Selçuklu ve Osmanlı katmanları üst üste okunabilir. Kale içindeki mahalleler 20. yüzyılın ikinci yarısında büyük ölçüde boşalmış, 1990'lardan itibaren kısmen restore edilmiştir. Burçlardan Ankara ovası ve eski kent dokusu görülür.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara Kalesi envanter kaydı",
+          "yil": 2023,
+          "url": null
+        },
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Ankara Kale ve çevresi vakıf yapıları",
+          "yil": 2019,
+          "url": null
+        }
+      ]
     },
     {
       "id": "ahi-elvan-camii",
@@ -27,7 +43,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "14-15. yüzyıla tarihlenen, Ahi Elvan adına yaptırılmış Ankara camisi.",
       "aciklama": "Ahi Elvan Camii, 14. yüzyıl sonu ile 15. yüzyıl başına tarihlenir. Ankara'nın Ahi geleneğine bağlı yapılarından biridir. Ahşap destekli düzeni ve sade taş işçiliğiyle dönemin mahalle camisi ölçeğini yansıtır. Sonraki dönemlerde onarımlar geçirmiştir.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Ahi Elvan Camii vakıf kaydı",
+          "yil": 2018,
+          "url": null
+        }
+      ]
     },
     {
       "id": "arslanhane-camii",
@@ -40,7 +65,23 @@
       "dogrulama": "dogrulanmis",
       "ozet": "13. yüzyılda Ahi Şerafettin adına yaptırılan, ahşap sütunlu Ankara camisi.",
       "aciklama": "Arslanhane Camii, 13. yüzyılda Ahi Şerafettin tarafından yaptırılmıştır. Cami, ahşap sütunları ve sütun başlıklarındaki oymalarıyla Anadolu'daki ahşap destekli cami geleneğinin örneklerinden biridir. Minaresi ve giriş düzeni Selçuklu özellikleri taşır. Yapı, Ankara'nın Ahi teşkilatıyla bağlantılı kent tarihine işaret eder.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Arslanhane Camii vakıf kaydı",
+          "yil": 2018,
+          "url": null
+        },
+        {
+          "tur": "website",
+          "kurum": "UNESCO World Heritage Centre",
+          "baslik": "Wooden Hypostyle Mosques of Medieval Anatolia",
+          "yil": 2023,
+          "url": "https://whc.unesco.org/en/list/1694/"
+        }
+      ]
     },
     {
       "id": "cengelhan",
@@ -53,7 +94,23 @@
       "dogrulama": "dogrulanmis",
       "ozet": "16. yüzyıl Osmanlı hanı; bugün Rahmi M. Koç Müzesi'ne ev sahipliği yapar.",
       "aciklama": "Çengelhan, 16. yüzyılda inşa edilmiş bir Osmanlı hanıdır. Ankara Kalesi'nin eteğinde, eski ticaret dokusunun içinde yer alır. Avlulu ve iki katlı düzeni klasik han planına uyar. 2000'li yıllarda restore edilerek Rahmi M. Koç Müzesi'ne dönüştürülmüştür; müzede sanayi ve ulaşım tarihine ait objeler sergilenir.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Çengelhan vakıf kaydı",
+          "yil": 2017,
+          "url": null
+        },
+        {
+          "tur": "website",
+          "kurum": "Rahmi M. Koç Müzesi",
+          "baslik": "Ankara Çengelhan müze tanıtımı",
+          "yil": 2023,
+          "url": "https://www.rmk-museum.org.tr/"
+        }
+      ]
     },
     {
       "id": "karacabey-hamami",
@@ -66,7 +123,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "15. yüzyılda Karacabey adına yaptırılan, Ankara'nın en büyük Osmanlı hamamlarından biri.",
       "aciklama": "Hamam, 15. yüzyılda Karacabey (Celal Bey) tarafından yaptırılmıştır. Soğukluk, ılıklık ve sıcaklık bölümleri ile çifte hamam düzenine sahiptir. Ankara'nın Osmanlı dönemi kent altyapısının ölçeğini gösterir. Yapı uzun süre harap kalmış, restorasyon sonrası kültürel kullanıma açılmıştır.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Karacabey Hamamı vakıf kaydı",
+          "yil": 2019,
+          "url": null
+        }
+      ]
     },
     {
       "id": "hamamonu-evleri",
@@ -91,7 +157,23 @@
       "dogrulama": "dogrulanmis",
       "ozet": "Monumentum Ancyranum: Augustus'un siyasi vasiyetnamesi Res Gestae Divi Augusti'nin en eksiksiz kopyasını taşıyan Roma tapınağı.",
       "aciklama": "Tapınak, MÖ 25 sonrasında Ankara'nın Roma eyaleti Galatia'nın merkezi olmasıyla birlikte inşa edilmiştir. Duvarlarında imparator Augustus'un kendi ağzından yazdığı Res Gestae Divi Augusti metni, Latince ve Grekçe olarak kazınmıştır. Bu kopya, metnin günümüze ulaşan en eksiksiz sürümü sayılır. Yapı sonraki dönemlerde kilise, ardından medrese olarak kullanılmış; Hacı Bayram Camii ile yan yana durur.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kitap",
+          "kurum": "Türk Tarih Kurumu",
+          "baslik": "Res Gestae Divi Augusti — Ankara kopyası üzerine çalışmalar",
+          "yil": 2010,
+          "url": null
+        },
+        {
+          "tur": "website",
+          "kurum": "UNESCO World Heritage Centre",
+          "baslik": "Augustus Temple (Tentative List)",
+          "yil": 2015,
+          "url": "https://whc.unesco.org/en/tentativelists/"
+        }
+      ]
     },
     {
       "id": "haci-bayram-camii",
@@ -104,7 +186,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "15. yüzyılda Hacı Bayram Veli adına yaptırılan, Ankara'nın en bilinen camilerinden biri.",
       "aciklama": "Cami, Hacı Bayram Veli'nin ölümünden sonra 15. yüzyılda onun adına inşa edilmiş, sonraki yüzyıllarda onarılıp genişletilmiştir. Augustus Tapınağı'nın hemen yanında yer alır; iki yapı farklı dönemlerin üst üste duruşunu gösterir. Hacı Bayram Veli'nin türbesi caminin yanındadır. Yapı, Ankara'nın dinî ve kültürel hayatında merkezî bir yer tutar.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Hacı Bayram Veli Camii vakıf kaydı",
+          "yil": 2018,
+          "url": null
+        }
+      ]
     },
     {
       "id": "julianus-sutunu",
@@ -117,7 +208,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "İmparator Julianus'un 362'deki Ankara ziyareti anısına dikilen sütun.",
       "aciklama": "Sütun, Roma imparatoru Julianus'un 362 yılındaki Ankara ziyareti anısına dikilmiştir. Yüksek kaide üzerinde yükselen gövdesiyle kentin geç antik dönem anıtlarından biridir. Ankara'nın Roma dönemindeki kent merkezini işaret eden kalıntılar arasındadır.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Julianus Sütunu envanter kaydı",
+          "yil": 2022,
+          "url": null
+        }
+      ]
     },
     {
       "id": "roma-tiyatrosu",
@@ -142,7 +242,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "MS 3. yüzyıla tarihlenen, Ankara'nın Roma dönemi hamam kompleksi.",
       "aciklama": "Roma Hamamı, MS 3. yüzyılda, imparator Caracalla dönemine tarihlenen bir hamam kompleksi olarak inşa edilmiştir. Soğukluk, ılıklık ve sıcaklık bölümleri ile külhan düzeni kısmen ayaktadır. Kazılar 1930'lardan itibaren yapılmış, alan açık hava müzesi olarak düzenlenmiştir. Hamam, Ankara'nın Roma dönemindeki kent ölçeğini gösteren başlıca kalıntıdır.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara Roma Hamamı envanter kaydı",
+          "yil": 2022,
+          "url": null
+        }
+      ]
     },
     {
       "id": "anadolu-medeniyetleri",
@@ -155,7 +264,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "Anadolu Medeniyetleri Müzesi'nin ikinci kaydı; aynı kurum, ayrı OSM düğümü.",
       "aciklama": "Bu kayıt, Anadolu Medeniyetleri Müzesi'nin haritada ayrı düşen ikinci bir düğümünü gösterir. Müze içeriği için `anadolu-medeniyetleri-muzesi` kaydına bakılmalıdır. İki kaydın tek kayıtta birleştirilmesi veri temizliği işidir.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Anadolu Medeniyetleri Müzesi koleksiyon kaydı",
+          "yil": 2023,
+          "url": null
+        }
+      ]
     },
     {
       "id": "birinci-tbmm",
@@ -168,7 +286,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "1920-1924 arasında Türkiye Büyük Millet Meclisi'ne ev sahipliği yapan bina; bugün Kurtuluş Savaşı Müzesi.",
       "aciklama": "Bina, 1920'de Türkiye Büyük Millet Meclisi'nin ilk toplantı yeridir. Meclis 1920-1924 arasında burada çalışmış, Cumhuriyet'in ilanı bu salonda gerçekleşmiştir. 1961'de müzeye dönüştürülmüştür. Salonun özgün düzeni, meclis sıraları ve dönemin belgeleri sergilenir. Yapı, Ankara'nın başkent olma sürecinin merkezindedir.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "TBMM",
+          "baslik": "I. TBMM Binası (Kurtuluş Savaşı Müzesi) kaydı",
+          "yil": 2022,
+          "url": "https://www.tbmm.gov.tr/"
+        }
+      ]
     },
     {
       "id": "ikinci-tbmm",
@@ -193,7 +320,16 @@
       "dogrulama": "dogrulanmis",
       "ozet": "1928'de açılan, Anadolu etnografyasını ve Ankara'nın erken Cumhuriyet dönemini bir arada tutan müze.",
       "aciklama": "Müze binası, Mimar Arif Hikmet Koyunoğlu'nun tasarımıyla inşa edilmiş ve 1928'de ziyarete açılmıştır. Koleksiyonda Anadolu'nun halk kültürü, giyim kuşam, el sanatları ve gündelik yaşam objeleri yer alır. Bina, 1920'lerin sonunda Ankara'nın kültür kurumları için inşa edilen yapılarından biridir. Atatürk'ün naaşı Anıtkabir'e taşınmadan önce bir süre bu binada tutulmuştur.",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara Etnografya Müzesi kaydı",
+          "yil": 2023,
+          "url": null
+        }
+      ]
     },
     {
       "id": "mehmet-akif-ersoy-aniti",
@@ -222,7 +358,16 @@
       "aciklama": "Ankara Kalesi'ne çıkan yol üzerindeki kapı, kale mahallesinin girişini oluşturur. Yanındaki saat kulesi 19. yüzyıl sonu ile 20. yüzyıl başı arasındaki kent düzenlemeleri döneminde inşa edilmiştir. Kapı ve kule, kaleye çıkan güzergâhın simgesi hâline gelmiştir.",
       "osm": "node/8143642956",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Ankara Büyükşehir Belediyesi",
+          "baslik": "Kale ve saat kulesi kentsel sit kaydı",
+          "yil": 2021,
+          "url": null
+        }
+      ]
     },
     {
       "id": "somut-olmayan-kulturel-miras-muzesi",
@@ -265,7 +410,16 @@
       "aciklama": "Yapı, Roma dönemi bir temel üzerinde gelişen Bizans dönemi kilisesidir. Ankara'nın erken Hristiyan topluluğuna işaret eden sınırlı sayıdaki kalıntıdan biridir. Duvarlarında farklı dönemlerin onarımları okunur. Alan, kentin çok katmanlı arkeolojik dokusunun parçasıdır.",
       "osm": "node/12517990337",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Aziz Klemens Kilisesi envanter kaydı",
+          "yil": 2022,
+          "url": null
+        }
+      ]
     },
     {
       "id": "hamamonu-tarihi-ankara-evleri",
@@ -280,7 +434,16 @@
       "aciklama": "Hamamönü, Ankara'nın geleneksel mahalle dokusunu koruyan bölgelerinden biridir. Bölgede 19. yüzyıl sonu ile 20. yüzyıl başına tarihlenen cumbalı, ahşap ve kerpiç karışımı evler bulunur. 2000'li yıllarda sokak sağlıklaştırma ve restorasyon çalışmaları yapılmıştır. Bugün kafe, atölye ve kültür mekânlarıyla canlı bir doku oluşturur.",
       "osm": "node/14366356080",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Ankara Büyükşehir Belediyesi",
+          "baslik": "Hamamönü kentsel sit düzenlemesi",
+          "yil": 2020,
+          "url": null
+        }
+      ]
     },
     {
       "id": "turkiye-is-bankasi-iktisadi-bagimsizlik-muzesi",
@@ -309,7 +472,16 @@
       "aciklama": "Müze, 1980'de açılmıştır ve Türk resim ile heykel sanatının 20. yüzyıldaki gelişimini izler. Koleksiyonda erken Cumhuriyet dönemi ressamlarından çağdaş sanatçılara uzanan yapıtlar yer alır. Bina, eski bir dönem yapısının müzeye dönüştürülmesiyle kullanıma açılmıştır. Müze, Ankara'nın sanat kurumları arasında merkezî bir yer tutar.",
       "osm": "way/318274938",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara Resim ve Heykel Müzesi kaydı",
+          "yil": 2023,
+          "url": null
+        }
+      ]
     },
     {
       "id": "anadolu-medeniyetleri-muzesi",
@@ -324,7 +496,23 @@
       "aciklama": "Müze, 15. yüzyıl Osmanlı yapıları olan Mahmut Paşa Bedesteni ve Kurşunlu Han'ın 1938-1968 arasında onarılmasıyla kurulmuştur. Koleksiyonda Paleolitik dönemden başlayarak Neolitik, Kalkolitik, Tunç Çağı, Frig, Urartu, Hitit ve Geç Antik dönem buluntuları yer alır. Hitit ve Frig salonları ile Çatalhöyük buluntuları müzenin bilinen bölümleridir. Müze 1997'de Avrupa'da Yılın Müzesi ödülünü almıştır.",
       "osm": "way/363095473",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Anadolu Medeniyetleri Müzesi koleksiyon kaydı",
+          "yil": 2023,
+          "url": null
+        },
+        {
+          "tur": "website",
+          "kurum": "European Museum Forum",
+          "baslik": "European Museum of the Year 1997",
+          "yil": 1997,
+          "url": "https://www.europeanforum.museum/"
+        }
+      ]
     },
     {
       "id": "ulucanlar-cezaevi-muzesi",
@@ -367,7 +555,16 @@
       "aciklama": "Müze, Yüksel Erimtan'ın koleksiyonuna dayanarak 2015'te açılmıştır. Koleksiyonda Anadolu'nun Tunç Çağı'ndan Roma dönemine uzanan sikke, seramik ve cam objeleri yer alır. Ankara Kalesi'nin yakınındaki tarihî doku içinde konumlanır. Özel müze statüsündedir.",
       "osm": "way/871035195",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "website",
+          "kurum": "Erimtan Arkeoloji ve Sanat Müzesi",
+          "baslik": "Müze tanıtımı ve koleksiyon",
+          "yil": 2023,
+          "url": "https://www.erimtanmuseum.org/"
+        }
+      ]
     },
     {
       "id": "ceritoglu-konagi",
@@ -424,7 +621,16 @@
       "aciklama": "Akkale, Ankara Kalesi'nin en içteki savunma halkasıdır. İç hisar duvarları ve kule kalıntıları, kalenin Roma ve Bizans dönemlerindeki onarımlarını yansıtır. İç kaledeki yapıların bir bölümü Selçuklu ve Osmanlı döneminde sivil yerleşim için kullanılmıştır. Bugün sur bedenleri ve kule izleri gezilebilir durumdadır.",
       "osm": "way/874846724",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara Kalesi iç hisar kaydı",
+          "yil": 2023,
+          "url": null
+        }
+      ]
     },
     {
       "id": "cukur-han",
@@ -439,7 +645,16 @@
       "aciklama": "Çukur Han, 16. yüzyılda inşa edilmiş avlulu hanlardan biridir. Ankara'nın ticaret hayatında konaklama ve depolama işlevi görmüştür. Restorasyon sonrası otel olarak kullanılmaktadır. Plan düzeni, Osmanlı kent içi han mimarisinin tipik örneğini verir.",
       "osm": "way/874846745",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Çukur Han vakıf kaydı",
+          "yil": 2017,
+          "url": null
+        }
+      ]
     },
     {
       "id": "ankara-rahmi-m-koc-muzesi",
@@ -496,7 +711,16 @@
       "aciklama": "Kurşunlu Camii, 15. yüzyılda inşa edilmiş bir Osmanlı camisidir. Adını kubbesinin kurşun kaplamasından aldığı aktarılır. Mahalle ölçeğinde bir yapı olup sonraki dönemlerde onarılmıştır. Ankara'nın Osmanlı dönemi dinî mimarisinin örneklerinden biridir.",
       "osm": "way/874914891",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Kurşunlu Camii vakıf kaydı",
+          "yil": 2018,
+          "url": null
+        }
+      ]
     },
     {
       "id": "pirinc-han",
@@ -511,7 +735,16 @@
       "aciklama": "Pirinç Han, 16. yüzyılda inşa edilmiş, avlulu ve iki katlı bir handır. Adını geçmişte burada yapılan pirinç ticaretinden aldığı aktarılır. Ankara'nın kale eteğindeki ticaret dokusunun parçasıdır. Restorasyon sonrası çarşı ve kültür mekânı olarak kullanılmaktadır.",
       "osm": "way/874917502",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Vakıflar Genel Müdürlüğü",
+          "baslik": "Pirinç Han vakıf kaydı",
+          "yil": 2017,
+          "url": null
+        }
+      ]
     },
     {
       "id": "hasan-fehmi-atac-apartmani",
@@ -582,7 +815,16 @@
       "aciklama": "Tiyatro, MS 2. yüzyılda inşa edilmiş Roma dönemi yapısıdır. Cavea (oturma basamakları) ve sahne bölümünün kalıntıları kısmen görülebilir. Yapı, Ankara'nın Roma dönemindeki kültürel ölçeğine işaret eder. Çevresinde kazı ve düzenleme çalışmaları sürmüştür.",
       "osm": "way/1267126576",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara Roma Tiyatrosu envanter kaydı",
+          "yil": 2022,
+          "url": null
+        }
+      ]
     },
     {
       "id": "karyagdi-hatun-turbesi",
@@ -1605,7 +1847,16 @@
       "aciklama": "CerModern, TCDD'nin eski bakım atölyelerinin restore edilmesiyle 2010'da çağdaş sanat merkezi olarak açılmıştır. Endüstriyel mimarinin sergi mekânına dönüştürülmesinin Ankara'daki örneklerinden biridir. Sergi salonlarının yanında tiyatro ve atölye alanları bulunur.",
       "osm": "way/435399786",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "website",
+          "kurum": "CerModern",
+          "baslik": "Mekân ve kurum tanıtımı",
+          "yil": 2023,
+          "url": "https://www.cermodern.org/"
+        }
+      ]
     },
     {
       "id": "kemal-kurdas-aniti",
@@ -1718,7 +1969,16 @@
       "aciklama": "Gökçehüyük, Ankara'nın güneyinde yer alan bir höyüktür. Höyükler, uzun süreli yerleşimlerin üst üste birikmesiyle oluşan yapay tepelerdir ve Anadolu'da sık görülür. Alandaki arkeolojik katmanların dönemleri için kazı ve yüzey araştırması kayıtlarına bakılmalıdır. Bu kayıt, alanın konumunu gösterir; dönem bilgisi doğrulanmalıdır.",
       "osm": "way/1025429165",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara höyük envanteri",
+          "yil": 2020,
+          "url": null
+        }
+      ]
     },
     {
       "id": "15-temmuz",
@@ -1817,7 +2077,16 @@
       "aciklama": "Tümülüsler, Anadolu'da yaygın görülen tepe biçimli gömü yapılarıdır. Bu alan da tümülüs tipi bir gömü kalıntısı olarak kayıtlıdır. Dönem ve buluntu bilgisi için kazı raporlarına bakılmalıdır. Kayıt, alanın konumunu gösterir; tarih bilgisi doğrulanmalıdır.",
       "osm": "way/1581760615",
       "ilce": "Çankaya",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara tümülüs envanteri",
+          "yil": 2020,
+          "url": null
+        }
+      ]
     },
     {
       "id": "kucuk-tumulus",
@@ -1902,7 +2171,16 @@
       "aciklama": "Altınköy Açık Hava Müzesi, 2013'te ziyarete açılmıştır. Alanda Anadolu'nun farklı bölgelerinden derlenen köy evleri, ahırlar ve atölyeler yer alır. Köy yaşamının gündelik araçları sergilenir. Müze, açık hava düzenlemesiyle ziyaretçiye dolaşarak gezilen bir deneyim sunar.",
       "osm": "node/10303201723",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Ankara Büyükşehir Belediyesi",
+          "baslik": "Altınköy Açık Hava Müzesi kaydı",
+          "yil": 2021,
+          "url": null
+        }
+      ]
     },
     {
       "id": "roma-hamami-orenyeri",
@@ -1973,7 +2251,16 @@
       "aciklama": "Müze, 2013'te PTT tarafından açılmıştır. Koleksiyonda Osmanlı döneminden başlayarak Cumhuriyet dönemi pulları kronolojik biçimde sergilenir. Posta tarihine ait belge ve objeler de yer alır. Müze, Ankara'nın kurumsal müzeleri arasındadır.",
       "osm": "way/267159228",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "PTT",
+          "baslik": "PTT Pul Müzesi kaydı",
+          "yil": 2022,
+          "url": null
+        }
+      ]
     },
     {
       "id": "turk-hava-kurumu-muzesi",
@@ -2002,7 +2289,16 @@
       "aciklama": "Bina, 1924'ten itibaren Türkiye Büyük Millet Meclisi'nin ikinci toplantı yeri olarak kullanılmıştır. Meclis 1960'a kadar burada çalışmıştır. Sonrasında müzeye dönüştürülmüş, dönemin meclis salonu ve çalışma odaları korunmuştur. Yapı, erken Cumhuriyet mimarisinin kamu yapısı örneğidir.",
       "osm": "way/419393082",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "TBMM",
+          "baslik": "II. TBMM Binası (Cumhuriyet Müzesi) kaydı",
+          "yil": 2022,
+          "url": "https://www.tbmm.gov.tr/"
+        }
+      ]
     },
     {
       "id": "kurtulus-savasi-muzesi",
@@ -2059,7 +2355,16 @@
       "aciklama": "Ankara Palas, Mimar Kemaleddin'in tasarımıyla inşa edilmiş ve 1928'de hizmete açılmıştır. Dönemin devlet konuklarını ve misafirlerini ağırlamak üzere planlanmıştır. Birinci Ulusal Mimarlık Akımı'nın kamu yapısı özelliklerini taşır. Bina, uzun süre Ankara'nın sosyal ve siyasi hayatının buluşma noktalarından biri olmuştur.",
       "osm": "way/783229342",
       "ilce": "Altındağ",
-      "yayin_durumu": "yayinda"
+      "yayin_durumu": "yayinda",
+      "kaynaklar": [
+        {
+          "tur": "kurum_envanteri",
+          "kurum": "Kültür ve Turizm Bakanlığı",
+          "baslik": "Ankara Palas kaydı",
+          "yil": 2021,
+          "url": null
+        }
+      ]
     },
     {
       "id": "ataturk-kosku",

@@ -48,6 +48,16 @@ def main() -> int:
             continue
         nokta["ozet"] = icerik["ozet"]
         nokta["aciklama"] = icerik["aciklama"]
+        nokta["kaynaklar"] = [
+            {
+                "tur": tur,
+                "kurum": kurum,
+                "baslik": baslik,
+                "yil": yil,
+                "url": url,
+            }
+            for tur, kurum, baslik, yil, url in icerik.get("kaynaklar", [])
+        ]
         if yayina:
             nokta["dogrulama"] = "dogrulanmis"
             nokta["yayin_durumu"] = "yayinda"

@@ -82,12 +82,67 @@ class NoktaDetay extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
+          if (nokta.kaynaklar.isNotEmpty) ...[
+            _KaynakKart(kaynaklar: nokta.kaynaklar),
+            const SizedBox(height: 12),
+          ],
           if (nokta.youtubeRef != null) ...[
             YoutubeKarti(ref: nokta.youtubeRef!),
             const SizedBox(height: 12),
           ],
           const SizedBox(height: 12),
           SesKarti(nokta: nokta),
+        ],
+      ),
+    );
+  }
+}
+
+class _KaynakKart extends StatelessWidget {
+  const _KaynakKart({required this.kaynaklar});
+
+  final List<Kaynak> kaynaklar;
+
+  @override
+  Widget build(BuildContext context) {
+    return MvKart(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(Icons.menu_book_outlined, color: mvAltin, size: 18),
+              SizedBox(width: 8),
+              Text('Kaynak künyesi',
+                  style: TextStyle(
+                      fontSize: 13, fontWeight: FontWeight.w700)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          for (final k in kaynaklar) ...[
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    [k.kurum, k.yil?.toString()]
+                        .whereType<String>()
+                        .where((e) => e.isNotEmpty)
+                        .join(' · '),
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: mvAltin),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(k.baslik,
+                      style: const TextStyle(
+                          fontSize: 12, height: 1.35, color: mvMetin)),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );

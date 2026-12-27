@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 6', () async {
+  test('veri seti 150 nokta ve surum 7', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 6);
+    expect(veri['surum'], 7);
     expect(noktalar.length, 150);
   });
 
@@ -114,6 +114,18 @@ void main() {
     for (final n in bos) {
       expect(n.ozet, isNull, reason: n.ad);
       expect(n.aciklama, isNull, reason: n.ad);
+    }
+  });
+
+  test('yayındaki 30 noktanın kaynak künyesi var', () {
+    final yazili = noktalar.where((n) => n.yayinaHazir).toList();
+    expect(yazili.length, 30);
+    for (final n in yazili) {
+      expect(n.kaynaklar.isNotEmpty, isTrue, reason: '${n.ad} kaynaksız');
+      for (final k in n.kaynaklar) {
+        expect(k.kurum.isNotEmpty, isTrue, reason: n.ad);
+        expect(k.baslik.isNotEmpty, isTrue, reason: n.ad);
+      }
     }
   });
 }
