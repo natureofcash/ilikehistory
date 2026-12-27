@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Like History — Yönetim</title>
+<style>
+  :root { --lacivert:#12233b; --altin:#c8a24a; --soluk:#6b7785; --cizgi:#e2e6ea; --zemin:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         background:var(--zemin); color:var(--lacivert); }
+  header { background:var(--lacivert); color:#fff; padding:14px 22px; display:flex;
+           align-items:center; gap:14px; }
+  header h1 { font-size:16px; margin:0; font-weight:600; letter-spacing:.2px; }
+  header .rozet { background:var(--altin); color:var(--lacivert); font-size:11px;
+                  font-weight:700; padding:3px 8px; border-radius:10px; }
+  main { max-width:1080px; margin:0 auto; padding:22px; }
+  .kart { background:#fff; border:1px solid var(--cizgi); border-radius:10px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.6px;
+       color:var(--soluk); padding:10px 12px; border-bottom:1px solid var(--cizgi);
+       background:#fbfcfd; }
+  td { padding:9px 12px; border-bottom:1px solid var(--cizgi); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#fafbfc; }
+  a { color:var(--lacivert); }
+  .etiket { display:inline-block; font-size:11px; padding:2px 7px; border-radius:9px;
+            border:1px solid var(--cizgi); background:#f4f6f8; color:var(--soluk); }
+  .etiket.yayinda { background:#e8f5ec; border-color:#bfe0c9; color:#1d6b34; }
+  .etiket.taslak { background:#fdf3e3; border-color:#ecd7b0; color:#8a5b12; }
+  .etiket.editor { background:#e8f0fb; border-color:#c2d6f2; color:#1c4b8a; }
+  .etiket.kaynak { background:#fbeceb; border-color:#f0c9c6; color:#8f2f28; }
+  .ust { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px; flex-wrap:wrap; }
+  .ust form { display:flex; gap:8px; }
+  input[type=text], input[type=search] { padding:8px 10px; border:1px solid var(--cizgi);
+            border-radius:7px; font-size:13px; min-width:220px; }
+  button { background:var(--lacivert); color:#fff; border:none; padding:8px 14px;
+           border-radius:7px; font-size:13px; cursor:pointer; }
+  button.ikincil { background:#fff; color:var(--lacivert); border:1px solid var(--cizgi); }
+  .sayfa { margin-top:14px; display:flex; gap:8px; align-items:center; font-size:12px; color:var(--soluk); }
+  .bos { padding:34px; text-align:center; color:var(--soluk); font-size:13px; }
+  .uyari { background:#fdf3e3; border:1px solid #ecd7b0; color:#8a5b12; padding:10px 12px;
+           border-radius:8px; font-size:12px; margin-bottom:14px; }
+  label { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.5px;
+          color:var(--soluk); margin:12px 0 4px; }
+  textarea { width:100%; min-height:110px; padding:9px 10px; border:1px solid var(--cizgi);
+             border-radius:7px; font-size:13px; font-family:inherit; }
+  .izgara { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  .tam { grid-column:1 / -1; }
+  .dugme-satiri { margin-top:20px; display:flex; gap:10px; align-items:center; }
+  .bildirim { padding:9px 12px; border-radius:8px; font-size:13px; margin-bottom:14px;
+              background:#e8f5ec; border:1px solid #bfe0c9; color:#1d6b34; }
+</style>
+</head>
+<body>
+<header>
+  <h1>I Like History — Yönetim</h1>
+  <span class="rozet">C1 · nokta yönetimi</span>
+  <span style="margin-left:auto;font-size:12px;opacity:.75">{{ toplam }} nokta</span>
+</header>
+<main>
+{% block icerik %}{% endblock %}
+</main>
+</body>
+</html>

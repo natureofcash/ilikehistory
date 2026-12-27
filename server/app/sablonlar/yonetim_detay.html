@@ -1,0 +1,91 @@
+{% extends "taban.html" %}
+{% block icerik %}
+{% if mesaj %}<div class="bildirim">{{ mesaj }}</div>{% endif %}
+{% if hata %}<div class="uyari">{{ hata }}</div>{% endif %}
+
+<div class="ust">
+  <div>
+    <a href="/yonetim" style="font-size:12px;color:var(--soluk)">← Listeye dön</a>
+    <h2 style="margin:6px 0 0;font-size:18px">{{ n.ad }}</h2>
+    <div style="font-size:12px;color:var(--soluk);margin-top:3px">{{ n.slug }} · {{ n.sehir }}</div>
+  </div>
+  <div>
+    {% if n.yayin_durumu %}
+      <span class="etiket {{ n.yayin_durumu }}">{{ n.yayin_durumu }}</span>
+    {% else %}<span class="etiket">içerik yok</span>{% endif %}
+  </div>
+</div>
+
+<form method="post" action="/yonetim/nokta/{{ n.slug }}">
+  <div class="kart" style="padding:18px 20px">
+    <div class="izgara">
+      <div>
+        <label for="ad">Ad</label>
+        <input type="text" id="ad" name="ad" value="{{ n.ad }}" style="width:100%">
+      </div>
+      <div>
+        <label for="kategori">Kategori</label>
+        <input type="text" id="kategori" name="kategori" value="{{ n.kategori or '' }}" style="width:100%">
+      </div>
+      <div>
+        <label for="donem">Dönem</label>
+        <input type="text" id="donem" name="donem" value="{{ n.donem or '' }}" style="width:100%">
+      </div>
+      <div>
+        <label for="ilce">İlçe</label>
+        <input type="text" id="ilce" name="ilce" value="{{ n.ilce or '' }}" style="width:100%">
+      </div>
+      <div>
+        <label for="etkilesim_yari_capi_m">Etkileşim yarıçapı (m)</label>
+        <input type="text" id="etkilesim_yari_capi_m" name="etkilesim_yari_capi_m" value="{{ n.etkilesim_yari_capi_m }}" style="width:100%">
+      </div>
+      <div>
+        <label for="arac_yari_capi_m">Araç yarıçapı (m)</label>
+        <input type="text" id="arac_yari_capi_m" name="arac_yari_capi_m" value="{{ n.arac_yari_capi_m }}" style="width:100%">
+      </div>
+    </div>
+
+    <label style="margin-top:16px">
+      <input type="checkbox" name="aktif" value="1" {% if n.aktif %}checked{% endif %}>
+      Aktif (kapalıysa uygulamada listelenmez)
+    </label>
+
+    <h3 style="font-size:13px;margin:22px 0 0;text-transform:uppercase;letter-spacing:.6px;color:var(--soluk)">Türkçe içerik</h3>
+    <div class="izgara">
+      <div class="tam">
+        <label for="baslik">Başlık</label>
+        <input type="text" id="baslik" name="baslik" value="{{ n.baslik or '' }}" style="width:100%">
+      </div>
+      <div class="tam">
+        <label for="ozet">Özet</label>
+        <textarea id="ozet" name="ozet" style="min-height:64px">{{ n.ozet or '' }}</textarea>
+      </div>
+      <div class="tam">
+        <label for="aciklama">Açıklama</label>
+        <textarea id="aciklama" name="aciklama">{{ n.aciklama or '' }}</textarea>
+      </div>
+      <div>
+        <label for="yayin_durumu">Yayın durumu</label>
+        <select id="yayin_durumu" name="yayin_durumu" style="width:100%;padding:8px 10px;border:1px solid var(--cizgi);border-radius:7px;font-size:13px">
+          {% for d in durumlar %}
+          <option value="{{ d.deger }}" {% if d.secili %}selected{% endif %}>{{ d.deger }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="dogrulayan">Doğrulayan</label>
+        <input type="text" id="dogrulayan" name="dogrulayan" value="{{ n.dogrulayan or '' }}" placeholder="editör adı" style="width:100%">
+      </div>
+    </div>
+    <div class="uyari" style="margin-top:14px">
+      Yayına almak için <strong>doğrulayan</strong> alanı zorunlu. Boş bırakılırsa veritabanı
+      <code>yayinda</code> durumunu reddeder.
+    </div>
+  </div>
+
+  <div class="dugme-satiri">
+    <button type="submit">Kaydet</button>
+    <a href="/yonetim"><button type="button" class="ikincil">Vazgeç</button></a>
+  </div>
+</form>
+{% endblock %}

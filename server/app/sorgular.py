@@ -6,7 +6,7 @@ tablosunda tutulur. Bu yüzden her okuma `icerik` ile `tr` dili üzerinden birle
 
 from __future__ import annotations
 
-from .veritabani import sorgula, sorgula_tek
+from .veritabani import calistir, sorgula, sorgula_tek
 
 # Ortak seçim listesi: nokta + Türkçe içerik alanları.
 _SECIM = """
@@ -260,4 +260,109 @@ def nokta_medya(slug: str) -> list[dict] | None:
         ORDER BY tur, olusturma_at
         """,
         {"nokta_id": var_mi["id"]},
+    )
+
+
+# ── C1: Yönetim — nokta ve içerik yazma ───────────────────────
+
+
+def yonetim_noktalari(
+    limit: int, offset: int, arama: str | None = None, ilce: str | None = None
+) -> tuple[list[dict], int]:
+    """Yönetim listesi: aktif/pasif ayrımı yapmadan tüm noktalar."""
+    kosullar: list[str] = ["true"]
+    degerler: dict = {}
+    if arama:
+        kosullar.append("(n.ad ILIKE %(arama)s OR n.slug ILIKE %(arama)s)")
+        degerler["arama"] = f"%{arama}%"
+    if ilce:
+        kosullar.append("n.ilce = %(ilce)s")
+        degerler["ilce"] = ilce
+    nerede = f"WHERE {' AND '.join(kosullar)}"
+
+    toplam_satir = sorgula_tek(f"SELECT count(*) AS toplam FROM nokta n {nerede}", degerler)
+    toplam = int(toplam_satir["toplam"]) if toplam_satir else 0
+
+    degerler["limit"] = limit
+    degerler["offset"] = offset
+    satirlar = sorgula(
+        f"""
+        SELECT n.id::text AS id, n.slug, n.ad, n.kategori, n.donem, n.ilce,
+               n.aktif, i.yayin_durumu,
+               CASE WHEN i.dogrulayan IS NOT NULL THEN 'editor'
+                    ELSE 'kaynak_dogrulanmali' END AS dogrulama
+        FROM nokta n
+        {_ICERIK}
+        {nerede}
+        ORDER BY n.ilce NULLS LAST, n.ad
+        LIMIT %(limit)s OFFSET %(offset)s
+        """,
+        degerler,
+    )
+    return satirlar, toplam
+
+
+def yonetim_nokta(slug: str) -> dict | None:
+    """Yönetim formu için nokta + Türkçe içerik satırı."""
+    return sorgula_tek(
+        """
+        SELECT n.id::text AS id, n.slug, n.ad, n.kategori, n.donem, n.ilce,
+               n.sehir, n.etkilesim_yari_capi_m, n.arac_yari_capi_m, n.aktif,
+               i.id::text AS icerik_id, i.baslik, i.ozet, i.aciklama,
+               i.yayin_durumu, i.dogrulayan, i.anlatim_suresi_sn
+        FROM nokta n
+        {icerik}
+        WHERE n.slug = %(slug)s
+        """.format(icerik=_ICERIK),
+        {"slug": slug},
+    )
+
+
+def nokta_guncelle(slug: str, alanlar: dict) -> int:
+    """Nokta satırını günceller. Yalnız izin verilen alanlar yazılır."""
+    izinli = {
+        "ad", "kategori", "donem", "ilce", "sehir",
+        "etkilesim_yari_capi_m", "arac_yari_capi_m", "aktif",
+    }
+    yazilacak = {k: v for k, v in alanlar.items() if k in izinli}
+    if not yazilacak:
+        return 0
+    kumeler = ", ".join(f"{k} = %({k})s" for k in yazilacak)
+    yazilacak["slug"] = slug
+    return calistir(f"UPDATE nokta SET {kumeler} WHERE slug = %(slug)s", yazilacak)
+
+
+def icerik_guncelle(nokta_id: str, alanlar: dict) -> int:
+    """Türkçe içerik satırını günceller; yoksa oluşturur."""
+    izinli = {
+        "baslik", "ozet", "aciklama", "yayin_durumu",
+        "dogrulayan", "dogrulama_at", "anlatim_suresi_sn",
+    }
+    yazilacak = {k: v for k, v in alanlar.items() if k in izinli}
+    if not yazilacak:
+        return 0
+
+    # Zorunlu sütunlar her durumda dolu olmalı.
+    yazilacak.setdefault("baslik", "Baslik")
+    yazilacak.setdefault("aciklama", "[Anlatım henüz yazılmadı — kaynak doğrulanmalı]")
+    yazilacak["nokta_id"] = nokta_id
+
+    sutunlar = [s for s in yazilacak if s != "nokta_id"]
+    # dogrulama_at bir SQL ifadesi olarak geçer: now() ya da NULL.
+    parcalar = []
+    for s in sutunlar:
+        if s == "dogrulama_at":
+            parcalar.append("now()" if yazilacak[s] == "now()" else "NULL")
+        else:
+            parcalar.append(f"%({s})s")
+    yerler = ", ".join(parcalar)
+    guncellemeler = ", ".join(f"{s} = EXCLUDED.{s}" for s in sutunlar)
+    parametreler = {k: v for k, v in yazilacak.items() if k != "dogrulama_at"}
+    return calistir(
+        f"""
+        INSERT INTO icerik (nokta_id, dil, {", ".join(sutunlar)})
+        VALUES (%(nokta_id)s::uuid, 'tr', {yerler})
+        ON CONFLICT (nokta_id, dil) DO UPDATE SET {guncellemeler}
+        """,
+        parametreler,
     )

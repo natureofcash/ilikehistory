@@ -68,7 +68,7 @@ cd server
 ```
 
 Testler canlı veritabanı ister; ayakta değilse `skip` ile atlanır.
-Ölçülen sonuç: **28 test geçti** (27.12.2026).
+Ölçülen sonuç: **34 test geçti** (27.12.2026).
 
 ## Uçlar
 
@@ -84,6 +84,9 @@ Testler canlı veritabanı ister; ayakta değilse `skip` ile atlanır.
 | `GET /noktalar/{slug}/kisiler` | noktaya bağlı kişiler |
 | `GET /noktalar/{slug}/mimari` | mimari dönüşüm geçmişi, eskiden yeniye |
 | `GET /noktalar/{slug}/medya` | medya ve lisans kayıtları |
+| `GET /yonetim` | yönetim listesi (HTML, 25 satır/sayfa, ad-sluq araması) |
+| `GET /yonetim/nokta/{slug}` | nokta düzenleme formu (HTML) |
+| `POST /yonetim/nokta/{slug}` | formu kaydeder, listeye 303 ile döner |
 
 Alt kaynak uçları (`/kisiler`, `/mimari`, `/medya`) nokta yoksa **404** döner;
 nokta varsa ama bağlı kayıt yoksa boş liste `[]` döner.

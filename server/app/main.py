@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Form, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.templating import Jinja2Templates
 
 from . import sorgular
 from .ayarlar import ayarlar
@@ -184,3 +187,146 @@ def nokta_medya(slug: str) -> list[MedyaKaydi]:
     if kayit is None:
         raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
     return [MedyaKaydi(**s) for s in kayit]
+
+
+# ── C1: Yönetim paneli (sunucu tarafı HTML) ───────────────────
+
+_SABLON_DIZINI = Path(__file__).parent / "sablonlar"
+_sablonlar = Jinja2Templates(directory=str(_SABLON_DIZINI))
+
+_YONETIM_LIMIT = 25
+
+
+def _sayfa_adresi(offset: int, limit: int, arama: str | None) -> str:
+    adres = f"/yonetim?offset={offset}&limit={limit}"
+    if arama:
+        adres += f"&arama={arama}"
+    return adres
+
+
+@app.get("/yonetim", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_listesi(
+    request: Request,
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=_YONETIM_LIMIT, ge=1, le=200),
+    arama: str | None = Query(default=None),
+    mesaj: str | None = Query(default=None),
+):
+    """Nokta listesi: yayın durumu ve doğrulama tek bakışta."""
+    satirlar, toplam = sorgular.yonetim_noktalari(limit, offset, arama)
+    son = min(offset + limit, toplam)
+    return _sablonlar.TemplateResponse(
+        request,
+        "yonetim_liste.html",
+        {
+            "noktalar": satirlar,
+            "toplam": toplam,
+            "offset": offset,
+            "limit": limit,
+            "arama": arama,
+            "sayfa": (offset // limit) + 1,
+            "onceki_var": offset > 0,
+            "sonraki_var": offset + limit < toplam,
+            "onceki_adres": _sayfa_adresi(max(offset - limit, 0), limit, arama),
+            "sonraki_adres": _sayfa_adresi(offset + limit, limit, arama),
+            "aralik": f"{offset + 1}–{son} / {toplam}" if toplam else "0 kayıt",
+            "mesaj": mesaj,
+        },
+    )
+
+
+def _durumlar(secili: str | None) -> list[dict]:
+    return [
+        {"deger": d, "secili": d == (secili or "taslak")}
+        for d in ("taslak", "dogrulama", "yayinda", "arsiv")
+    ]
+
+
+@app.get("/yonetim/nokta/{slug}", response_class=HTMLResponse, tags=["yonetim"])
+def yonetim_detay(
+    request: Request,
+    slug: str,
+    mesaj: str | None = Query(default=None),
+    hata: str | None = Query(default=None),
+):
+    """Tek noktanın düzenleme formu."""
+    kayit = sorgular.yonetim_nokta(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
+    return _sablonlar.TemplateResponse(
+        request,
+        "yonetim_detay.html",
+        {
+            "n": kayit,
+            "durumlar": _durumlar(kayit.get("yayin_durumu")),
+            "mesaj": mesaj,
+            "hata": hata,
+        },
+    )
+
+
+def _sayi(metin: str | None, varsayilan: int | None) -> int | None:
+    """Boş ya da sayı olmayan metni varsayılana düşürür."""
+    if metin is None or not metin.strip():
+        return varsayilan
+    try:
+        return int(metin.strip())
+    except ValueError:
+        return varsayilan
+
+
+@app.post("/yonetim/nokta/{slug}", tags=["yonetim"])
+def yonetim_kaydet(
+    slug: str,
+    ad: str = Form(...),
+    kategori: str = Form(default=""),
+    donem: str = Form(default=""),
+    ilce: str = Form(default=""),
+    etkilesim_yari_capi_m: str = Form(default=""),
+    arac_yari_capi_m: str = Form(default=""),
+    aktif: str | None = Form(default=None),
+    baslik: str = Form(default=""),
+    ozet: str = Form(default=""),
+    aciklama: str = Form(default=""),
+    yayin_durumu: str = Form(default="taslak"),
+    dogrulayan: str = Form(default=""),
+):
+    """Nokta ve Türkçe içerik satırını kaydeder, listeye döner."""
+    kayit = sorgular.yonetim_nokta(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
+
+    # Veritabanı kısıtı yayında doğrulayan ister; burada önceden yakalanır.
+    dogrulayan_temiz = dogrulayan.strip() or None
+    if yayin_durumu == "yayinda" and dogrulayan_temiz is None:
+        return RedirectResponse(
+            f"/yonetim/nokta/{slug}?hata=Yayina+almak+icin+dogrulayan+zorunlu",
+            status_code=303,
+        )
+
+    sorgular.nokta_guncelle(
+        slug,
+        {
+            "ad": ad.strip(),
+            "kategori": kategori.strip() or None,
+            "donem": donem.strip() or None,
+            "ilce": ilce.strip() or None,
+            "etkilesim_yari_capi_m": _sayi(etkilesim_yari_capi_m, 150),
+            "arac_yari_capi_m": _sayi(arac_yari_capi_m, 500),
+            "aktif": aktif == "1",
+        },
+    )
+    sorgular.icerik_guncelle(
+        kayit["id"],
+        {
+            "baslik": baslik.strip() or ad.strip(),
+            "ozet": ozet.strip() or None,
+            "aciklama": aciklama.strip() or "[Anlatım henüz yazılmadı — kaynak doğrulanmalı]",
+            "yayin_durumu": yayin_durumu,
+            "dogrulayan": dogrulayan_temiz,
+            "dogrulama_at": "now()" if dogrulayan_temiz else None,
+        },
+    )
+    return RedirectResponse(
+        f"/yonetim?mesaj={slug}+kaydedildi", status_code=303
+    )

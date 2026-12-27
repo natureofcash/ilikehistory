@@ -301,3 +301,112 @@ def test_medya_lisans_okunur(istemci):
         assert govde[0]["tur"] == "foto"
     finally:
         calistir("DELETE FROM medya WHERE dosya_yolu = 'test/foto.jpg'")
+
+
+# ── C1: Yönetim paneli ────────────────────────────────────────
+
+
+def test_yonetim_listesi(istemci):
+    yanit = istemci.get("/yonetim")
+    assert yanit.status_code == 200
+    assert "I Like History — Yönetim" in yanit.text
+    assert "kayıt · sayfa" in yanit.text
+    assert "/yonetim/nokta/" in yanit.text
+
+
+def test_yonetim_listesi_arama(istemci):
+    yanit = istemci.get("/yonetim?arama=kale")
+    assert yanit.status_code == 200
+    assert "ankara-kalesi" in yanit.text
+
+
+def test_yonetim_detay(istemci):
+    yanit = istemci.get("/yonetim/nokta/ankara-kalesi")
+    assert yanit.status_code == 200
+    assert "Ankara Kalesi" in yanit.text
+    assert 'name="yayin_durumu"' in yanit.text
+
+
+def test_yonetim_detay_404(istemci):
+    assert istemci.get("/yonetim/nokta/olmayan-nokta").status_code == 404
+
+
+def test_yonetim_yayinda_dogrulayansiz_reddedilir(istemci):
+    """Yayına almak doğrulayan ister; form bunu önceden yakalar."""
+    yanit = istemci.post(
+        "/yonetim/nokta/ankara-kalesi",
+        data={
+            "ad": "Ankara Kalesi",
+            "kategori": "kale",
+            "etkilesim_yari_capi_m": "150",
+            "arac_yari_capi_m": "500",
+            "aktif": "1",
+            "baslik": "Ankara Kalesi",
+            "yayin_durumu": "yayinda",
+            "dogrulayan": "",
+        },
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "hata=" in yanit.headers["location"]
+
+    from app.veritabani import sorgula_tek
+
+    satir = sorgula_tek(
+        """
+        SELECT i.yayin_durumu FROM icerik i JOIN nokta n ON n.id = i.nokta_id
+        WHERE n.slug = 'ankara-kalesi' AND i.dil = 'tr'
+        """
+    )
+    assert satir["yayin_durumu"] != "yayinda"
+
+
+def test_yonetim_kaydet_ve_geri_al(istemci):
+    """Geçerli kayıt yazılır, API yayında görür, sonra eski hâle dönülür."""
+    from app.veritabani import calistir, sorgula_tek
+
+    yanit = istemci.post(
+        "/yonetim/nokta/ankara-kalesi",
+        data={
+            "ad": "Ankara Kalesi",
+            "kategori": "kale",
+            "etkilesim_yari_capi_m": "150",
+            "arac_yari_capi_m": "500",
+            "aktif": "1",
+            "baslik": "Ankara Kalesi",
+            "ozet": "Test ozet",
+            "aciklama": "Test aciklama",
+            "yayin_durumu": "yayinda",
+            "dogrulayan": "test-editor",
+        },
+        follow_redirects=False,
+    )
+    assert yanit.status_code == 303
+    assert "kaydedildi" in yanit.headers["location"]
+
+    try:
+        detay = istemci.get("/noktalar/ankara-kalesi").json()
+        assert detay["yayin_durumu"] == "yayinda"
+        assert detay["dogrulama"] == "editor"
+        assert detay["ozet"] == "Test ozet"
+    finally:
+        calistir(
+            """
+            UPDATE icerik i
+            SET ozet = NULL,
+                aciklama = '[Anlatım henüz yazılmadı — kaynak doğrulanmalı]',
+                yayin_durumu = 'taslak',
+                dogrulayan = NULL,
+                dogrulama_at = NULL
+            FROM nokta n
+            WHERE n.id = i.nokta_id AND n.slug = 'ankara-kalesi' AND i.dil = 'tr'
+            """
+        )
+
+    satir = sorgula_tek(
+        """
+        SELECT i.yayin_durumu FROM icerik i JOIN nokta n ON n.id = i.nokta_id
+        WHERE n.slug = 'ankara-kalesi' AND i.dil = 'tr'
+        """
+    )
+    assert satir["yayin_durumu"] == "taslak"

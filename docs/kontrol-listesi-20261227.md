@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
-Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `5adb0b8`
-Durum: **13 / 43 tamam**
+Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `23e8aee`
+Durum: **14 / 43 tamam**
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -31,11 +31,11 @@ cihazda denenmediyse işaretlenmez.
 | B7 | Ortak API oluştur | ✅ | `server/` FastAPI, **10 uç**, port 8099; `pytest` 28/28 — commit `212e13d` + B3/B4/B5 uçları |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |
 
-## C. Yönetim paneli — 0/6
+## C. Yönetim paneli — 1/6
 
 | # | Madde | Durum |
 |---|---|---|
-| C1 | Tarihî nokta yönetimi | ⬜ |
+| C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` liste + `/yonetim/nokta/{slug}` form; yayında doğrulayan zorunlu, tarayıcıda doğrulandı |
 | C2 | Kaynak doğrulama ekranı | ⬜ |
 | C3 | Tarihî kişi yönetimi | ⬜ |
 | C4 | Fotoğraf ve medya yükleme | ⬜ |
