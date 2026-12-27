@@ -109,6 +109,11 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
   static const _varsayilanEnlem = 39.9417;
   static const _varsayilanBoylam = 32.8644;
 
+  /// Kademeli listeleme yarıçapı (km). Yalnız listeyi süzer; bildirim
+  /// yarıçapı noktanın kendi alanından gelir ve bundan bağımsızdır.
+  static const _kademeler = <double>[0.5, 1, 5, 25, 100];
+  int _kademe = 1; // 1 km
+
   late final KonumIzleyici _izleyici = KonumIzleyici(
     depo: widget.depo,
     bildirim: BildirimServisi(),
@@ -150,15 +155,19 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
 
   @override
   Widget build(BuildContext context) {
-    final liste = widget.depo.yakindakiler(
+    final yaricapKm = _kademeler[_kademe];
+    final liste = widget.depo.yaricapIcinde(
       _varsayilanEnlem,
       _varsayilanBoylam,
-      limit: 15,
+      yaricapKm * 1000,
+      limit: 200,
     );
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         _konumKarti(),
+        const SizedBox(height: 12),
+        _mesafeKarti(yaricapKm, liste.length),
         const SizedBox(height: 16),
         Row(
           children: [
@@ -170,11 +179,83 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
           ],
         ),
         const SizedBox(height: 8),
+        if (liste.isEmpty)
+          const MvKart(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Text(
+                'Bu yarıçapta nokta yok. Mesafeyi artırmayı dene.',
+                style: TextStyle(fontSize: 12, color: mvMetinSoluk),
+              ),
+            ),
+          ),
         for (final s in liste) ...[
           _NoktaKarti(nokta: s.nokta, mesafe: s.mesafe),
           const SizedBox(height: 10),
         ],
       ],
+    );
+  }
+
+  Widget _mesafeKarti(double yaricapKm, int adet) {
+    final etiket = yaricapKm < 1
+        ? '${(yaricapKm * 1000).round()} m'
+        : '${yaricapKm.round()} km';
+    return MvKart(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.straighten, size: 18, color: mvAltin),
+                const SizedBox(width: 8),
+                const Text('Listeleme yarıçapı',
+                    style: TextStyle(fontWeight: FontWeight.w600)),
+                const Spacer(),
+                Text(etiket,
+                    style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: mvAltin)),
+              ],
+            ),
+            Slider(
+              value: _kademe.toDouble(),
+              min: 0,
+              max: (_kademeler.length - 1).toDouble(),
+              divisions: _kademeler.length - 1,
+              activeColor: mvAltin,
+              label: etiket,
+              onChanged: (v) => setState(() => _kademe = v.round()),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                for (var i = 0; i < _kademeler.length; i++)
+                  Text(
+                    _kademeler[i] < 1
+                        ? '${(_kademeler[i] * 1000).round()} m'
+                        : '${_kademeler[i].round()} km',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: i == _kademe ? mvAltin : mvMetinSoluk,
+                      fontWeight:
+                          i == _kademe ? FontWeight.w700 : FontWeight.w400,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Yalnız listeyi süzer. Yaklaşma bildirimi noktanın kendi '
+              'yarıçapıyla çalışır, bu ayardan etkilenmez.',
+              style: const TextStyle(fontSize: 11, color: mvMetinSoluk),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -345,11 +426,11 @@ class _HakkindaSekmesi extends StatelessWidget {
                 Text('Konum tabanlı tarih ve kültür keşif uygulaması.',
                     style: TextStyle(color: mvMetinSoluk)),
                 SizedBox(height: 14),
-                Text('Pilot: Ankara · 15 nokta · yalnız Türkçe',
+                Text('Pilot: Ankara · 150 nokta · yalnız Türkçe',
                     style: TextStyle(fontWeight: FontWeight.w600)),
                 SizedBox(height: 6),
                 Text(
-                  'Kale – Ulus – Hamamönü aksı. Noktalar kaynak doğrulanmalı '
+                  'Çankaya ve Altındağ. Noktalar kaynak doğrulanmalı '
                   'durumunda; koordinat ve kaynak tamamlanmadan içerik '
                   'yayımlanmaz.',
                   style: TextStyle(fontSize: 12, color: mvMetinSoluk),

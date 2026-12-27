@@ -55,6 +55,20 @@ class NoktaDeposu {
     return sonuc.take(limit).toList(growable: false);
   }
 
+  /// Verilen yarıçap (metre) içindeki noktalar, mesafeye göre sıralı.
+  ///
+  /// Yalnız listeleme yarıçapıdır; bildirim yarıçapından bağımsızdır.
+  List<({Nokta nokta, double mesafe})> yaricapIcinde(
+    double enlem,
+    double boylam,
+    double yaricapM, {
+    int limit = 500,
+  }) {
+    return yakindakiler(enlem, boylam, limit: limit)
+        .where((s) => s.mesafe <= yaricapM)
+        .toList(growable: false);
+  }
+
   /// Tetikleme yarıçapına giren ilk nokta; yoksa null.
   ({Nokta nokta, double mesafe})? tetiklenen(
     double enlem,

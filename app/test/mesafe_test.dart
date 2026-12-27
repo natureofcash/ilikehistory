@@ -83,6 +83,54 @@ void main() {
     });
   });
 
+  group('NoktaDeposu.yaricapIcinde', () {
+    final kale = Nokta(
+      id: 'ankara-kalesi',
+      ad: 'Ankara Kalesi',
+      enlem: 39.9417,
+      boylam: 32.8644,
+      kategori: 'kale',
+      sehir: 'Ankara',
+    );
+    final etnografya = Nokta(
+      id: 'etnografya',
+      ad: 'Etnografya Müzesi',
+      enlem: 39.9403,
+      boylam: 32.8547,
+      kategori: 'muze',
+      sehir: 'Ankara',
+    );
+    final polatli = Nokta(
+      id: 'polatli',
+      ad: 'Polatlı',
+      enlem: 39.5842,
+      boylam: 32.1472,
+      kategori: 'anit',
+      sehir: 'Ankara',
+    );
+
+    test('yarıçap içindekileri mesafeye göre sıralı verir', () {
+      final depo = NoktaDeposu(baslangic: [polatli, etnografya, kale]);
+      final l = depo.yaricapIcinde(39.9417, 32.8644, 1000);
+      expect(l.length, 2);
+      expect(l.first.nokta.id, 'ankara-kalesi');
+      expect(l.last.nokta.id, 'etnografya');
+    });
+
+    test('yarıçap dışındakileri vermez', () {
+      final depo = NoktaDeposu(baslangic: [kale, etnografya, polatli]);
+      final l = depo.yaricapIcinde(39.9417, 32.8644, 500);
+      expect(l.length, 1);
+      expect(l.single.nokta.id, 'ankara-kalesi');
+    });
+
+    test('100 km kademesi Polatlıyı da kapsar', () {
+      final depo = NoktaDeposu(baslangic: [kale, etnografya, polatli]);
+      final l = depo.yaricapIcinde(39.9417, 32.8644, 100000);
+      expect(l.length, 3);
+    });
+  });
+
   group('Nokta.fromJson', () {
     test('varyant alanları okur', () {
       final n = Nokta.fromJson({
