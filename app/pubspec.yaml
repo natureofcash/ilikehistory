@@ -19,6 +19,8 @@ dependencies:
   latlong2: ^0.9.1
   # Tercihler ve çevrimdışı paket durumu
   shared_preferences: ^2.2.3
+  url_launcher: ^6.3.3
+  youtube_player_iframe: ^6.0.4
   # Ses oynatma (ses dosyaları eklenince açılacak — şu an kullanılmıyor)
   # just_audio: ^0.9.39
 

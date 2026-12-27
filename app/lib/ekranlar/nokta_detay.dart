@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bilesenler/youtube_karti.dart';
 import '../modeller/nokta.dart';
 import '../tema.dart';
 
@@ -71,6 +72,10 @@ class NoktaDetay extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
+          if (nokta.youtubeRef != null) ...[
+            YoutubeKarti(ref: nokta.youtubeRef!),
+            const SizedBox(height: 12),
+          ],
           MvKart(
             child: ListTile(
               leading: const Icon(Icons.volume_up_outlined),

@@ -20,6 +20,9 @@ class Nokta {
   final List<String> onemliOlaylar;
   final List<Kaynak> kaynaklar;
 
+  /// Gömülecek YouTube videosu; yoksa null. Yalnız gömme — indirme yok.
+  final YoutubeRef? youtubeRef;
+
   const Nokta({
     required this.id,
     required this.ad,
@@ -35,6 +38,7 @@ class Nokta {
     this.yayinDurumu = 'taslak',
     this.onemliOlaylar = const [],
     this.kaynaklar = const [],
+    this.youtubeRef,
   });
 
   factory Nokta.fromJson(Map<String, dynamic> j) {
@@ -60,6 +64,10 @@ class Nokta {
               .map((e) => Kaynak.fromJson(Map<String, dynamic>.from(e)))
               .toList() ??
           const [],
+      youtubeRef: j['youtube_ref'] is Map
+          ? YoutubeRef.fromJson(
+              Map<String, dynamic>.from(j['youtube_ref'] as Map))
+          : null,
     );
   }
 
@@ -98,4 +106,48 @@ class Kaynak {
         yil: (j['yil'] as num?)?.toInt(),
         url: j['url'] as String?,
       );
+}
+
+/// YouTube başvurusu. Yalnız gömme oynatılır; indirme, önbellek veya
+/// çevrimdışı paket yok (YouTube Developer Policies).
+class YoutubeRef {
+  /// Video kimliği, örn. `dQw4w9WgXcQ`.
+  final String videoId;
+
+  /// Künyede görünen başlık.
+  final String baslik;
+
+  /// Kanal veya yayıncı adı.
+  final String? kanal;
+
+  /// Yayın yılı.
+  final int? yil;
+
+  /// Videoda anlatılan konunun zaman aralığı, serbest metin.
+  final String? donem;
+
+  const YoutubeRef({
+    required this.videoId,
+    required this.baslik,
+    this.kanal,
+    this.yil,
+    this.donem,
+  });
+
+  factory YoutubeRef.fromJson(Map<String, dynamic> j) => YoutubeRef(
+        videoId: (j['video_id'] as String?) ?? '',
+        baslik: (j['baslik'] as String?) ?? '',
+        kanal: j['kanal'] as String?,
+        yil: (j['yil'] as num?)?.toInt(),
+        donem: j['donem'] as String?,
+      );
+
+  bool get gecerli => videoId.isNotEmpty && baslik.isNotEmpty;
+
+  /// Künyede gösterilecek tek satır: kanal · yıl · dönem.
+  String get kunye =>
+      [kanal, yil?.toString(), donem].whereType<String>().join(' · ');
+
+  /// Tarayıcıda açılacak adres.
+  String get izlemeAdresi => 'https://www.youtube.com/watch?v=$videoId';
 }

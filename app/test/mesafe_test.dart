@@ -131,6 +131,52 @@ void main() {
     });
   });
 
+  group('YoutubeRef', () {
+    test('fromJson alanları okur', () {
+      final y = YoutubeRef.fromJson({
+        'video_id': 'abc123',
+        'baslik': 'Ankara Kalesi belgeseli',
+        'kanal': 'TRT Arşiv',
+        'yil': 1998,
+        'donem': 'Selçuklu',
+      });
+      expect(y.videoId, 'abc123');
+      expect(y.baslik, 'Ankara Kalesi belgeseli');
+      expect(y.gecerli, isTrue);
+      expect(y.kunye, 'TRT Arşiv · 1998 · Selçuklu');
+      expect(y.izlemeAdresi, 'https://www.youtube.com/watch?v=abc123');
+    });
+
+    test('video_id boşsa geçersiz', () {
+      final y = YoutubeRef.fromJson({'baslik': 'X'});
+      expect(y.gecerli, isFalse);
+    });
+
+    test('Nokta.fromJson youtube_ref varsa okur, yoksa null', () {
+      final n = Nokta.fromJson({
+        'id': 'x',
+        'ad': 'X',
+        'enlem': 1.0,
+        'boylam': 2.0,
+        'kategori': 'muze',
+        'sehir': 'Ankara',
+        'youtube_ref': {'video_id': 'v1', 'baslik': 'B'},
+      });
+      expect(n.youtubeRef, isNotNull);
+      expect(n.youtubeRef!.videoId, 'v1');
+
+      final bos = Nokta.fromJson({
+        'id': 'y',
+        'ad': 'Y',
+        'enlem': 1.0,
+        'boylam': 2.0,
+        'kategori': 'muze',
+        'sehir': 'Ankara',
+      });
+      expect(bos.youtubeRef, isNull);
+    });
+  });
+
   group('Nokta.fromJson', () {
     test('varyant alanları okur', () {
       final n = Nokta.fromJson({
