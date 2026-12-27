@@ -88,7 +88,7 @@ Testler: `flutter test` **43/43** · `pytest` **92/92** · release APK üretildi
 |---|---|---|---|
 | G1 | Kaynaklı tarih asistanı | ⬜ | Yok |
 | G2 | AI içerik hazırlama sistemi | ⬜ | Metinler elle küratörlü yazıldı, üretim hattı yok |
-| G3 | Editör onayı | 🟡 | `dogrulayan` zorunluluğu iki katmanda çalışıyor, 30 içerik onaylandı; kuyruk/ret gerekçesi ekranı yok |
+| G3 | Editör onayı | 🟡 | `dogrulayan` zorunluluğu iki katmanda çalışıyor, 30 içerik yayında + 10 içerik doğrulamada; kuyruk/ret gerekçesi ekranı yok |
 | G4 | Web sitesi | ⬜ | Flutter web derlemesi var (`127.0.0.1:58049`), tanıtım sitesi yok |
 | G5 | iOS sürümü | ⬜ | Yalnız Android hedefi |
 | G6 | Sosyal medya içerik takvimi | ⬜ | Yok |
@@ -139,7 +139,7 @@ Testler: `flutter test` **43/43** · `pytest` **92/92** · release APK üretildi
 1. C2 — kaynak doğrulama ekranı
 2. C3 — tarihî kişi yönetimi
 3. C4 — medya yükleme ekranı
-4. 150 noktanın içerik hedefi (30/150 anlatım, 75 eksik fotoğraf)
+4. 150 noktanın içerik hedefi (40/150 anlatım — 30 yayında + 10 doğrulamada, 75 eksik fotoğraf)
 5. Teknik kararlılık (ANR, release APK, gerçek cihaz, `medya.tur='ses'`)
 6. E — geçmiş-bugün fotoğraf karşılaştırması
 7. F — yön rehberi ve ilk AR prototipi
