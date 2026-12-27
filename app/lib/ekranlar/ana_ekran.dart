@@ -28,6 +28,12 @@ class _AnaEkranState extends State<AnaEkran> {
   @override
   void initState() {
     super.initState();
+    // Web'de ?sekme=harita gibi derin bağlantı: ekran görüntüsü ve paylaşılan
+    // bağlantı için. Bilinmeyen değer yok sayılır, Keşfet'te kalınır.
+    const sira = ['kesfet', 'harita', 'hikayeler', 'profil'];
+    final istenen = Uri.base.queryParameters['sekme'];
+    final i = istenen == null ? -1 : sira.indexOf(istenen);
+    if (i >= 0) _sekme = i;
     _baslat();
   }
 
@@ -49,7 +55,7 @@ class _AnaEkranState extends State<AnaEkran> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('I Like History',
@@ -62,7 +68,7 @@ class _AnaEkranState extends State<AnaEkran> {
                 style: TextStyle(
                     fontFamily: mvGovdeFont,
                     fontSize: 11,
-                    color: mvKagitSoluk)),
+                    color: context.r.kagitSoluk)),
           ],
         ),
       ),
@@ -94,7 +100,7 @@ class _AnaEkranState extends State<AnaEkran> {
 
   Widget _govde() {
     if (_yukleniyor) {
-      return const Center(child: CircularProgressIndicator(color: mvOrman));
+      return Center(child: CircularProgressIndicator(color: context.r.orman));
     }
     if (_hata != null) {
       return Center(
@@ -222,19 +228,19 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
         const SizedBox(height: 18),
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text('Yakındaki noktalar',
                   style: TextStyle(
                       fontFamily: mvBaslikFont,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: mvOrman)),
+                      color: context.r.baslik)),
             ),
             Text(
                 secili == null && _arama.isEmpty
                     ? '${mesafeli.length} nokta'
                     : '${mesafeli.length} / ${yaricapListe.length} nokta',
-                style: const TextStyle(fontSize: 12, color: mvMetinSoluk)),
+                style: TextStyle(fontSize: 12, color: context.r.soluk)),
           ],
         ),
         const SizedBox(height: 8),
@@ -248,7 +254,7 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
                     : secili == null
                         ? 'Bu yarıçapta nokta yok. Mesafeyi artırmayı dene.'
                         : 'Bu kategoride nokta yok. Süzgeci kaldırmayı dene.',
-                style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
+                style: TextStyle(fontSize: 12, color: context.r.soluk),
               ),
             ),
           ),
@@ -291,15 +297,15 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
       controller: _aramaDenetleyici,
       onChanged: (v) => setState(() => _arama = v.trim()),
       textInputAction: TextInputAction.search,
-      style: const TextStyle(fontSize: 14, color: mvMurekkep),
+      style: TextStyle(fontSize: 14, color: context.r.murekkep),
       decoration: InputDecoration(
         hintText: 'Yakınındaki tarihî yerleri veya bir hikâyeyi ara',
-        hintStyle: const TextStyle(fontSize: 13, color: mvMetinSoluk),
-        prefixIcon: const Icon(Icons.search, color: mvYosun, size: 20),
+        hintStyle: TextStyle(fontSize: 13, color: context.r.soluk),
+        prefixIcon: Icon(Icons.search, color: context.r.yosun, size: 20),
         suffixIcon: _arama.isEmpty
             ? null
             : IconButton(
-                icon: const Icon(Icons.close, size: 18, color: mvMetinSoluk),
+                icon: Icon(Icons.close, size: 18, color: context.r.soluk),
                 tooltip: 'Aramayı temizle',
                 onPressed: () {
                   _aramaDenetleyici.clear();
@@ -307,21 +313,21 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
                 },
               ),
         filled: true,
-        fillColor: mvYuzey,
+        fillColor: context.r.yuzey,
         isDense: true,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: mvCizgi),
+          borderSide: BorderSide(color: context.r.cizgi),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: mvCizgi),
+          borderSide: BorderSide(color: context.r.cizgi),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: mvOrman, width: 1.4),
+          borderSide: BorderSide(color: context.r.orman, width: 1.4),
         ),
       ),
     );
@@ -337,11 +343,11 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
                     body: HaritaEkrani(noktalar: widget.depo.noktalar),
                   )),
         ),
-        child: const Padding(
+        child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           child: Row(
             children: [
-              Icon(Icons.map_outlined, color: mvYosun, size: 20),
+              Icon(Icons.map_outlined, color: context.r.yosun, size: 20),
               SizedBox(width: 10),
               Expanded(
                 child: Column(
@@ -352,14 +358,14 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
                             fontFamily: mvBaslikFont,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: mvOrman)),
+                            color: context.r.baslik)),
                     SizedBox(height: 2),
                     Text('Yakındaki noktaları harita üzerinde gör',
-                        style: TextStyle(fontSize: 11, color: mvMetinSoluk)),
+                        style: TextStyle(fontSize: 11, color: context.r.soluk)),
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right, color: mvMetinSoluk, size: 20),
+              Icon(Icons.chevron_right, color: context.r.soluk, size: 20),
             ],
           ),
         ),
@@ -410,7 +416,7 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
             const SizedBox(height: 6),
             Text(
               'Yalnız bu yarıçaptaki $toplam noktanın kategorileri listelenir.',
-              style: const TextStyle(fontSize: 11, color: mvMetinSoluk),
+              style: TextStyle(fontSize: 11, color: context.r.soluk),
             ),
           ],
         ),
@@ -436,10 +442,10 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
                 ),
                 const SizedBox(width: 8),
                 Text(etiket,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: mvOrman)),
+                        color: context.r.orman)),
               ],
             ),
             Slider(
@@ -460,7 +466,7 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
                         : '${_kademeler[i].round()} km',
                     style: TextStyle(
                       fontSize: 10,
-                      color: i == _kademe ? mvOrman : mvMetinSoluk,
+                      color: i == _kademe ? context.r.orman : context.r.soluk,
                       fontWeight:
                           i == _kademe ? FontWeight.w700 : FontWeight.w400,
                     ),
@@ -471,7 +477,7 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
             Text(
               'Yalnız listeyi süzer. Yaklaşma bildirimi noktanın kendi '
               'yarıçapıyla çalışır, bu ayardan etkilenmez.',
-              style: const TextStyle(fontSize: 11, color: mvMetinSoluk),
+              style: TextStyle(fontSize: 11, color: context.r.soluk),
             ),
           ],
         ),
@@ -509,22 +515,22 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            Icon(ikon, color: acik ? mvYosun : mvMetinSoluk, size: 20),
+            Icon(ikon, color: acik ? context.r.yosun : context.r.soluk, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(baslik,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: mvBaslikFont,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: mvOrman)),
+                          color: context.r.baslik)),
                   const SizedBox(height: 2),
                   Text(aciklama,
                       style:
-                          const TextStyle(fontSize: 12, color: mvMetinSoluk)),
+                          TextStyle(fontSize: 12, color: context.r.soluk)),
                 ],
               ),
             ),
@@ -567,10 +573,10 @@ class _OneCikanKart extends StatelessWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
                   height: 168,
-                  color: mvCizgi,
+                  color: context.r.cizgi,
                   alignment: Alignment.center,
-                  child: const Icon(Icons.broken_image_outlined,
-                      color: mvMetinSoluk, size: 24),
+                  child: Icon(Icons.broken_image_outlined,
+                      color: context.r.soluk, size: 24),
                 ),
               ),
             Padding(
@@ -584,32 +590,32 @@ class _OneCikanKart extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: mvKehribar,
+                          color: context.r.kehribar,
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: const Text('Öne çıkan keşif',
+                        child: Text('Öne çıkan keşif',
                             style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,
-                                color: mvMurekkep)),
+                                color: context.r.murekkep)),
                       ),
                       const Spacer(),
                       Text(m,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: mvOrman)),
+                              color: context.r.orman)),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Text(nokta.ad,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontFamily: mvBaslikFont,
                           fontSize: 19,
                           fontWeight: FontWeight.w600,
-                          color: mvOrman)),
+                          color: context.r.baslik)),
                   const SizedBox(height: 5),
                   Text(
                     nokta.ozet ??
@@ -618,16 +624,16 @@ class _OneCikanKart extends StatelessWidget {
                             .join(' · '),
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        fontSize: 12.5, height: 1.45, color: mvMetinSoluk),
+                    style: TextStyle(
+                        fontSize: 12.5, height: 1.45, color: context.r.soluk),
                   ),
                   if (foto != null && foto.kunye.isNotEmpty) ...[
                     const SizedBox(height: 6),
                     Text('Fotoğraf: ${foto.kunye}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            fontSize: 9.5, color: mvMetinSoluk)),
+                        style: TextStyle(
+                            fontSize: 9.5, color: context.r.soluk)),
                   ],
                 ],
               ),
@@ -662,11 +668,11 @@ class _NoktaKarti extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: mvKagit,
+                  color: context.r.kagit,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: mvCizgi),
+                  border: Border.all(color: context.r.cizgi),
                 ),
-                child: Icon(_kategoriIkonu(nokta.kategori), color: mvYosun),
+                child: Icon(_kategoriIkonu(nokta.kategori), color: context.r.yosun),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -676,17 +682,17 @@ class _NoktaKarti extends StatelessWidget {
                     Text(nokta.ad,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontFamily: mvBaslikFont,
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: mvOrman)),
+                            color: context.r.baslik)),
                     const SizedBox(height: 3),
                     Text(
                       [nokta.donem, nokta.kategori]
                           .whereType<String>()
                           .join(' · '),
-                      style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
+                      style: TextStyle(fontSize: 12, color: context.r.soluk),
                     ),
                   ],
                 ),
@@ -696,16 +702,16 @@ class _NoktaKarti extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(m,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: mvOrman)),
+                          color: context.r.orman)),
                   if (!nokta.yayinaHazir)
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(top: 4),
                       child: Text('kaynak doğrulanmalı',
                           style: TextStyle(
-                              fontSize: 10, color: mvKiremit)),
+                              fontSize: 10, color: context.r.kiremit)),
                     ),
                 ],
               ),
@@ -758,25 +764,25 @@ class _HikayelerSekmesi extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Sesli hikâyeler',
+                Text('Sesli hikâyeler',
                     style: TextStyle(
                         fontFamily: mvBaslikFont,
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
-                        color: mvOrman)),
+                        color: context.r.baslik)),
                 const SizedBox(height: 6),
                 Text(
                   sesli.isEmpty
                       ? 'Onaylanmış sesli anlatım yok.'
                       : '${sesli.length} noktada onaylı anlatım · '
                           'toplam ${_sure(toplamSn)}',
-                  style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
+                  style: TextStyle(fontSize: 12, color: context.r.soluk),
                 ),
                 const SizedBox(height: 4),
-                const Text(
+                Text(
                   'Ses, noktanın özet ve açıklama metninden üretilir; '
                   'metin değişirse yeniden üretilir.',
-                  style: TextStyle(fontSize: 11, color: mvMetinSoluk),
+                  style: TextStyle(fontSize: 11, color: context.r.soluk),
                 ),
               ],
             ),
@@ -793,7 +799,7 @@ class _HikayelerSekmesi extends StatelessWidget {
                 padding: const EdgeInsets.all(14),
                 child: Row(
                   children: [
-                    const Icon(Icons.headphones, color: mvYosun, size: 20),
+                    Icon(Icons.headphones, color: context.r.yosun, size: 20),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -802,11 +808,11 @@ class _HikayelerSekmesi extends StatelessWidget {
                           Text(n.ad,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontFamily: mvBaslikFont,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
-                                  color: mvOrman)),
+                                  color: context.r.baslik)),
                           const SizedBox(height: 3),
                           Text(
                             [
@@ -815,14 +821,14 @@ class _HikayelerSekmesi extends StatelessWidget {
                               if (n.anlatimSuresiSn != null)
                                 _sure(n.anlatimSuresiSn!),
                             ].whereType<String>().join(' · '),
-                            style: const TextStyle(
-                                fontSize: 12, color: mvMetinSoluk),
+                            style: TextStyle(
+                                fontSize: 12, color: context.r.soluk),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right,
-                        color: mvMetinSoluk, size: 20),
+                    Icon(Icons.chevron_right,
+                        color: context.r.soluk, size: 20),
                   ],
                 ),
               ),
@@ -859,49 +865,51 @@ class _ProfilSekmesi extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('I Like History',
+                Text('I Like History',
                     style: TextStyle(
                         fontFamily: mvLogoFont,
                         fontSize: 26,
                         fontWeight: FontWeight.w600,
-                        color: mvOrman)),
+                        color: context.r.baslik)),
                 const SizedBox(height: 4),
-                const Text('Geçtiğin her yerin bir hikâyesi var.',
-                    style: TextStyle(fontSize: 12, color: mvMetinSoluk)),
+                Text('Geçtiğin her yerin bir hikâyesi var.',
+                    style: TextStyle(fontSize: 12, color: context.r.soluk)),
                 const SizedBox(height: 14),
                 Text('Pilot: Ankara · ${depo.noktalar.length} nokta · '
                     '${depo.noktalar.where((n) => n.sesliAnlatim != null).length} sesli anlatım',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: mvMurekkep)),
+                        color: context.r.murekkep)),
                 const SizedBox(height: 6),
                 Text(
                   'Çankaya ve Altındağ. $yayinda noktanın anlatımı yayında; '
                   'kalanı kaynak doğrulanmalı durumunda. Koordinat ve kaynak '
                   'tamamlanmadan içerik yayımlanmaz.',
-                  style: const TextStyle(
-                      fontSize: 12, height: 1.45, color: mvMetinSoluk),
+                  style: TextStyle(
+                      fontSize: 12, height: 1.45, color: context.r.soluk),
                 ),
                 const SizedBox(height: 10),
                 Text('Veri: $_kaynakMetni',
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: mvYosun)),
+                        color: context.r.yosun)),
                 if (depo.agHatasi != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text('Sunucuya ulaşılamadı: ${depo.agHatasi}',
-                        style: const TextStyle(
-                            fontSize: 11, color: mvMetinSoluk)),
+                        style: TextStyle(
+                            fontSize: 11, color: context.r.soluk)),
                   ),
               ],
             ),
           ),
         ),
         const SizedBox(height: 12),
-        const MvKart(
+        const _GorunumKarti(),
+        const SizedBox(height: 12),
+        MvKart(
           child: Padding(
             padding: EdgeInsets.all(16),
             child: Column(
@@ -912,19 +920,73 @@ class _ProfilSekmesi extends StatelessWidget {
                         fontFamily: mvBaslikFont,
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
-                        color: mvOrman)),
+                        color: context.r.baslik)),
                 SizedBox(height: 6),
                 Text(
                   'Konum yalnız cihazda değerlendirilir. Takip istediğin an '
                   'kapatılabilir; gereksiz konum geçmişi tutulmaz.',
                   style: TextStyle(
-                      fontSize: 12, height: 1.45, color: mvMetinSoluk),
+                      fontSize: 12, height: 1.45, color: context.r.soluk),
                 ),
               ],
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Görünüm kartı — açık/koyu tema seçimi.
+///
+/// Seçim `shared_preferences`'a yazılır (`tema_modu_v1`); uygulama açılırken
+/// `mvTemaModuYukle()` okur. Koyu palet ölçülmüştür: kâğıt 12,36:1,
+/// soluk 6,92:1, kehribar 6,54:1, yosun 6,83:1, kiremit 5,50:1.
+class _GorunumKarti extends StatelessWidget {
+  const _GorunumKarti();
+
+  @override
+  Widget build(BuildContext context) {
+    final koyu = Theme.of(context).brightness == Brightness.dark;
+    return MvKart(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(koyu ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
+                    size: 18, color: context.r.yosun),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text('Görünüm',
+                      style: TextStyle(
+                          fontFamily: mvBaslikFont,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: context.r.baslik)),
+                ),
+                Switch(
+                  value: koyu,
+                  onChanged: (deger) => mvTemaModuAyarla(
+                      deger ? ThemeMode.dark : ThemeMode.light),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              koyu
+                  ? 'Gece modu açık. Koyu zemin gece ve iç mekânda gözü yormaz; '
+                      'vurgu rengi kehribar kalır.'
+                  : 'Gece modu kapalı. Koyu zemin gece ve iç mekânda gözü '
+                      'yormaz; seçim cihazda saklanır.',
+              style: TextStyle(
+                  fontSize: 12, height: 1.45, color: context.r.soluk),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

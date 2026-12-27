@@ -100,7 +100,7 @@ class _SesKartiState extends State<SesKarti> {
             Row(
               children: [
                 Icon(varMi ? Icons.headphones : Icons.volume_up_outlined,
-                    size: 20, color: varMi ? mvYosun : mvMetinSoluk),
+                    size: 20, color: varMi ? context.r.yosun : context.r.soluk),
                 const SizedBox(width: 8),
                 const Expanded(
                   child: Text('Sesli anlatım',
@@ -108,8 +108,8 @@ class _SesKartiState extends State<SesKarti> {
                 ),
                 if (olculen != null && varMi)
                   Text(_sure(Duration(seconds: olculen)),
-                      style: const TextStyle(
-                          fontSize: 12, color: mvMetinSoluk)),
+                      style: TextStyle(
+                          fontSize: 12, color: context.r.soluk)),
                 if (varMi)
                   IconButton(
                     onPressed: _yukleniyor ? null : _acKapat,
@@ -118,7 +118,7 @@ class _SesKartiState extends State<SesKarti> {
                           ? Icons.pause_circle_filled
                           : Icons.play_circle_fill,
                       size: 34,
-                      color: mvYosun,
+                      color: context.r.yosun,
                     ),
                     tooltip: _oynatici.playing ? 'Duraklat' : 'Dinle',
                   ),
@@ -146,9 +146,9 @@ class _SesKartiState extends State<SesKarti> {
                               enabledThumbRadius: 6),
                           overlayShape: const RoundSliderOverlayShape(
                               overlayRadius: 12),
-                          activeTrackColor: mvOrman,
-                          thumbColor: mvOrman,
-                          inactiveTrackColor: mvCizgi,
+                          activeTrackColor: context.r.orman,
+                          thumbColor: context.r.orman,
+                          inactiveTrackColor: context.r.cizgi,
                         ),
                         child: Slider(
                           value: oran,
@@ -163,11 +163,11 @@ class _SesKartiState extends State<SesKarti> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(_sure(konum),
-                              style: const TextStyle(
-                                  fontSize: 11, color: mvMetinSoluk)),
+                              style: TextStyle(
+                                  fontSize: 11, color: context.r.soluk)),
                           Text(_sure(toplam),
-                              style: const TextStyle(
-                                  fontSize: 11, color: mvMetinSoluk)),
+                              style: TextStyle(
+                                  fontSize: 11, color: context.r.soluk)),
                         ],
                       ),
                     ],
@@ -180,7 +180,7 @@ class _SesKartiState extends State<SesKarti> {
                     ? 'Tek kaynak metinden üretilmiş ses · '
                         '${widget.nokta.sesliAnlatim!.kunye}'
                     : 'Tek kaynak metinden üretilmiş ses.',
-                style: const TextStyle(fontSize: 11, color: mvMetinSoluk),
+                style: TextStyle(fontSize: 11, color: context.r.soluk),
               ),
             ] else
               Padding(
@@ -192,13 +192,13 @@ class _SesKartiState extends State<SesKarti> {
                           'oynatılabilir olur.'
                       : 'Pilot yalnız Türkçe ve standart anlatım (2–3 dk). '
                           'Ses dosyası içerik doğrulandıktan sonra eklenir.',
-                  style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
+                  style: TextStyle(fontSize: 12, color: context.r.soluk),
                 ),
               ),
             if (_hata != null) ...[
               const SizedBox(height: 6),
               Text(_hata!,
-                  style: const TextStyle(fontSize: 11, color: mvKiremit)),
+                  style: TextStyle(fontSize: 11, color: context.r.kiremit)),
             ],
           ],
         ),

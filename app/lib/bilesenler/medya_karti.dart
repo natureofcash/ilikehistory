@@ -42,13 +42,13 @@ class MedyaKarti extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.photo_library_outlined, color: mvYosun, size: 18),
+              Icon(Icons.photo_library_outlined, color: context.r.yosun, size: 18),
               const SizedBox(width: 8),
               const Text('Fotoğraflar',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
               const Spacer(),
               Text('${foto.length}',
-                  style: const TextStyle(fontSize: 11, color: mvMetinSoluk)),
+                  style: TextStyle(fontSize: 11, color: context.r.soluk)),
             ],
           ),
           const SizedBox(height: 10),
@@ -76,10 +76,10 @@ class MedyaKarti extends StatelessWidget {
                           errorBuilder: (_, __, ___) => Container(
                             height: 92,
                             width: 168,
-                            color: mvKagit,
+                            color: context.r.kagit,
                             alignment: Alignment.center,
-                            child: const Icon(Icons.broken_image_outlined,
-                                color: mvMetinSoluk, size: 20),
+                            child: Icon(Icons.broken_image_outlined,
+                                color: context.r.soluk, size: 20),
                           ),
                         ),
                       ),
@@ -93,19 +93,19 @@ class MedyaKarti extends StatelessWidget {
                               m.kunye,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 9.5,
                                   height: 1.25,
-                                  color: mvMetinSoluk),
+                                  color: context.r.soluk),
                             ),
                             if (acilir)
-                              const Padding(
+                              Padding(
                                 padding: EdgeInsets.only(top: 1),
                                 child: Text('kaynağı aç ↗',
                                     style: TextStyle(
                                         fontSize: 9,
                                         height: 1.2,
-                                        color: mvYosun)),
+                                        color: context.r.yosun)),
                               ),
                           ],
                         ),

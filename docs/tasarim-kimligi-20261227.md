@@ -93,10 +93,40 @@ Ana ekran sırası — rehberin 7. bölümü:
 - Lisans ve fotoğrafçı künyesi her kartta görünür; künyeye dokununca Commons
   sayfası açılır.
 
-## 7. Bilinen eksik
+## 7. Gece modu
 
-- **Gece modu** yok: rehber varsayılanı açık tema, koyu temayı AR/kamera
-  ekranlarına bırakıyor. F ve AR bölümü başlayınca eklenecek.
+Açık tema varsayılan; koyu tema Profil → Görünüm anahtarıyla açılır ve
+`shared_preferences` içinde `tema_modu_v1` anahtarıyla saklanır. Web'de
+`?tema=koyu` adres parametresi kaydı ezer (ekran görüntüsü ve paylaşılan
+bağlantı için).
+
+Renkler sabit değil: `MvRenkler` bir `ThemeExtension`, bileşenler `context.r`
+ile okur. Tema değişince `MaterialApp` yeniden kurulur, ekranlar ayrı bir kod
+yolu açmadan döner.
+
+| Rol | Açık | Koyu | Koyu zeminde kontrast |
+|---|---|---|---|
+| Zemin (`kagit`) | `#F7F2E8` | `#142E29` | — |
+| Yüzey (`yuzey`) | `#FFFDF8` | `#20403A` | — |
+| Ana metin (`murekkep`) | `#2B3330` | `#F1EDE2` | 12,36:1 |
+| İkincil metin (`soluk`) | `#55635C` | `#B9B3A4` | 6,92:1 (yüzeyde 5,41:1) |
+| Başlık (`baslik`) | `#1B3A34` | `#F1EDE2` | 12,36:1 |
+| Vurgu (`kehribar`) | `#E3A23B` | `#E3A23B` | 6,54:1 |
+| Bağlantı (`yosun`) | `#2F6B5A` | `#7FBFA8` | 6,83:1 |
+| Uyarı (`kiremit`) | `#A5522F` | `#E08A63` | 5,50:1 |
+| Ayırıcı (`cizgi`) | `#E0D8C8` | `#2F4F48` | — |
+| Üst çubuk (`orman`) | `#1B3A34` | `#0E211D` | yazı `#F7F2E8` 11,06:1 |
+
+Kehribar dolgunun üstüne koyu temada `kehribarUstu = #1B3A34` gelir: 6,54:1.
+Üst çubuk iki temada da koyu orman olduğu için yazısı iki temada da açık
+kâğıt renginde sabitlendi.
+
+`test/tema_test.dart` bu oranları ölçer: koyu zeminde ana metin >7:1, ikincil
+metin yüzeyde de >4,5:1, yosun ve kiremit >4,5:1, kehribar üstü yazı >4,5:1.
+Palet sessizce bozulursa test düşer.
+
+## 8. Bilinen eksik
+
 - **Geçmiş–bugün kaydırıcısı** yok (E3 ⬜). Rehberin "imza özellik" dediği şey
   bu; ana ekranda 3. sıraya konduğunda yer hazır.
 - Ekran görüntüsünde öne çıkan fotoğraf bazı başsız tarayıcı turlarında

@@ -34,7 +34,7 @@ class HaritaEkrani extends StatelessWidget {
                     height: 36,
                     child: GestureDetector(
                       onTap: () => _bilgi(context, n),
-                      child: const Icon(Icons.place, color: mvKiremit, size: 34),
+                      child: Icon(Icons.place, color: context.r.kiremit, size: 34),
                     ),
                   ),
               ],
@@ -50,13 +50,13 @@ class HaritaEkrani extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Row(
                 children: [
-                  const Icon(Icons.place, color: mvYosun, size: 18),
+                  Icon(Icons.place, color: context.r.yosun, size: 18),
                   const SizedBox(width: 8),
                   Text('${noktalar.length} nokta · Ankara',
                       style: const TextStyle(fontSize: 12)),
                   const Spacer(),
-                  const Text('OpenStreetMap',
-                      style: TextStyle(fontSize: 10, color: mvMetinSoluk)),
+                  Text('OpenStreetMap',
+                      style: TextStyle(fontSize: 10, color: context.r.soluk)),
                 ],
               ),
             ),
@@ -69,7 +69,7 @@ class HaritaEkrani extends StatelessWidget {
   void _bilgi(BuildContext context, Nokta n) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: mvYuzey,
+      backgroundColor: context.r.yuzey,
       builder: (_) => Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -81,7 +81,7 @@ class HaritaEkrani extends StatelessWidget {
                     const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             Text([n.donem, n.kategori].whereType<String>().join(' · '),
-                style: const TextStyle(fontSize: 12, color: mvMetinSoluk)),
+                style: TextStyle(fontSize: 12, color: context.r.soluk)),
             const SizedBox(height: 12),
             Text(
               n.yayinaHazir

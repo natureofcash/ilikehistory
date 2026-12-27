@@ -64,14 +64,14 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
           children: [
             Row(
               children: [
-                const Icon(Icons.play_circle_outline, size: 18, color: mvYosun),
+                Icon(Icons.play_circle_outline, size: 18, color: context.r.yosun),
                 const SizedBox(width: 8),
                 const Text('Video',
                     style: TextStyle(
                         fontSize: 13, fontWeight: FontWeight.w700)),
                 const Spacer(),
-                const Text('gömülü · YouTube',
-                    style: TextStyle(fontSize: 10, color: mvMetinSoluk)),
+                Text('gömülü · YouTube',
+                    style: TextStyle(fontSize: 10, color: context.r.soluk)),
               ],
             ),
             const SizedBox(height: 10),
@@ -91,12 +91,12 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
                 height: 120,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: mvKagit,
+                  color: context.r.kagit,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text(
+                child: Text(
                   'Video künyesi eksik, oynatıcı açılmadı.',
-                  style: TextStyle(fontSize: 12, color: mvMetinSoluk),
+                  style: TextStyle(fontSize: 12, color: context.r.soluk),
                 ),
               ),
             const SizedBox(height: 10),
@@ -107,7 +107,7 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
               const SizedBox(height: 3),
               Text(r.kunye,
                   style:
-                      const TextStyle(fontSize: 11, color: mvMetinSoluk)),
+                      TextStyle(fontSize: 11, color: context.r.soluk)),
             ],
             const SizedBox(height: 6),
             Align(

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'ekranlar/ana_ekran.dart';
 import 'tema.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await mvTemaModuYukle();
   runApp(const ILikeHistoryApp());
 }
 
@@ -12,11 +14,18 @@ class ILikeHistoryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'I Like History',
-      debugShowCheckedModeBanner: false,
-      theme: mvTema(),
-      home: const AnaEkran(),
+    // Tema modu değişince MaterialApp yeniden kurulur; ekranlar
+    // `context.r` okuduğu için renkler kendiliğinden döner.
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: mvTemaModu,
+      builder: (context, mod, _) => MaterialApp(
+        title: 'I Like History',
+        debugShowCheckedModeBanner: false,
+        theme: mvTema(),
+        darkTheme: mvTema(koyu: true),
+        themeMode: mod,
+        home: const AnaEkran(),
+      ),
     );
   }
 }

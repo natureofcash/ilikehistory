@@ -31,19 +31,19 @@ class NoktaDetay extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: mvKehribar,
+                          color: context.r.kehribar,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(nokta.donem ?? 'Dönem belirtilmemiş',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 11,
-                                color: mvMurekkep,
+                                color: context.r.murekkep,
                                 fontWeight: FontWeight.w600)),
                       ),
                       const Spacer(),
                       Text(nokta.kategori,
-                          style: const TextStyle(
-                              fontSize: 11, color: mvMetinSoluk)),
+                          style: TextStyle(
+                              fontSize: 11, color: context.r.soluk)),
                     ],
                   ),
                   const SizedBox(height: 14),
@@ -114,9 +114,9 @@ class _KaynakKart extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(Icons.menu_book_outlined, color: mvYosun, size: 18),
+              Icon(Icons.menu_book_outlined, color: context.r.yosun, size: 18),
               SizedBox(width: 8),
               Text('Kaynak künyesi',
                   style: TextStyle(
@@ -135,15 +135,15 @@ class _KaynakKart extends StatelessWidget {
                         .whereType<String>()
                         .where((e) => e.isNotEmpty)
                         .join(' · '),
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: mvYosun),
+                        color: context.r.yosun),
                   ),
                   const SizedBox(height: 2),
                   Text(k.baslik,
-                      style: const TextStyle(
-                          fontSize: 12, height: 1.35, color: mvMetin)),
+                      style: TextStyle(
+                          fontSize: 12, height: 1.35, color: context.r.murekkep)),
                 ],
               ),
             ),
@@ -162,19 +162,19 @@ class _OnayBekliyor extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: mvKagit,
+        color: context.r.kagit,
         borderRadius: BorderRadius.circular(10),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.fact_check_outlined, color: mvYosun, size: 18),
+          Icon(Icons.fact_check_outlined, color: context.r.yosun, size: 18),
           SizedBox(width: 9),
           Expanded(
             child: Text(
               'Metin editör onayı bekliyor. Kaynak künyesi aşağıda; onay '
               'verilmeden yayına alınmaz.',
-              style: TextStyle(fontSize: 11.5, color: mvMetinSoluk),
+              style: TextStyle(fontSize: 11.5, color: context.r.soluk),
             ),
           ),
         ],
@@ -194,10 +194,10 @@ class _Dogrulanmadi extends StatelessWidget {
         color: const Color(0xFFF3E4DC),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.verified_outlined, color: mvKiremit, size: 20),
+          Icon(Icons.verified_outlined, color: context.r.kiremit, size: 20),
           SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -207,12 +207,12 @@ class _Dogrulanmadi extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: mvKiremit)),
+                        color: context.r.kiremit)),
                 SizedBox(height: 4),
                 Text(
                   'Bu noktanın anlatımı henüz iki bağımsız kaynakla '
                   'doğrulanmadı. Doğrulanmadan tarihî metin yayımlanmaz.',
-                  style: TextStyle(fontSize: 12, color: mvMetin),
+                  style: TextStyle(fontSize: 12, color: context.r.murekkep),
                 ),
               ],
             ),
