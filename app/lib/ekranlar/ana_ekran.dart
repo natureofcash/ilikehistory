@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../modeller/nokta.dart';
 import '../servisler/bildirim.dart';
+import '../servisler/kategori.dart';
 import '../servisler/konum_izleyici.dart';
 import '../servisler/nokta_deposu.dart';
 import '../tema.dart';
@@ -114,6 +115,9 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
   static const _kademeler = <double>[0.5, 1, 5, 25, 100];
   int _kademe = 1; // 1 km
 
+  /// Seçili kategori; null ise süzgeç yok.
+  String? _kategori;
+
   late final KonumIzleyici _izleyici = KonumIzleyici(
     depo: widget.depo,
     bildirim: BildirimServisi(),
@@ -156,44 +160,127 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
   @override
   Widget build(BuildContext context) {
     final yaricapKm = _kademeler[_kademe];
-    final liste = widget.depo.yaricapIcinde(
+    final yaricapListe = widget.depo.yaricapIcinde(
       _varsayilanEnlem,
       _varsayilanBoylam,
       yaricapKm * 1000,
       limit: 200,
     );
+    final kategoriler = _kategoriler(yaricapListe);
+    // Yarıçap değişince seçili kategori listeden düşebilir; o zaman süzgeç kalkar.
+    final secili = gecerliKategori(kategoriler, _kategori);
+    final mesafeli = <({Nokta nokta, double mesafe})>[
+      for (final s in yaricapListe)
+        if (secili == null || s.nokta.kategori == secili) s,
+    ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         _konumKarti(),
         const SizedBox(height: 12),
-        _mesafeKarti(yaricapKm, liste.length),
+        _mesafeKarti(yaricapKm, yaricapListe.length),
+        if (kategoriler.length > 1) ...[
+          const SizedBox(height: 12),
+          _kategoriKarti(kategoriler, secili, yaricapListe.length),
+        ],
         const SizedBox(height: 16),
         Row(
           children: [
             const Text('Yakındaki noktalar',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             const Spacer(),
-            Text('${liste.length} nokta',
+            Text(
+                secili == null
+                    ? '${mesafeli.length} nokta'
+                    : '${mesafeli.length} / ${yaricapListe.length} nokta',
                 style: const TextStyle(fontSize: 12, color: mvMetinSoluk)),
           ],
         ),
         const SizedBox(height: 8),
-        if (liste.isEmpty)
-          const MvKart(
+        if (mesafeli.isEmpty)
+          MvKart(
             child: Padding(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               child: Text(
-                'Bu yarıçapta nokta yok. Mesafeyi artırmayı dene.',
-                style: TextStyle(fontSize: 12, color: mvMetinSoluk),
+                secili == null
+                    ? 'Bu yarıçapta nokta yok. Mesafeyi artırmayı dene.'
+                    : 'Bu kategoride nokta yok. Süzgeci kaldırmayı dene.',
+                style: const TextStyle(fontSize: 12, color: mvMetinSoluk),
               ),
             ),
           ),
-        for (final s in liste) ...[
+        for (final s in mesafeli) ...[
           _NoktaKarti(nokta: s.nokta, mesafe: s.mesafe),
           const SizedBox(height: 10),
         ],
       ],
+    );
+  }
+
+  /// Yarıçap içindeki kategoriler, çoktan aza sıralı.
+  List<String> _kategoriler(List<({Nokta nokta, double mesafe})> liste) =>
+      kategoriler(liste.map((s) => s.nokta).toList(growable: false));
+
+  Widget _kategoriKarti(List<String> kategoriler, String? secili, int toplam) {
+    return MvKart(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.filter_alt_outlined,
+                    size: 18, color: mvAltin),
+                const SizedBox(width: 8),
+                const Text('Kategori',
+                    style: TextStyle(fontWeight: FontWeight.w600)),
+                const Spacer(),
+                if (secili != null)
+                  TextButton(
+                    onPressed: () => setState(() => _kategori = null),
+                    style: TextButton.styleFrom(
+                      foregroundColor: mvAltin,
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(0, 28),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: const Text('Temizle',
+                        style: TextStyle(fontSize: 12)),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final k in kategoriler)
+                  ChoiceChip(
+                    label: Text(k, style: const TextStyle(fontSize: 12)),
+                    selected: k == secili,
+                    onSelected: (sec) =>
+                        setState(() => _kategori = sec ? k : null),
+                    selectedColor: mvAltin.withOpacity(0.22),
+                    backgroundColor: mvLacivertAcik,
+                    side: BorderSide(
+                        color: k == secili ? mvAltin : Colors.white24),
+                    labelStyle: TextStyle(
+                      color: k == secili ? mvAltin : null,
+                      fontWeight:
+                          k == secili ? FontWeight.w700 : FontWeight.w400,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Yalnız bu yarıçaptaki $toplam noktanın kategorileri listelenir.',
+              style: const TextStyle(fontSize: 11, color: mvMetinSoluk),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -211,9 +298,12 @@ class _YakinimdaSekmesiState extends State<_YakinimdaSekmesi> {
               children: [
                 const Icon(Icons.straighten, size: 18, color: mvAltin),
                 const SizedBox(width: 8),
-                const Text('Listeleme yarıçapı',
-                    style: TextStyle(fontWeight: FontWeight.w600)),
-                const Spacer(),
+                const Expanded(
+                  child: Text('Listeleme yarıçapı',
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontWeight: FontWeight.w600)),
+                ),
+                const SizedBox(width: 8),
                 Text(etiket,
                     style: const TextStyle(
                         fontSize: 13,
