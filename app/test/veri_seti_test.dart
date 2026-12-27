@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 7', () async {
+  test('veri seti 150 nokta ve surum 8', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 7);
+    expect(veri['surum'], 8);
     expect(noktalar.length, 150);
   });
 
@@ -125,6 +125,20 @@ void main() {
       for (final k in n.kaynaklar) {
         expect(k.kurum.isNotEmpty, isTrue, reason: n.ad);
         expect(k.baslik.isNotEmpty, isTrue, reason: n.ad);
+      }
+    }
+  });
+
+  test('medya künyesi 75 noktada ve 106 satır', () {
+    final medyali = noktalar.where((n) => n.medya.isNotEmpty).toList();
+    expect(medyali.length, 75);
+    final satir = noktalar.fold<int>(0, (t, n) => t + n.medya.length);
+    expect(satir, 106);
+    for (final n in medyali) {
+      for (final m in n.medya) {
+        expect(m.fotograf, isTrue, reason: n.ad);
+        expect(m.lisans.isNotEmpty, isTrue, reason: n.ad);
+        expect(m.lisansUrl, isNotNull, reason: n.ad);
       }
     }
   });
