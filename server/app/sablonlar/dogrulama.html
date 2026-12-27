@@ -44,15 +44,19 @@
           {% if m.red_gerekcesi %}<div style="font-size:11px;color:#8f2f28">{{ m.red_gerekcesi }}</div>{% endif %}
         </td>
         <td>
-          <form method="post" action="/yonetim/dogrulama/medya/{{ m.id }}" style="display:flex;gap:5px;flex-wrap:wrap">
+          <form method="post" action="/yonetim/dogrulama/medya/{{ m.id }}" style="display:flex;flex-direction:column;gap:4px">
             <input type="hidden" name="donus" value="{{ donus }}">
-            <input type="text" name="dogrulayan" value="{{ varsayilan_dogrulayan }}" placeholder="doğrulayan" style="min-width:0;width:88px;padding:5px 7px;font-size:12px">
-            <input type="text" name="gerekce" placeholder="ret gerekçesi" style="min-width:0;width:110px;padding:5px 7px;font-size:12px">
+            <div style="display:flex;gap:4px">
+              <input type="text" name="dogrulayan" value="{{ varsayilan_dogrulayan }}" placeholder="doğrulayan" style="min-width:0;width:78px;padding:5px 7px;font-size:12px">
+              <input type="text" name="gerekce" placeholder="ret gerekçesi" style="min-width:0;width:100px;padding:5px 7px;font-size:12px">
+            </div>
+            <div style="display:flex;gap:4px">
             <button type="submit" name="durum" value="onaylandi" style="padding:5px 9px;font-size:12px">Onayla</button>
             <button type="submit" name="durum" value="reddedildi" class="ikincil" style="padding:5px 9px;font-size:12px">Reddet</button>
             {% if m.dogrulama != 'bekliyor' %}
             <button type="submit" name="durum" value="bekliyor" class="ikincil" style="padding:5px 9px;font-size:12px">Geri al</button>
             {% endif %}
+            </div>
           </form>
         </td>
       </tr>
@@ -92,15 +96,19 @@
           {% if k.red_gerekcesi %}<div style="font-size:11px;color:#8f2f28">{{ k.red_gerekcesi }}</div>{% endif %}
         </td>
         <td>
-          <form method="post" action="/yonetim/dogrulama/kaynak/{{ k.id }}" style="display:flex;gap:5px;flex-wrap:wrap">
+          <form method="post" action="/yonetim/dogrulama/kaynak/{{ k.id }}" style="display:flex;flex-direction:column;gap:4px">
             <input type="hidden" name="donus" value="{{ donus }}">
-            <input type="text" name="dogrulayan" value="{{ varsayilan_dogrulayan }}" placeholder="doğrulayan" style="min-width:0;width:88px;padding:5px 7px;font-size:12px">
-            <input type="text" name="gerekce" placeholder="ret gerekçesi" style="min-width:0;width:110px;padding:5px 7px;font-size:12px">
+            <div style="display:flex;gap:4px">
+              <input type="text" name="dogrulayan" value="{{ varsayilan_dogrulayan }}" placeholder="doğrulayan" style="min-width:0;width:78px;padding:5px 7px;font-size:12px">
+              <input type="text" name="gerekce" placeholder="ret gerekçesi" style="min-width:0;width:100px;padding:5px 7px;font-size:12px">
+            </div>
+            <div style="display:flex;gap:4px">
             <button type="submit" name="durum" value="onaylandi" style="padding:5px 9px;font-size:12px">Onayla</button>
             <button type="submit" name="durum" value="reddedildi" class="ikincil" style="padding:5px 9px;font-size:12px">Reddet</button>
             {% if k.dogrulama != 'bekliyor' %}
             <button type="submit" name="durum" value="bekliyor" class="ikincil" style="padding:5px 9px;font-size:12px">Geri al</button>
             {% endif %}
+            </div>
           </form>
         </td>
       </tr>

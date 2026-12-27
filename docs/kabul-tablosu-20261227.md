@@ -8,9 +8,9 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **14 ✅ · 5 🟡 · 25 ⬜ · 0 ⛔**
+Özet: **15 ✅ · 5 🟡 · 24 ⬜ · 0 ⛔**
 
-Testler: `flutter test` **35/35** · `pytest` **39/39** · release APK üretildi (49,5 MB).
+Testler: `flutter test` **35/35** · `pytest` **49/49** · release APK üretildi (49,5 MB).
 
 ---
 
@@ -37,12 +37,12 @@ Testler: `flutter test` **35/35** · `pytest` **39/39** · release APK üretildi
 | B7 | Ortak API oluştur | ✅ | 10 JSON ucu + 3 HTML, port 8099; `pytest` 39/39 |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 içerik, `INSERT 0 150` ×2 |
 
-## C. Yönetim paneli — 1 ✅ · 2 🟡 · 3 ⬜
+## C. Yönetim paneli — 2 ✅ · 2 🟡 · 2 ⬜
 
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
 | C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` + `/yonetim/nokta/{slug}`; tarayıcıda doğrulandı |
-| C2 | Kaynak doğrulama ekranı | ⬜ | 106 medya ve 35 künye panelden denetlenemiyor — **sıradaki iş** |
+| C2 | Kaynak doğrulama ekranı | ✅ | `/yonetim/dogrulama` — 106 medya + 35 künye, durum süzgeci, arama, onayla/reddet/geri al; tarayıcıda doğrulandı, `pytest` 49/49 |
 | C3 | Tarihî kişi yönetimi | ⬜ | Tablolar ve uçlar var, CRUD formu yok, `kisi` tablosu 0 satır |
 | C4 | Fotoğraf ve medya yükleme | 🟡 | Künye toplama var (`db/medya_topla.py`, `db/medya_ara.py`); dosya yükleme ekranı yok |
 | C5 | Sesli anlatım yönetimi | ⬜ | Ses dosyası üretilmedi, yönetim ekranı yok |

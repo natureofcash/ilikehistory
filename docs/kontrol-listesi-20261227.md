@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
 Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
-Durum: **14 tamam · 5 kısmen · 25 bekliyor** (44 madde)
+Durum: **15 tamam · 5 kısmen · 24 bekliyor** (44 madde)
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -31,12 +31,12 @@ cihazda denenmediyse işaretlenmez.
 | B7 | Ortak API oluştur | ✅ | `server/` FastAPI, **10 JSON ucu** + 3 HTML; port 8099; `pytest` **39/39** — commit `212e13d` + B3/B4/B5 uçları |
 | B8 | JSON verilerini kontrollü taşı | ✅ | `db/tohum.sql` 150 nokta + 150 icerik; psql `INSERT 0 150` ×2 — commit `5554a13` |
 
-## C. Yönetim paneli — 1 tam · 2 kısmen / 6
+## C. Yönetim paneli — 2 tam · 2 kısmen / 6
 
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
 | C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` liste + `/yonetim/nokta/{slug}` form; yayında doğrulayan zorunlu, tarayıcıda doğrulandı |
-| C2 | Kaynak doğrulama ekranı | ⬜ |
+| C2 | Kaynak doğrulama ekranı | ✅ | `/yonetim/dogrulama` iki bölüm, sayaçlar, onayla/reddet/geri al; tarayıcıda ölçüldü, `pytest` 49/49 |
 | C3 | Tarihî kişi yönetimi | ⬜ |
 | C4 | Fotoğraf ve medya yükleme | 🟡 | Künye toplama var (`db/medya_topla.py`, `db/medya_ara.py`), yükleme ekranı yok |
 | C5 | Sesli anlatım yönetimi | ⬜ |
