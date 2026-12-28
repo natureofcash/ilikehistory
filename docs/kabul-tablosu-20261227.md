@@ -8,7 +8,7 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **24 ✅ · 3 🟡 · 17 ⬜ · 0 ⛔** (44 madde)
+Özet: **25 ✅ · 3 🟡 · 16 ⬜ · 0 ⛔** (44 madde)
 
 Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi (49,5 MB).
 
@@ -60,7 +60,7 @@ Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi
 | D5 | Rota sistemi | ⬜ | Yok |
 | D6 | Çoklu dil | ⬜ | Yalnız Türkçe |
 
-## E. Geçmiş ve bugün — 3 ✅ · 1 🟡 · 2 ⬜
+## E. Geçmiş ve bugün — 4 ✅ · 1 🟡 · 1 ⬜
 
 | # | Madde | Durum | Eksik |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi
 | E2 | Kamera açısı ve koordinat eşleştirme | 🟡 | `medya` tablosunda `cekim_konum`, `kamera_yonu` alanları var; 4 arşiv satırında da boş. Çekim noktası bilinmediği için koordinat yazılmadı |
 | E3 | Eski-yeni fotoğraf karşılaştırma | ✅ | `app/lib/bilesenler/karsilastirma_karti.dart`: sürüklenebilir perde (ClipRect + Slider), yıl çipleri, iki künye; `nokta_detay.dart`'a bağlı; `test/karsilastirma_test.dart` 9 test; `e3-08-karsilastirma.png` |
 | E4 | Paylaşım şablonları | ✅ | `app/lib/bilesenler/paylasim_karti.dart`: 1080×1080 kart — marka şeridi, fotoğraf, arşiv etiketi, yer adı, ilçe · kategori · yıl, kaynak künyesi. `paylasim_sayfasi.dart` alt sayfası + `nokta_detay.dart` üst çubuk düğmesi; `paylasim_platform_web.dart` Web Share API, yoksa PNG indirme; `test/paylasim_test.dart` 6 test; `e4-02-paylasim.png` |
-| E5 | Dikey kısa video oluşturma | ⬜ | Yok |
+| E5 | Dikey kısa video oluşturma | ✅ | `db/video_uret.py`: 1080×1920, bugün → arşiv → bugün akışı, 0,4 sn çapraz geçiş, marka şeridi + yer adı + yıl etiketi, ses varsa alttan çalar. `ankara-kalesi.mp4` 49 sn / 3.710 kB, `ankara-palas.mp4` 35 sn / 1.859 kB; `ffprobe` h264 1080×1920 + aac doğruladı. Çıktı `server/yuklemeler/video/` (depoya girmez) |
 | E6 | Sosyal medya paylaşımı | ⬜ | Yok |
 
 ## F. AR ve yön rehberi — 0 ✅ · 0 🟡 · 6 ⬜
