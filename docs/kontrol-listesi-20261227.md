@@ -36,7 +36,7 @@ cihazda denenmediyse işaretlenmez.
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
 | C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` liste + `/yonetim/nokta/{slug}` form; yayında doğrulayan zorunlu, tarayıcıda doğrulandı |
-| C2 | Kaynak doğrulama ekranı | ✅ | `/yonetim/dogrulama` iki bölüm, sayaçlar, onayla/reddet/geri al; tarayıcıda ölçüldü, `pytest` 49/49 |
+| C2 | Kaynak doğrulama ekranı | ✅ | `/yonetim/dogrulama` iki bölüm, sayaçlar, onayla/reddet/geri al; kuyruk boş (medya 140/140, kaynak 49/49 onaylı), `pytest` 98/98 |
 | C3 | Tarihî kişi yönetimi | ✅ | Liste + yeni + düzenle, nokta bağla/kaldır, slug üretimi; `pytest` 63/63 |
 | C4 | Fotoğraf ve medya yükleme | ✅ | `/yonetim/medya` dosya + uzak adres, uzantı/boyut/lisans doğrulaması, silme; `pytest` 75/75 |
 | C5 | Sesli anlatım yönetimi | ✅ | `/yonetim/ses` altı süzgeç, arama, süre yazma, ses durumu; `pytest` 92/92. Ses dosyası henüz yok |

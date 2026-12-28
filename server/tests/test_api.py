@@ -655,10 +655,18 @@ def test_medya_onay_dogrulayansiz_reddedilir(istemci, bekleyen_medya):
 
 
 def test_kaynak_onayla_ve_geri_al(istemci):
-    """Kaynak künyesi de aynı yoldan onaylanır ve geri alınır."""
+    """Kaynak künyesi de aynı yoldan onaylanır ve geri alınır.
+
+    Test, seçtiği satırın **önceki** durumunu saklar ve sonunda geri koyar;
+    böylece gerçek veri `bekliyor` durumuna düşürülmez.
+    """
     from app.veritabani import sorgula_tek
 
     kaynak_id = _ilk_kaynak()
+    onceki = sorgula_tek(
+        "SELECT dogrulama, dogrulayan FROM kaynak WHERE id = %(id)s::uuid",
+        {"id": kaynak_id},
+    )
     yanit = istemci.post(
         f"/yonetim/dogrulama/kaynak/{kaynak_id}",
         data={"durum": "onaylandi", "dogrulayan": "test", "donus": "/yonetim/dogrulama"},
@@ -682,6 +690,23 @@ def test_kaynak_onayla_ve_geri_al(istemci):
         {"id": kaynak_id},
     )
     assert (satir["dogrulama"], satir["dogrulayan"]) == ("bekliyor", None)
+
+    # Gerçek veriyi testin bulduğu hâle döndür.
+    if onceki["dogrulama"] == "onaylandi":
+        istemci.post(
+            f"/yonetim/dogrulama/kaynak/{kaynak_id}",
+            data={
+                "durum": "onaylandi",
+                "dogrulayan": onceki["dogrulayan"] or "kivanc",
+                "donus": "/yonetim/dogrulama",
+            },
+            follow_redirects=False,
+        )
+        son = sorgula_tek(
+            "SELECT dogrulama FROM kaynak WHERE id = %(id)s::uuid",
+            {"id": kaynak_id},
+        )
+        assert son["dogrulama"] == "onaylandi"
 
 
 def test_dogrulama_gecersiz_durum(istemci, bekleyen_medya):

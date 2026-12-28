@@ -42,7 +42,7 @@ Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
 | C1 | Tarihî nokta yönetimi | ✅ | `/yonetim` + `/yonetim/nokta/{slug}`; tarayıcıda doğrulandı |
-| C2 | Kaynak doğrulama ekranı | ✅ | `/yonetim/dogrulama` — 106 medya + 35 künye, durum süzgeci, arama, onayla/reddet/geri al; tarayıcıda doğrulandı, `pytest` 49/49 |
+| C2 | Kaynak doğrulama ekranı | ✅ | `/yonetim/dogrulama` — 140 medya + 49 künye, durum süzgeci, arama, onayla/reddet/geri al; kuyruk boş (`medya 140/140`, `kaynak 49/49` onaylı), `pytest` 98/98 |
 | C3 | Tarihî kişi yönetimi | ✅ | `/yonetim/kisiler`, `/yonetim/kisi/yeni`, `/yonetim/kisi/{slug}`; nokta bağlama ve kaldırma; `pytest` 63/63 |
 | C4 | Fotoğraf ve medya yükleme | ✅ | `/yonetim/medya` — dosya veya uzak adres, tür-uzantı eşleşmesi, 25 MB sınır, lisans kapalı kümesi, `/medya-dosya/{ad}` servisi, silme; 16 yol canlıda sınandı, `pytest` 75/75 |
 | C5 | Sesli anlatım yönetimi | ✅ | `/yonetim/ses` — altı süzgeç, arama, sayfalama, metin uzunluğu, süre yazma (dk:sn), ses doğrulama durumu; tarayıcıda ölçüldü, `pytest` 98/98. 30 noktanın sesi üretildi, süreler ölçülüp yazıldı (`sesli 30 / sessiz 120 / onaylandi 30`) |
