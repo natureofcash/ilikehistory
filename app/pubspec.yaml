@@ -26,6 +26,9 @@ dependencies:
   http: ^1.7.0
   # Paylaşım sayfası (E4): Canvas → PNG + Web Share API
   web: ^1.1.0
+  flutter_compass: ^0.8.1
+  camera: ^0.12.2
+  model_viewer_plus: ^1.10.0
 
 dev_dependencies:
   flutter_test:
@@ -36,6 +39,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/noktalar.json
+    - assets/models/
   fonts:
     # Alternatif 2 tipografisi — lisansları OFL, Türkçe harf kapsamı doğrulandı.
     - family: Lora

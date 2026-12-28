@@ -456,8 +456,11 @@ def test_nokta_detay_medya(istemci):
             "cc0", "cc_by", "cc_by_sa", "cc_by_nc", "cc_by_nd",
             "kamu_mali", "kurum_izni", "telifli", "bilinmiyor",
         )
-        assert m["dosya_yolu"].startswith("http") or m["dosya_yolu"].startswith(
-            "/medya-dosya/"
+        assert (
+            m["dosya_yolu"].startswith("http")
+            or m["dosya_yolu"].startswith("/medya-dosya/")
+            # 3B model varlık paketinden gelir (F5), sunucudan servis edilmez.
+            or (m["tur"] == "ar_model" and m["dosya_yolu"].startswith("assets/models/"))
         )
         assert m["lisans_metni"]
 

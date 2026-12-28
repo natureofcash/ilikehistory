@@ -8,6 +8,7 @@ import '../servisler/konum_izleyici.dart';
 import '../servisler/nokta_deposu.dart';
 import '../tema.dart';
 import 'harita_ekrani.dart';
+import 'ar_ekrani.dart';
 import 'nokta_detay.dart';
 
 /// Uygulamanın ana kabuğu — Alternatif 2 düzeni:
@@ -26,6 +27,9 @@ class _AnaEkranState extends State<AnaEkran> {
   bool _yukleniyor = true;
   String? _hata;
 
+  /// `?yon=45` — ekran görüntüsü için pusulayı sabitler; yoksa sensör.
+  double? _sabitYon;
+
   @override
   void initState() {
     super.initState();
@@ -35,13 +39,19 @@ class _AnaEkranState extends State<AnaEkran> {
     final istenen = Uri.base.queryParameters['sekme'];
     final i = istenen == null ? -1 : sira.indexOf(istenen);
     if (i >= 0) _sekme = i;
+    final hamYon = Uri.base.queryParameters['yon'];
+    if (hamYon != null) {
+      final d = double.tryParse(hamYon);
+      if (d != null) _sabitYon = (d + 360) % 360;
+    }
     _baslat();
   }
 
   /// `?nokta=<slug>` verilmişse yükleme bitince o noktanın detayını açar.
   /// Ekran görüntüsü ve paylaşılan bağlantı için; bilinmeyen slug yok sayılır.
   /// `&paylas=1` eklenirse paylaşım sayfası da açılır.
-  void _noktaAc(String slug, {bool paylas = false}) {
+  /// `&ar=1` eklenirse kamera üstü tarihî görsel ekranı açılır.
+  void _noktaAc(String slug, {bool paylas = false, bool ar = false}) {
     // Sunucudan gelen veride `id` uuid, `slug` okunabilir kimlik; gömülü
     // JSON'da `id` alanı slug'ı taşır. İkisi de eşleşmeli.
     final eslesen =
@@ -55,6 +65,9 @@ class _AnaEkranState extends State<AnaEkran> {
       if (paylas) {
         PaylasimSayfasi.ac(context, eslesen.first);
       }
+      if (ar) {
+        ArEkrani.ac(context, eslesen.first);
+      }
     });
   }
 
@@ -65,7 +78,11 @@ class _AnaEkranState extends State<AnaEkran> {
       setState(() => _yukleniyor = false);
       final nokta = Uri.base.queryParameters['nokta'];
       if (nokta != null && nokta.isNotEmpty) {
-        _noktaAc(nokta, paylas: Uri.base.queryParameters['paylas'] == '1');
+        _noktaAc(
+          nokta,
+          paylas: Uri.base.queryParameters['paylas'] == '1',
+          ar: Uri.base.queryParameters['ar'] == '1',
+        );
       }
     } catch (e) {
       if (!mounted) return;
@@ -137,7 +154,7 @@ class _AnaEkranState extends State<AnaEkran> {
     }
     switch (_sekme) {
       case 1:
-        return HaritaEkrani(noktalar: _depo.noktalar);
+        return HaritaEkrani(noktalar: _depo.noktalar, sabitYon: _sabitYon);
       case 2:
         return _HikayelerSekmesi(depo: _depo);
       case 3:

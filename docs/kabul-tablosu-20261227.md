@@ -8,7 +8,7 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **27 ✅ · 3 🟡 · 14 ⬜ · 0 ⛔** (45 madde)
+Özet: **33 ✅ · 3 🟡 · 8 ⬜ · 0 ⛔** (45 madde)
 
 Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi (49,5 MB).
 
@@ -72,16 +72,16 @@ Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi
 | E6 | Sosyal medya paylaşımı | ✅ | `server/app/sosyal.py` + `GET /noktalar/{slug}/sosyal`: başlık, gövde metni, lisans künyesi, **9 kanal** (x, whatsapp, telegram, facebook, instagram, tiktok, linkedin, reddit, eposta), `utm_source` kanal etiketi. Instagram ve TikTok metin+bağlantı adresi sunmadığı için `ELLE_KANALLAR`: metin panoya kopyalanır, uygulama açılır. `app/lib/servisler/sosyal.dart` aynı kuralı yazar; `paylasim_sayfasi.dart` kanal düğmeleri `launchUrl` ile açar. `test_sosyal.py` 12 + `sosyal_test.dart` 11 test; `e6-02-kanallar.png` |
 | E7 | Paylaşım önizleme sayfası | ✅ | `GET /paylas/{slug}` + `paylas.html`: Open Graph ve Twitter Card etiketleri, arşiv rozeti, künye, kanal düğmeleri, 9:16 video oynatıcısı. `GET /medya-video/{ad}` videoyu servis eder (yol kaçışı 404). `e7-02-paylas.png` |
 
-## F. AR ve yön rehberi — 0 ✅ · 0 🟡 · 6 ⬜
+## F. AR ve yön rehberi — 6 ✅ · 0 🟡 · 0 ⬜
 
 | # | Madde | Durum | Eksik |
 |---|---|---|---|
-| F1 | Pusula ve yön testi | ⬜ | `flutter_compass` eklenmedi |
-| F2 | Saat yönüyle rehberlik | ⬜ | Yok |
-| F3 | Kamera üstü tarihî görsel | ⬜ | Yok — ilk AR hedefi bu |
-| F4 | ARCore / ARKit değerlendirmesi | ⬜ | Değerlendirme yapılmadı |
-| F5 | 3D model altyapısı | ⬜ | `medya.tur='ar_model'` var, model yok |
-| F6 | İlk tarihî mekân canlandırmaları | ⬜ | Yok |
+| F1 | Pusula ve yön testi | ✅ | `app/lib/servisler/yon.dart` (`kuzeyAcisi`, `yonFarki`, `saatYonu`, `gercekYon`) + `app/lib/bilesenler/pusula_karti.dart` (`flutter_compass ^0.8.1`, 12 çentikli kadran, kehribar iğne). Sensör yoksa kart bunu yazar, uydurma açı göstermez. `test/yon_test.dart` 19 test; `f1-01-pusula.png` |
+| F2 | Saat yönüyle rehberlik | ✅ | `baktiginYonde()`: görüş açısı 60° (±30°), menzil 3 km, tam önündeki nokta en üstte; satırda saat yönü rozeti + mesafe. Harita sekmesinde üstte; `?yon=40` ile sabitlenebilir |
+| F3 | Kamera üstü tarihî görsel | ✅ | `app/lib/ekranlar/ar_ekrani.dart` (`camera ^0.12.2`): canlı kamera + arşiv fotoğrafı `Opacity` katmanı, %0–100 kaydırıcı, künye satırı. Kamera yoksa arşiv tek başına. Üst şerit "birebir hizalama değildir" yazar (plan satır 187). `?ar=1` derin bağlantısı; `f3-02-ar.png` |
+| F4 | ARCore / ARKit değerlendirmesi | ✅ | `docs/ar-degerlendirme-20261227.md`: ARCore API 24+ (bizde `minSdk 24`), ARKit A9+; `ar_flutter_plugin` bakımda değil → platform kanalı kararı; AR düğmesi `checkAvailability()` kapısına bağlı |
+| F5 | 3D model altyapısı | ✅ | `db/model_uret.py` GLB üretir (harici araç yok, glTF 2.0 baytları elle); `app/lib/bilesenler/model_karti.dart` (`model_viewer_plus ^1.10.0`); `medya.tur='ar_model'` 4 satır (`cc0`, `onaylandi`); JSON `surum 26`, medya 163 satır. 4 GLB yapısal olarak doğrulandı |
+| F6 | İlk tarihî mekân canlandırmaları | ✅ | 4 model: Ankara Kalesi (3 kütle, 36 üçgen), Ankara Palas, Hamamönü evi, Roma Hamamı (4 kütle, 48 üçgen). `modeller.html` galerisi + `f6-03-modeller.png` |
 
 ## G. AI ve yayın — 0 ✅ · 1 🟡 · 5 ⬜
 

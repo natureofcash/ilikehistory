@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../bilesenler/karsilastirma_karti.dart';
 import '../bilesenler/medya_karti.dart';
+import '../bilesenler/model_karti.dart';
 import '../bilesenler/paylasim_sayfasi.dart';
 import '../bilesenler/ses_karti.dart';
 import '../bilesenler/youtube_karti.dart';
 import '../modeller/nokta.dart';
 import '../tema.dart';
+import 'ar_ekrani.dart';
 
 /// Nokta detay ekranı. İçerik doğrulanmadıysa bunu açıkça yazar; uydurma
 /// tarihî metin göstermez.
@@ -20,6 +22,11 @@ class NoktaDetay extends StatelessWidget {
       appBar: AppBar(
         title: Text(nokta.ad, maxLines: 1),
         actions: [
+          IconButton(
+            tooltip: 'Kamera üstü tarihî görsel',
+            onPressed: () => ArEkrani.ac(context, nokta),
+            icon: const Icon(Icons.view_in_ar_outlined),
+          ),
           IconButton(
             tooltip: 'Paylaşım kartı',
             onPressed: () => PaylasimSayfasi.ac(context, nokta),
@@ -112,6 +119,8 @@ class NoktaDetay extends StatelessWidget {
           ],
           const SizedBox(height: 12),
           SesKarti(nokta: nokta),
+          const SizedBox(height: 14),
+          ModelKarti(nokta: nokta),
         ],
       ),
     );

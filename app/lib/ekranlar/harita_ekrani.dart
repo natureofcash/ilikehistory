@@ -4,11 +4,16 @@ import 'package:latlong2/latlong.dart';
 
 import '../modeller/nokta.dart';
 import '../tema.dart';
+import '../bilesenler/pusula_karti.dart';
+import 'nokta_detay.dart';
 
 /// OpenStreetMap tabanlı harita. API anahtarı gerektirmez.
 class HaritaEkrani extends StatelessWidget {
-  const HaritaEkrani({super.key, required this.noktalar});
+  const HaritaEkrani({super.key, required this.noktalar, this.sabitYon});
   final List<Nokta> noktalar;
+
+  /// Ekran görüntüsü ve test için sabit pusula yönü; null ise sensör dinlenir.
+  final double? sabitYon;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +45,22 @@ class HaritaEkrani extends StatelessWidget {
               ],
             ),
           ],
+        ),
+        Positioned(
+          left: 12,
+          right: 12,
+          top: 12,
+          child: PusulaKarti(
+            noktalar: noktalar,
+            enlem: merkez.latitude,
+            boylam: merkez.longitude,
+            menzilM: 3000,
+            baslik: 'Baktığın yöndeki noktalar',
+            sabitYon: sabitYon,
+            onNokta: (n) => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => NoktaDetay(nokta: n)),
+            ),
+          ),
         ),
         Positioned(
           left: 12,

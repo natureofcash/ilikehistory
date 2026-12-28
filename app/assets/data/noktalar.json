@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Yayın durumu veritabanındaki icerik.yayin_durumu alanından okunmuştur.",
   "sehir": "Ankara",
-  "surum": 24,
+  "surum": 26,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -32,6 +32,19 @@
         }
       ],
       "medya": [
+        {
+          "tur": "ar_model",
+          "dosya_yolu": "assets/models/ankara-kalesi.glb",
+          "lisans": "cc0",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "CC0 1.0 (kamu malı)",
+          "lisans_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "kaynak_url": null,
+          "sanatci": "ilikehistory/db/model_uret.py",
+          "cekim_at": null,
+          "arsiv_turu": null
+        },
         {
           "tur": "foto",
           "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/1/19/Ankara_in_1995%2C_castle_VB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
@@ -630,6 +643,19 @@
       ],
       "medya": [
         {
+          "tur": "ar_model",
+          "dosya_yolu": "assets/models/roma-hamami.glb",
+          "lisans": "cc0",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "CC0 1.0 (kamu malı)",
+          "lisans_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "kaynak_url": null,
+          "sanatci": "ilikehistory/db/model_uret.py",
+          "cekim_at": null,
+          "arsiv_turu": null
+        },
+        {
           "tur": "foto",
           "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Ankara_Roma_Hamam%C4%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
           "lisans": "kamu_mali",
@@ -1157,6 +1183,19 @@
         }
       ],
       "medya": [
+        {
+          "tur": "ar_model",
+          "dosya_yolu": "assets/models/hamamonu-evi.glb",
+          "lisans": "cc0",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "CC0 1.0 (kamu malı)",
+          "lisans_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "kaynak_url": null,
+          "sanatci": "ilikehistory/db/model_uret.py",
+          "cekim_at": null,
+          "arsiv_turu": null
+        },
         {
           "tur": "ses",
           "dosya_yolu": "/medya-dosya/ses-hamamonu-tarihi-ankara-evleri-6b2bf5e9.mp3",
@@ -4721,6 +4760,19 @@
         }
       ],
       "medya": [
+        {
+          "tur": "ar_model",
+          "dosya_yolu": "assets/models/ankara-palas.glb",
+          "lisans": "cc0",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "CC0 1.0 (kamu malı)",
+          "lisans_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "kaynak_url": null,
+          "sanatci": "ilikehistory/db/model_uret.py",
+          "cekim_at": null,
+          "arsiv_turu": null
+        },
         {
           "tur": "foto",
           "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Ankara_Palas.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
