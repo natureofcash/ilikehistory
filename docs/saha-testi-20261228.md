@@ -58,8 +58,35 @@ okunamadı" yazar, uydurma açı göstermez.
 
 ---
 
-## 5. Açık kalan
+## 5. Cloudflare tüneli — ölçüm (28.12.2026)
 
+Hesapsız hızlı tünel iki protokolle denendi, ikisi de **başarısız**:
+
+| Deneme | Protokol | Sonuç |
+|---|---|---|
+| 1 | quic (varsayılan) | Tünel kuruldu (`...recruitment.trycloudflare.com`), kenar bağlantısı 45 sn sonra `no recent network activity` ile düştü, 5 kez yeniden denendi |
+| 2 | http2 | Tünel kuruldu (`...nutritional.trycloudflare.com`), bağlantı ayakta ama adres çözülmüyor |
+
+**Kök neden — DNS:** `trycloudflare.com` kökü iki genel çözücüde de çözülüyor
+(1.1.1.1 ve 8.8.8.8 → `104.16.231.132`, `104.16.230.132`). Ama üretilen **alt alan
+adı** ikisinde de `Non-existent domain` dönüyor. Yani sorun bu makinenin güvenlik
+duvarı değil; Cloudflare hızlı tünel kaydını DNS'e yazmıyor.
+
+**Sonuç:** Saha testi için Cloudflare **gerekmiyor**. Aynı Wi-Fi + `192.168.1.112:8099`
+yolu çalışıyor (bkz. bölüm 2). Tünel yalnız mobil veriyle test için gerekir; o zaman
+hesaplı (named) tünel açılmalı.
+
+**Hesap açmak gerekir mi:** Yalnız şu üç durumda:
+
+1. Telefon aynı Wi-Fi'da olmayacaksa (mobil veri, dış mekân).
+2. `https://` adresi gerekiyorsa (paylaşım önizlemesi, WhatsApp/X kartı).
+3. Testi başkasına uzaktan açtıracaksan.
+
+Aksi hâlde gerekmiyor; hesaplı tünel de bu makinede denenmedi.
+
+---
+
+## 6. Açık kalan
 - **Gerçek telefon bağlı değil:** `adb devices` yalnız `emulator-5554`.
   APK derlendi ama telefonda açılmadı.
 - **LAN IP sabit değil:** modem yeniden başlarsa `192.168.1.112` değişebilir;
