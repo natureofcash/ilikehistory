@@ -8,9 +8,9 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **23 ✅ · 3 🟡 · 18 ⬜ · 0 ⛔** (44 madde)
+Özet: **24 ✅ · 3 🟡 · 17 ⬜ · 0 ⛔** (44 madde)
 
-Testler: `flutter test` **75/75** · `pytest` **98/98** · release APK üretildi (49,5 MB).
+Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi (49,5 MB).
 
 ---
 
@@ -60,14 +60,14 @@ Testler: `flutter test` **75/75** · `pytest` **98/98** · release APK üretildi
 | D5 | Rota sistemi | ⬜ | Yok |
 | D6 | Çoklu dil | ⬜ | Yalnız Türkçe |
 
-## E. Geçmiş ve bugün — 2 ✅ · 1 🟡 · 3 ⬜
+## E. Geçmiş ve bugün — 3 ✅ · 1 🟡 · 2 ⬜
 
 | # | Madde | Durum | Eksik |
 |---|---|---|---|
 | E1 | Eski fotoğraf arşivi | ✅ | `db/goc_e.sql` + `db/arsiv_ekle.py`: 4 arşiv satırı (`ankara-kalesi` 1893/1950/1995, `ankara-palas` 1969), hepsinde `cekim_at` dolu; `medya_arsiv_cekim_zorunlu` kısıtı |
 | E2 | Kamera açısı ve koordinat eşleştirme | 🟡 | `medya` tablosunda `cekim_konum`, `kamera_yonu` alanları var; 4 arşiv satırında da boş. Çekim noktası bilinmediği için koordinat yazılmadı |
 | E3 | Eski-yeni fotoğraf karşılaştırma | ✅ | `app/lib/bilesenler/karsilastirma_karti.dart`: sürüklenebilir perde (ClipRect + Slider), yıl çipleri, iki künye; `nokta_detay.dart`'a bağlı; `test/karsilastirma_test.dart` 9 test; `e3-08-karsilastirma.png` |
-| E4 | Paylaşım şablonları | ⬜ | Yok |
+| E4 | Paylaşım şablonları | ✅ | `app/lib/bilesenler/paylasim_karti.dart`: 1080×1080 kart — marka şeridi, fotoğraf, arşiv etiketi, yer adı, ilçe · kategori · yıl, kaynak künyesi. `paylasim_sayfasi.dart` alt sayfası + `nokta_detay.dart` üst çubuk düğmesi; `paylasim_platform_web.dart` Web Share API, yoksa PNG indirme; `test/paylasim_test.dart` 6 test; `e4-02-paylasim.png` |
 | E5 | Dikey kısa video oluşturma | ⬜ | Yok |
 | E6 | Sosyal medya paylaşımı | ⬜ | Yok |
 

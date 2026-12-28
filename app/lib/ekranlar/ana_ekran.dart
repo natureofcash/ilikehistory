@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../bilesenler/paylasim_sayfasi.dart';
 import '../modeller/nokta.dart';
 import '../servisler/bildirim.dart';
 import '../servisler/kategori.dart';
@@ -39,7 +40,8 @@ class _AnaEkranState extends State<AnaEkran> {
 
   /// `?nokta=<slug>` verilmişse yükleme bitince o noktanın detayını açar.
   /// Ekran görüntüsü ve paylaşılan bağlantı için; bilinmeyen slug yok sayılır.
-  void _noktaAc(String slug) {
+  /// `&paylas=1` eklenirse paylaşım sayfası da açılır.
+  void _noktaAc(String slug, {bool paylas = false}) {
     // Sunucudan gelen veride `id` uuid, `slug` okunabilir kimlik; gömülü
     // JSON'da `id` alanı slug'ı taşır. İkisi de eşleşmeli.
     final eslesen =
@@ -50,6 +52,9 @@ class _AnaEkranState extends State<AnaEkran> {
       Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => NoktaDetay(nokta: eslesen.first),
       ));
+      if (paylas) {
+        PaylasimSayfasi.ac(context, eslesen.first);
+      }
     });
   }
 
@@ -59,7 +64,9 @@ class _AnaEkranState extends State<AnaEkran> {
       if (!mounted) return;
       setState(() => _yukleniyor = false);
       final nokta = Uri.base.queryParameters['nokta'];
-      if (nokta != null && nokta.isNotEmpty) _noktaAc(nokta);
+      if (nokta != null && nokta.isNotEmpty) {
+        _noktaAc(nokta, paylas: Uri.base.queryParameters['paylas'] == '1');
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() {

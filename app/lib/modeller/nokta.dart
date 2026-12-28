@@ -13,6 +13,9 @@ class Nokta {
   final String kategori;
   final String? donem;
   final String sehir;
+
+  /// İlçe (`nokta.ilce`); bilinmiyorsa null. Paylaşım şablonunda alt satırda.
+  final String? ilce;
   final int yuruyusYariCapiM;
   final int aracYariCapiM;
   final String? ozet;
@@ -61,6 +64,7 @@ class Nokta {
     this.aciklama,
     this.icerikBaslik,
     this.anlatimSuresiSn,
+    this.ilce,
     this.osmKimlik,
     this.yayinDurumu = 'taslak',
     this.onemliOlaylar = const [],
@@ -81,6 +85,7 @@ class Nokta {
       kategori: (j['kategori'] as String?) ?? 'diger',
       donem: j['donem'] as String?,
       sehir: (j['sehir'] as String?) ?? 'Ankara',
+      ilce: j['ilce'] as String?,
       yuruyusYariCapiM: (j['etkilesim_yari_capi_m'] as num?)?.toInt() ?? 150,
       aracYariCapiM: (j['arac_yari_capi_m'] as num?)?.toInt() ?? 500,
       ozet: j['ozet'] as String?,

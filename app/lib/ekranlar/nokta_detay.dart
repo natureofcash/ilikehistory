@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../bilesenler/karsilastirma_karti.dart';
 import '../bilesenler/medya_karti.dart';
+import '../bilesenler/paylasim_sayfasi.dart';
 import '../bilesenler/ses_karti.dart';
 import '../bilesenler/youtube_karti.dart';
 import '../modeller/nokta.dart';
@@ -16,7 +17,16 @@ class NoktaDetay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(nokta.ad, maxLines: 1)),
+      appBar: AppBar(
+        title: Text(nokta.ad, maxLines: 1),
+        actions: [
+          IconButton(
+            tooltip: 'Paylaşım kartı',
+            onPressed: () => PaylasimSayfasi.ac(context, nokta),
+            icon: const Icon(Icons.ios_share),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [

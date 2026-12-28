@@ -147,7 +147,27 @@ VE en az bir güncel fotoğraf olmalı.
 - **Test**: `app/test/karsilastirma_test.dart` 9 test (model alanları, sıralama,
   koşullar, çizim, koyu tema).
 
-## 9. Bilinen eksik
+## 9. Paylaşım şablonu (E4)
+
+Detay ekranının üst çubuğundaki paylaş simgesi `PaylasimSayfasi` alt sayfasını
+açar. Kart 1080×1080 px üretilir; ekranda `FittedBox` ile küçültülür, yakalanan
+görüntü tam çözünürlükte kalır.
+
+- **Şerit**: üstte orman zeminde Cormorant Garamond ile marka, yanında slogan.
+- **Fotoğraf**: 4:3 kutu, `BoxFit.cover`. Arşiv fotoğrafıysa sol üstte kehribar
+  "Arşiv · 1893" etiketi.
+- **Alt blok**: yer adı (Lora 52 px), "ilçe · kategori · yıl" satırı (yosun),
+  kaynak künyesi (soluk).
+- **Doğruluk kuralı**: plan belgesi satır 187 — aynı açıdan çekilmemiş iki
+  fotoğraf gerçek zaman karşılaştırması gibi sunulmaz. Kartta tek fotoğraf ve
+  **kendi** çekim yılı yazar; "karşılaştırma" ifadesi geçmez.
+- **Dışa aktarma**: `dart:ui` `toImage` → PNG; web'de Web Share API dosya
+  paylaşımını destekliyorsa sistem sayfası, desteklemiyorsa indirme. Android ve
+  iOS için `share_plus` gerekir; o paket eklenmedi, sonuç `paylasilamaz` döner
+  ve sayfa bunu yazar.
+- **Test**: `app/test/paylasim_test.dart` 6 test.
+
+## 10. Bilinen eksik
 
 - **Kamera açısı eşleştirmesi** yok (E2 🟡): `cekim_konum` ve `kamera_yonu`
   alanları tabloda duruyor, 4 arşiv satırında da boş. Çekim noktası
