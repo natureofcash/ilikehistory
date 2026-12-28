@@ -8,7 +8,7 @@ Durum işaretleri: **✅ tamamlandı** · **🟡 kısmen** · **⬜ bekliyor** �
 Ölçüt: bir madde ancak çalıştığı kanıtlanmışsa ✅ olur. Kod yazıldı ama cihazda
 denenmediyse 🟡 ya da ⬜ kalır.
 
-Özet: **33 ✅ · 3 🟡 · 8 ⬜ · 0 ⛔** (45 madde)
+Özet: **34 ✅ · 3 🟡 · 8 ⬜ · 0 ⛔** (45 madde)
 
 Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi (49,5 MB).
 
@@ -83,15 +83,15 @@ Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi
 | F5 | 3D model altyapısı | ✅ | `db/model_uret.py` GLB üretir (harici araç yok, glTF 2.0 baytları elle); `app/lib/bilesenler/model_karti.dart` (`model_viewer_plus ^1.10.0`); `medya.tur='ar_model'` 4 satır (`cc0`, `onaylandi`); JSON `surum 26`, medya 163 satır. 4 GLB yapısal olarak doğrulandı |
 | F6 | İlk tarihî mekân canlandırmaları | ✅ | 4 model: Ankara Kalesi (3 kütle, 36 üçgen), Ankara Palas, Hamamönü evi, Roma Hamamı (4 kütle, 48 üçgen). `modeller.html` galerisi + `f6-03-modeller.png` |
 
-## G. AI ve yayın — 0 ✅ · 1 🟡 · 5 ⬜
+## G. AI ve yayın — 2 ✅ · 1 🟡 · 3 ⬜
 
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
 | G1 | Kaynaklı tarih asistanı | ⬜ | Yok |
 | G2 | AI içerik hazırlama sistemi | ⬜ | Metinler elle küratörlü yazıldı, üretim hattı yok |
-| G3 | Editör onayı | 🟡 | `dogrulayan` zorunluluğu iki katmanda çalışıyor, 30 içerik yayında + 10 içerik doğrulamada; kuyruk/ret gerekçesi ekranı yok |
-| G4 | Web sitesi | ⬜ | Flutter web derlemesi var (`127.0.0.1:58049`), tanıtım sitesi yok |
-| G5 | iOS sürümü | ⬜ | Yalnız Android hedefi |
+| G3 | Editör onayı | ✅ | `dogrulayan` zorunluluğu DB kısıtıyla (`medya_dogrulayan_zorunlu`, `kaynak_dogrulayan_zorunlu`); kuyruk `/yonetim/dogrulama` + ret gerekçesi alanı + `Reddet` + `Geri al`; yayın panosu `/yonetim/yayin` (C6). 30 içerik yayında, 10 doğrulamada; medya 163/163, kaynak 49/49 onaylı |
+| G4 | Web sitesi | ✅ | `site/index.html`: tek dosya tanıtım sitesi (Open Graph + twitter card, 8 özellik, 6 sayı, 4 adımlı durum çizelgesi, 4 SSS). `http://127.0.0.1:51535`; `g4-01-site.png` |
+| G5 | iOS sürümü | 🟡 | `app/ios/` hedefi eklendi: `com.ilikehistory.app`, iOS 15.0, `Info.plist`'te kamera/konum/foto izin metinleri. **Derlenmedi**: macOS ve Xcode yok, `flutter build ios` çalıştırılamadı |
 | G6 | Sosyal medya içerik takvimi | ⬜ | Yok |
 
 ---

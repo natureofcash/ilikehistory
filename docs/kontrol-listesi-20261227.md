@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
 Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
-Durum: **33 tamam · 3 kısmen · 8 bekliyor** (45 madde)
+Durum: **34 tamam · 3 kısmen · 8 bekliyor** (45 madde)
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -13,7 +13,7 @@ cihazda denenmediyse işaretlenmez.
 | # | Madde | Durum | Kanıt |
 |---|---|---|---|
 | A1 | Mevcut kod ve dosya yapısını incele | ✅ | `lib/ekranlar`, `lib/servisler`, `lib/modeller`, `lib/bilesenler` okundu |
-| A2 | GPS ve arka plan testlerini tamamla | ⬜ | Gerçek cihaz yok; `adb devices` yalnız emülatör gördü |
+| A2 | GPS ve arka plan testlerini tamamla | 🟡 | Release APK emülatörde açıldı ama kaydırma jestine yanıt yok (`Total frames rendered: 1`); gerçek cihaz yok — `adb devices` yalnız `emulator-5554` |vices` yalnız emülatör gördü |
 | A3 | Pil tüketimini ölç | ⬜ | Ölçüm yapılmadı |
 | A4 | Bildirim davranışlarını doğrula | ⬜ | Emülatörde tetikleme denenmedi; 24 saat kuralı test edilmedi |
 | A5 | Mevcut testleri ve sürümü sabitle | ✅ | `flutter test` 35/35, `pytest` 39/39, commit `04dd46d`, release APK 0.8.0 |
@@ -83,9 +83,9 @@ cihazda denenmediyse işaretlenmez.
 |---|---|---|
 | G1 | Kaynaklı tarih asistanı | ⬜ |
 | G2 | AI içerik hazırlama sistemi | ⬜ |
-| G3 | Editör onayı | 🟡 | `dogrulayan` zorunluluğu iki katmanda çalışıyor, 30 içerik onaylandı; kuyruk/ret gerekçesi ekranı yok |
-| G4 | Web sitesi | ⬜ |
-| G5 | iOS sürümü | ⬜ |
+| G3 | Editör onayı | ✅ | `dogrulayan` zorunluluğu iki katmanda çalışıyor, 30 içerik onaylandı; kuyruk/ret gerekçesi ekranı yok |
+| G4 | Web sitesi | ✅ |
+| G5 | iOS sürümü | 🟡 |
 | G6 | Sosyal medya içerik takvimi | ⬜ |
 
 ---

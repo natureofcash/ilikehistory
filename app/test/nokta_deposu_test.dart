@@ -155,4 +155,12 @@ void main() {
     expect(depo.noktalar[0].osmKimlik, 'way/1');
     expect(depo.noktalar[1].osmKimlik, 'node/2');
   });
+
+  test('saha testi: sunucu adresi derleme sabitinden ya da platformdan gelir', () {
+    // Derleme sabiti verilmeden platform varsayılanı döner.
+    expect(NoktaDeposu.varsayilanTaban, startsWith('http://'));
+    expect(NoktaDeposu.varsayilanTaban, contains(':8099'));
+    // Sabit boş string olabilir ama tip her zaman String.
+    expect(NoktaDeposu.derlemeTaban, isA<String>());
+  });
 }

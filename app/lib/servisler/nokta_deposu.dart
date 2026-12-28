@@ -39,7 +39,23 @@ class NoktaDeposu {
 
   /// Varsayılan sunucu. Android emülatöründe `127.0.0.1` emülatörün kendisidir;
   /// bu makineyi `10.0.2.2` gösterir. Gerçek cihazda bu adres değişmeli.
+  ///
+  /// Saha testi için üç yol, bu sırayla:
+  /// 1. Derleme sabiti: `--dart-define=API_TABAN=http://192.168.1.112:8099`
+  /// 2. Adres parametresi: `?api=http://192.168.1.112:8099` (web)
+  /// 3. Platform varsayılanı (aşağıdaki).
+  static const derlemeTaban = String.fromEnvironment('API_TABAN');
+
   static String get varsayilanTaban {
+    if (derlemeTaban.isNotEmpty) return derlemeTaban;
+    if (kIsWeb) {
+      final istenen = Uri.base.queryParameters['api'];
+      if (istenen != null && istenen.startsWith('http')) {
+        return istenen.endsWith('/')
+            ? istenen.substring(0, istenen.length - 1)
+            : istenen;
+      }
+    }
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       return 'http://10.0.2.2:8099';
     }

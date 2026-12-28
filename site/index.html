@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Like History — Geçtiğin her yerin bir hikâyesi var</title>
+<meta name="description" content="Ankara'nın tarihî noktalarını konumuna göre keşfet: sesli anlatım, arşiv fotoğrafları, geçmiş–bugün karşılaştırması ve pusula rehberi.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="I Like History">
+<meta property="og:title" content="I Like History — Geçtiğin her yerin bir hikâyesi var">
+<meta property="og:description" content="Ankara'nın tarihî noktalarını konumuna göre keşfet: sesli anlatım, arşiv fotoğrafları, geçmiş–bugün karşılaştırması ve pusula rehberi.">
+<meta property="og:url" content="http://127.0.0.1:58050/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I Like History">
+<meta name="twitter:description" content="Konum tabanlı tarih ve kültür keşif platformu. Ankara pilotu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B3A34'/%3E%3Cpath d='M16 6l2.6 6.4L25 15l-6.4 2.6L16 24l-2.6-6.4L7 15l6.4-2.6z' fill='%23E3A23B'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --orman:#1B3A34; --kagit:#F7F2E8; --yuzey:#FFFDF8; --murekkep:#2B3330;
+    --soluk:#55635C; --kehribar:#E3A23B; --yosun:#2F6B5A; --kiremit:#A5522F;
+    --cizgi:#E0D8C8; --kagit-soluk:#CFC9BA;
+    --baslik:"Lora",Georgia,serif; --govde:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--kagit);color:var(--murekkep);
+       font-family:var(--govde);font-size:16px;line-height:1.62;
+       -webkit-font-smoothing:antialiased}
+  a{color:var(--yosun)}
+  .sar{max-width:1060px;margin:0 auto;padding:0 22px}
+
+  /* Üst şerit */
+  header{position:sticky;top:0;z-index:20;background:rgba(27,58,52,.97);
+         backdrop-filter:blur(6px);border-bottom:1px solid rgba(207,201,186,.22)}
+  .ust{display:flex;align-items:center;gap:16px;padding:12px 0}
+  .marka{display:flex;align-items:baseline;gap:9px;color:var(--kagit);text-decoration:none}
+  .marka b{font-family:"Cormorant Garamond",var(--baslik);font-size:23px;
+           font-weight:600;letter-spacing:.2px}
+  .marka span{font-size:10.5px;color:var(--kagit-soluk);letter-spacing:.4px}
+  .ust nav{margin-left:auto;display:flex;gap:20px;font-size:13.5px}
+  .ust nav a{color:var(--kagit-soluk);text-decoration:none}
+  .ust nav a:hover{color:var(--kagit)}
+  @media(max-width:680px){.ust nav{display:none}}
+
+  /* Kahraman */
+  .kahraman{padding:64px 0 40px;display:grid;gap:36px;
+            grid-template-columns:1.15fr .85fr;align-items:center}
+  @media(max-width:860px){.kahraman{grid-template-columns:1fr;padding:44px 0 28px}}
+  .etiket{display:inline-flex;align-items:center;gap:7px;background:rgba(47,107,90,.12);
+          color:var(--yosun);font-size:11.5px;font-weight:700;letter-spacing:.3px;
+          padding:5px 11px;border-radius:999px}
+  h1{font-family:var(--baslik);font-size:clamp(30px,4.4vw,46px);line-height:1.16;
+     margin:16px 0 0;font-weight:600;letter-spacing:-.2px;color:var(--orman)}
+  .giris{font-size:16.5px;color:var(--soluk);margin:16px 0 0;max-width:52ch}
+  .dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .dugme{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:9px;
+         font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid transparent}
+  .dugme.ana{background:var(--orman);color:var(--kagit)}
+  .dugme.ana:hover{background:#15302b}
+  .dugme.ikincil{background:var(--yuzey);color:var(--orman);border-color:var(--cizgi)}
+  .dugme.ikincil:hover{border-color:var(--yosun)}
+  .not{font-size:12px;color:var(--soluk);margin-top:14px}
+
+  /* Telefon çerçevesi */
+  .telefon{background:var(--orman);border-radius:26px;padding:10px;
+           box-shadow:0 18px 44px rgba(27,58,52,.22);max-width:290px;margin:0 auto}
+  .ekran{background:var(--kagit);border-radius:18px;overflow:hidden}
+  .ekran .serit{background:var(--orman);color:var(--kagit);padding:11px 13px;
+                font-family:"Cormorant Garamond",var(--baslik);font-size:15px}
+  .ekran .serit small{display:block;font-family:var(--govde);font-size:9px;
+                      color:var(--kagit-soluk);letter-spacing:.2px}
+  .kart2{margin:9px;padding:11px;background:var(--yuzey);border:1px solid var(--cizgi);
+         border-radius:10px}
+  .kart2 h4{margin:0;font-family:var(--baslik);font-size:14.5px;color:var(--orman)}
+  .kart2 p{margin:4px 0 0;font-size:10.5px;color:var(--soluk);line-height:1.45}
+  .rozet{display:inline-block;background:rgba(227,162,59,.22);color:#6B4A16;
+         font-size:9px;font-weight:700;padding:2px 6px;border-radius:5px}
+  .cubuk{height:5px;background:var(--cizgi);border-radius:3px;margin-top:8px;position:relative}
+  .cubuk i{position:absolute;inset:0 55% 0 0;background:var(--yosun);border-radius:3px}
+  .satir{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:10px;color:var(--murekkep)}
+  .saat{width:17px;height:17px;border-radius:4px;background:rgba(227,162,59,.22);
+        display:grid;place-items:center;font-size:8.5px;font-weight:700}
+  .satir em{margin-left:auto;font-style:normal;color:var(--soluk)}
+
+  /* Bölümler */
+  section{padding:56px 0;border-top:1px solid var(--cizgi)}
+  h2{font-family:var(--baslik);font-size:clamp(22px,2.8vw,30px);margin:0;
+     color:var(--orman);font-weight:600;letter-spacing:-.1px}
+  .altbaslik{color:var(--soluk);margin:8px 0 0;max-width:62ch;font-size:15px}
+  .izgara{display:grid;gap:16px;margin-top:28px;
+          grid-template-columns:repeat(auto-fit,minmax(238px,1fr))}
+  .ozellik{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:18px}
+  .ozellik .ikon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+                 background:rgba(47,107,90,.12);color:var(--yosun);font-size:15px}
+  .ozellik h3{margin:11px 0 0;font-size:14.5px;color:var(--orman)}
+  .ozellik p{margin:6px 0 0;font-size:13px;color:var(--soluk);line-height:1.55}
+  .ozellik .durum{margin-top:10px;font-size:10.5px;font-weight:700;letter-spacing:.3px;
+                  color:var(--yosun)}
+
+  /* Sayılar */
+  .sayilar{display:grid;gap:14px;margin-top:26px;
+           grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .sayi{background:var(--orman);color:var(--kagit);border-radius:12px;padding:16px 18px}
+  .sayi b{display:block;font-family:var(--baslik);font-size:27px;line-height:1.1;
+          color:var(--kehribar)}
+  .sayi span{font-size:11.5px;color:var(--kagit-soluk)}
+
+  /* Zaman çizelgesi */
+  .cizelge{margin-top:26px;border-left:2px solid var(--cizgi);padding-left:22px}
+  .adim{position:relative;padding-bottom:22px}
+  .adim:last-child{padding-bottom:0}
+  .adim::before{content:"";position:absolute;left:-29px;top:5px;width:11px;height:11px;
+                border-radius:50%;background:var(--yosun);border:2px solid var(--kagit)}
+  .adim.bekliyor::before{background:var(--cizgi)}
+  .adim h3{margin:0;font-size:14.5px;color:var(--orman)}
+  .adim p{margin:3px 0 0;font-size:13px;color:var(--soluk)}
+  .adim .ne{margin-top:4px;font-size:11px;color:var(--soluk);font-style:italic}
+
+  /* SSS */
+  details{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;
+          padding:13px 16px;margin-top:10px}
+  details+details{margin-top:8px}
+  summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--orman)}
+  details p{margin:9px 0 0;font-size:13px;color:var(--soluk)}
+
+  /* Alt */
+  footer{background:var(--orman);color:var(--kagit-soluk);padding:34px 0;font-size:12.5px}
+  footer .sar{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  footer b{color:var(--kagit);font-family:"Cormorant Garamond",var(--baslik);font-size:17px}
+  footer a{color:var(--kagit);text-decoration:none}
+  footer .sag{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sar ust">
+    <a class="marka" href="#">
+      <b>I Like History</b>
+      <span>Geçtiğin her yerin bir hikâyesi var</span>
+    </a>
+    <nav>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#durum">Durum</a>
+      <a href="#sss">Sık sorulan</a>
+      <a href="/modeller.html">3B modeller</a>
+    </nav>
+  </div>
+</header>
+
+<main class="sar">
+  <div class="kahraman">
+    <div>
+      <span class="etiket">Ankara pilotu · Çankaya + Altındağ</span>
+      <h1>Yürüdüğün sokak, okuduğun bir sayfa.</h1>
+      <p class="giris">
+        I Like History, bulunduğun yerdeki tarihî noktaları konumuna göre listeler;
+        her biri için sesli anlatım, lisanslı fotoğraf, kaynak künyesi ve arşivden
+        bir kare sunar. Tarihî bir yapının önünde telefonu kaldırdığında, o yapının
+        eski fotoğrafını kameranın üstünde görürsün.
+      </p>
+      <div class="dugmeler">
+        <a class="dugme ana" href="/?sekme=kesfet">Uygulamayı aç</a>
+        <a class="dugme ikincil" href="/?sekme=harita&amp;yon=40">Haritada gör</a>
+      </div>
+      <p class="not">
+        Web sürümü bu bilgisayarda çalışır; Android APK depodan derlenir.
+        iOS hedefi eklendi, macOS olmadığı için henüz derlenmedi.
+      </p>
+    </div>
+
+    <div class="telefon">
+      <div class="ekran">
+        <div class="serit">I Like History<small>Geçtiğin her yerin bir hikâyesi var</small></div>
+        <div class="kart2">
+          <span class="rozet">Öne çıkan keşif</span>
+          <h4 style="margin-top:6px">Ankara Kalesi</h4>
+          <p>İç kale, dış kale ve çevresindeki mahallelerden oluşan çok katmanlı savunma düzeni.</p>
+        </div>
+        <div class="kart2">
+          <h4 style="font-size:12.5px">Sesli anlatım · 0:49</h4>
+          <div class="cubuk"><i></i></div>
+          <p>Tek kaynak metinden üretilmiş ses, ölçülü süre.</p>
+        </div>
+        <div class="kart2">
+          <h4 style="font-size:12.5px">Baktığın yöndeki noktalar</h4>
+          <div class="satir"><span class="saat">11</span> Mehmet Emin Resulzade Mezarı <em>1,4 km</em></div>
+          <div class="satir"><span class="saat">12</span> Akkale <em>107 m</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="ozellikler">
+  <div class="sar">
+    <h2>Ne yapıyor</h2>
+    <p class="altbaslik">
+      Her başlık, kabul tablosundaki bir maddeye karşılık gelir. Yapılmayan şey
+      burada yazılmaz; durumu <a href="#durum">aşağıdaki çizelgede</a> durur.
+    </p>
+    <div class="izgara">
+      <div class="ozellik">
+        <div class="ikon">◎</div>
+        <h3>Konuma göre keşif</h3>
+        <p>Kademeli yarıçap (500 m – 100 km) ve kategori süzgeci; liste yalnız
+           yakındaki noktaları gösterir.</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+      <div class="ozellik">
+        <div class="ikon">▶</div>
+        <h3>Sesli anlatım</h3>
+        <p>30 noktada Türkçe sesli rehber, konum çubuğu ve ölçülü süre. Ses,
+           onaylanmadan oynatıcıya gitmez.</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+      <div class="ozellik">
+        <div class="ikon">⇄</div>
+        <h3>Geçmiş–bugün</h3>
+        <p>Arşiv fotoğrafı ile bugünkü kareyi kaydırarak karşılaştır. Aynı açıdan
+           çekilmediyse bunu açıkça yazar.</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+      <div class="ozellik">
+        <div class="ikon">⌖</div>
+        <h3>Pusula rehberi</h3>
+        <p>Telefonu çevirdiğinde o yöndeki noktaları saat kadranıyla gösterir:
+           "12 yönünde, 340 m".</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+      <div class="ozellik">
+        <div class="ikon">▣</div>
+        <h3>Kamera üstü arşiv</h3>
+        <p>Canlı kameranın üstüne eski fotoğrafı bindirir, opaklığı kaydırıcıyla
+           ayarlarsın.</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+      <div class="ozellik">
+        <div class="ikon">◈</div>
+        <h3>3B modeller</h3>
+        <p>Dört mekân için glTF 2.0 (GLB) model: döndür, yakınlaştır. Ölçekli
+           değil, siluet amaçlı.</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+      <div class="ozellik">
+        <div class="ikon">↗</div>
+        <h3>Paylaşım</h3>
+        <p>1080×1080 kart, 9:16 dikey video ve 9 kanal. Instagram ve TikTok'ta
+           metin panoya kopyalanır.</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+      <div class="ozellik">
+        <div class="ikon">☾</div>
+        <h3>Gece modu</h3>
+        <p>Ayrı ölçülmüş koyu palet; kontrast oranları testle korunuyor
+           (ana metin 12,36:1).</p>
+        <div class="durum">ÇALIŞIYOR</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="durum">
+  <div class="sar">
+    <h2>Bugünkü durum</h2>
+    <p class="altbaslik">
+      Sayılar 28 Aralık 2026 itibarıyla veritabanından okundu. Her madde
+      <code>docs/kabul-tablosu-20261227.md</code> içinde kanıtıyla durur.
+    </p>
+    <div class="sayilar">
+      <div class="sayi"><b>150</b><span>tarihî nokta</span></div>
+      <div class="sayi"><b>129</b><span>lisanslı fotoğraf</span></div>
+      <div class="sayi"><b>30</b><span>sesli anlatım</span></div>
+      <div class="sayi"><b>49</b><span>kaynak künyesi</span></div>
+      <div class="sayi"><b>4</b><span>3B model</span></div>
+      <div class="sayi"><b>34/45</b><span>kabul maddesi tamam</span></div>
+    </div>
+
+    <div class="cizelge">
+      <div class="adim">
+        <h3>Veri ve sunucu</h3>
+        <p>PostGIS şeması, 150 nokta, GIST indeksi (11,097 ms), FastAPI okuma
+           uçları, 19 yönetim ekranı.</p>
+        <div class="ne">flutter test 111/111 · pytest 115/115</div>
+      </div>
+      <div class="adim">
+        <h3>İçerik ve doğrulama</h3>
+        <p>40 noktada küratörlü içerik (30 yayında, 10 doğrulamada); medya
+           163/163, kaynak 49/49 onaylı.</p>
+        <div class="ne">Onaysız ses ve künye yayına gitmez — DB kısıtı</div>
+      </div>
+      <div class="adim">
+        <h3>AR ve yön</h3>
+        <p>Pusula, saat yönü rehberi, kamera üstü arşiv görseli, ARCore/ARKit
+           değerlendirmesi ve 3B model altyapısı.</p>
+        <div class="ne">commit 9a0da91</div>
+      </div>
+      <div class="adim bekliyor">
+        <h3>Sırada</h3>
+        <p>Sahada test kurulumu (API'yi yerel ağa açmak), 56 fotoğrafsız nokta,
+           110 noktaya anlatım, iOS derlemesi.</p>
+        <div class="ne">iOS hedefi var, macOS yok — derlenmedi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="sar">
+    <h2>Sık sorulan</h2>
+    <details open>
+      <summary>Uygulama şu an nerede çalışıyor?</summary>
+      <p>Web sürümü bu bilgisayarda <code>127.0.0.1:58049</code> üzerinde.
+         Android APK depodan derleniyor (release, 49,5 MB, debug anahtarıyla
+         imzalı — Play'e yüklenemez). iOS hedefi eklendi ama macOS olmadığı için
+         derlenmedi.</p>
+    </details>
+    <details>
+      <summary>Fotoğraflar ve metinler nereden geliyor?</summary>
+      <p>Fotoğraflar Wikimedia Commons'tan; her satırda sanatçı, lisans ve
+         lisans adresi durur, künyeye dokununca kaynak sayfa açılır. Metinler
+         küratörlü yazıldı, kaynak künyesiyle birlikte. Ses, aynı metinden
+         üretiliyor — tek kaynak metin kuralı.</p>
+    </details>
+    <details>
+      <summary>Arşiv fotoğrafı "o gün ile bugün" karşılaştırması mı?</summary>
+      <p>Hayır. İki kare aynı açıdan çekilmediği için karşılaştırma olarak
+         sunulmuyor; her fotoğraf kendi yılıyla anılıyor. Karşılaştırma
+         ekranında da bu uyarı yazılı.</p>
+    </details>
+    <details>
+      <summary>Neden yalnız iki ilçe?</summary>
+      <p>Pilot bilerek Çankaya ve Altındağ ile sınırlı: 150 nokta, iki ilçe.
+         Dünya ölçeği üç kademeli planın sonunda (Ankara → ikinci şehir →
+         ikinci ülke).</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="sar">
+    <b>I Like History</b>
+    <span>Kod MIT · içerik ayrı lisansla · harita verisi © OpenStreetMap katkıcıları (ODbL)</span>
+    <div class="sag">
+      <a href="/modeller.html">3B modeller</a>
+      <a href="/?sekme=kesfet">Uygulama</a>
+      <a href="https://github.com/natureofcash/ilikehistory">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
