@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Yayın durumu veritabanındaki icerik.yayin_durumu alanından okunmuştur.",
   "sehir": "Ankara",
-  "surum": 22,
+  "surum": 24,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -347,7 +347,22 @@
       "dogrulama": "kaynak_dogrulanmali",
       "ozet": null,
       "aciklama": null,
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/a/af/Tarihi_Hamam%C3%B6n%C3%BC_Evleri%2C_Ankara.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Tarihi_Hamam%C3%B6n%C3%BC_Evleri,_Ankara.jpg",
+          "sanatci": "BIG-K006",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "augustus-tapinagi",
@@ -1791,6 +1806,19 @@
       ],
       "medya": [
         {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Kur%C5%9Funlu_Camii_%C4%B0%C3%A7inden.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kur%C5%9Funlu_Camii_%C4%B0%C3%A7inden.jpg",
+          "sanatci": "Canercangul",
+          "cekim_at": null,
+          "arsiv_turu": null
+        },
+        {
           "tur": "ses",
           "dosya_yolu": "/medya-dosya/ses-kursunlu-camii-ab85852c.mp3",
           "lisans": "telifli",
@@ -1830,6 +1858,19 @@
         }
       ],
       "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Pirin%C3%A7_Han_-_panoramio.jpg",
+          "lisans": "cc_by",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "3.0",
+          "lisans_metni": "CC BY 3.0",
+          "lisans_url": "https://creativecommons.org/licenses/by/3.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Pirin%C3%A7_Han_-_panoramio.jpg",
+          "sanatci": "Jorge Franganillo",
+          "cekim_at": null,
+          "arsiv_turu": null
+        },
         {
           "tur": "ses",
           "dosya_yolu": "/medya-dosya/ses-pirinc-han-45aeb745.mp3",
@@ -2205,7 +2246,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/60582770",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/0/02/Ankara_U%C4%9Furmumcu_-_panoramio_%281%29.jpg",
+          "lisans": "cc_by",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "3.0",
+          "lisans_metni": "CC BY 3.0",
+          "lisans_url": "https://creativecommons.org/licenses/by/3.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_U%C4%9Furmumcu_-_panoramio_(1).jpg",
+          "sanatci": "halisyalcinkaya",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "ihsan-dogramaci-heykeli",
@@ -2219,7 +2275,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/2052328444",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/3/3c/%C4%B0hsan_Do%C4%9Framac%C4%B1_Heykeli.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:%C4%B0hsan_Do%C4%9Framac%C4%B1_Heykeli.jpg",
+          "sanatci": "AtheistGeorgian",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "mustafa-ayaz-muzesi-ve-kultur-merkezi",
@@ -2261,7 +2332,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/2726247638",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/1/1a/H%C3%BCrriyet_Kulesi_2022-09-17_15.29.43_1792514596.JPG",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:H%C3%BCrriyet_Kulesi_2022-09-17_15.29.43_1792514596.JPG",
+          "sanatci": "Canercangul",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "istiklal-kulesi",
@@ -2304,7 +2390,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/2726252126",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/1/1a/M%C3%BCdafaa-i_Hukuk_Kulesi_2020-01-15_11.31.03_1792141031.JPG",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:M%C3%BCdafaa-i_Hukuk_Kulesi_2020-01-15_11.31.03_1792141031.JPG",
+          "sanatci": "Kemal KOZBAEV",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "cumhuriyet-kulesi",
@@ -2376,7 +2477,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/2726252129",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/2/22/23_Nisan_Kulesi_2020-01-15_11.30.38_1792136374.JPG",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:23_Nisan_Kulesi_2020-01-15_11.30.38_1792136374.JPG",
+          "sanatci": "Kemal KOZBAEV",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "baris-kulesi",
@@ -2419,7 +2535,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/2726252131",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Mehmet%C3%A7ik_Kulesi_2022-11-10_11.04.21_1793609378.JPG",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Mehmet%C3%A7ik_Kulesi_2022-11-10_11.04.21_1793609378.JPG",
+          "sanatci": "Canercangul",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "inkilap-kulesi",
@@ -2663,7 +2794,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/3374081522",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Curie_and_Poincare_1911_Solvay.jpg",
+          "lisans": "kamu_mali",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "Public domain",
+          "lisans_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Curie_and_Poincare_1911_Solvay.jpg",
+          "sanatci": null,
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "robert-boyle",
@@ -3038,7 +3184,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/10616749574",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Tonyukuk-%C3%B6zg%C3%BCn_yaz%C4%B1m.JPG",
+          "lisans": "kamu_mali",
+          "dogrulama": "onaylandi",
+          "lisans_surum": null,
+          "lisans_metni": "Public domain",
+          "lisans_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Tonyukuk-%C3%B6zg%C3%BCn_yaz%C4%B1m.JPG",
+          "sanatci": "Onur.kaptan",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "tonyukuk-1-yaziti",
@@ -3052,7 +3213,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/10616749575",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/7/72/Bilge_Tonyukuk_-_Orkhon_Inscriptions.jpeg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Bilge_Tonyukuk_-_Orkhon_Inscriptions.jpeg",
+          "sanatci": "Vezirtonyukuk",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "kul-tigin-yaziti",
@@ -3364,7 +3540,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "way/28241512",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/9/90/An%C4%B1tkabir%2C_An%C4%B1ttepe_09.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "2.0",
+          "lisans_metni": "CC BY-SA 2.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:An%C4%B1tkabir,_An%C4%B1ttepe_09.jpg",
+          "sanatci": "puffin11k",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "cayyolu-hoyugu",
@@ -3445,7 +3636,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "way/404138723",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Pembe_K%C3%B6%C5%9Fk_-_%C4%B0smet_%C4%B0n%C3%B6n%C3%BC%27n%C3%BCn_Evi.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Pembe_K%C3%B6%C5%9Fk_-_%C4%B0smet_%C4%B0n%C3%B6n%C3%BC%27n%C3%BCn_Evi.jpg",
+          "sanatci": "Nurperix",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "abidinpasa-kosku",
@@ -3849,7 +4055,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "way/1066656522",
-      "ilce": "Çankaya"
+      "ilce": "Çankaya",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/0/01/15_temmuz_station_%282%29.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:15_temmuz_station_(2).jpg",
+          "sanatci": "Alikam1896",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "turk-tarihi-muzesi",
@@ -4139,7 +4360,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "node/10303257801",
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ankara_Roman_Baths_3315.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Roman_Baths_3315.jpg",
+          "sanatci": "Dosseman",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "turk-telekom-telekominikasyon-muzesi",
@@ -4386,7 +4622,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "way/419393108",
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/9/94/Eski_Mehmet%C3%A7ik_Gazinosu%2C_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_yan%C4%B1_%282007%29.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "2.0",
+          "lisans_metni": "CC BY-SA 2.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Eski_Mehmet%C3%A7ik_Gazinosu,_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_yan%C4%B1_(2007).jpg",
+          "sanatci": "brewbooks",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "eski-osmanli-bankasi",
@@ -4400,7 +4651,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "way/756347801",
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Eski_Osmanl%C4%B1_Bankas%C4%B1%2C_K%C4%B1rklareli_-_Greek_Plaque_in_the_Shutter_20260223_134033.jpg",
+          "lisans": "cc_by",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Eski_Osmanl%C4%B1_Bankas%C4%B1,_K%C4%B1rklareli_-_Greek_Plaque_in_the_Shutter_20260223_134033.jpg",
+          "sanatci": "Alicembasli",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     },
     {
       "id": "ziraat-bankasi-muzesi",
@@ -4563,7 +4829,22 @@
       "ozet": null,
       "aciklama": null,
       "osm": "way/1272385255",
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/3/37/Ankara_Para%C5%9F%C3%BCt_Kulesi%2C_Ankara_%2824.03.2023%29_107.jpg",
+          "lisans": "cc_by",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Para%C5%9F%C3%BCt_Kulesi,_Ankara_(24.03.2023)_107.jpg",
+          "sanatci": "Gargarapalvin",
+          "cekim_at": null,
+          "arsiv_turu": null
+        }
+      ]
     }
   ]
 }

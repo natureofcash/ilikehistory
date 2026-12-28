@@ -53,7 +53,7 @@ Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi
 | # | Madde | Durum | Kanıt / eksik |
 |---|---|---|---|
 | D1 | Sesli anlatım oynatıcı | ✅ | 30 noktada onaylı ses (edge-tts `tr-TR-EmelNeural`, toplam 15:51, 26–49 sn). `ses_karti.dart` + `just_audio`: konum çubuğu, `konum / süre`, ölçülü süre başlıkta, künye satırı, sona gelince baştan. Onaysız ses oynatılmıyor (`Medya.oynatilabilirSes` + DB kısıtı). `flutter test` 52/52 |
-| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `medya_karti.dart`; 82 noktada 136 medya satırı (106 fotoğraf + 30 ses). Her fotoğrafın altında sanatçı · lisans; künyeye dokununca Commons kaynak sayfası açılıyor. 106 künyenin hepsi `onaylandi`, atıf adresi dolu (`flutter test` 52/52). **Geçmiş-bugün karşılaştırması değil** (E3) |
+| D1b | Fotoğraf şeridi ve lisans künyesi | ✅ | `medya_karti.dart`; 99 noktada 159 medya satırı (129 fotoğraf + 30 ses). Her fotoğrafın altında sanatçı · lisans; künyeye dokununca Commons kaynak sayfası açılıyor. 129 künyenin hepsi `onaylandi`, atıf adresi dolu (`flutter test` 81/81). **Geçmiş-bugün karşılaştırması değil** (E3) |
 | D2 | Çevrimdışı içerik | ⬜ | Yalnız JSON önbelleği; ses/fotoğraf indirme yok |
 | D3 | Keşif mesafesi ayarı | ✅ | 0,5/1/5/25/100 km kaydırıcı — commit `0d04552` |
 | D4 | Kategori filtreleri | ✅ | `kategori.dart` + `ChoiceChip` şeridi; 1 km'de 10 kategori |
@@ -139,7 +139,7 @@ Testler: `flutter test` **81/81** · `pytest` **98/98** · release APK üretildi
 1. C2 — kaynak doğrulama ekranı
 2. C3 — tarihî kişi yönetimi
 3. C4 — medya yükleme ekranı
-4. 150 noktanın içerik hedefi (40/150 anlatım — 30 yayında + 10 doğrulamada, 75 eksik fotoğraf)
+4. 150 noktanın içerik hedefi (40/150 anlatım — 30 yayında + 10 doğrulamada, 56 eksik fotoğraf)
 5. Teknik kararlılık (ANR, release APK, gerçek cihaz, `medya.tur='ses'`)
 6. E — geçmiş-bugün fotoğraf karşılaştırması
 7. F — yön rehberi ve ilk AR prototipi

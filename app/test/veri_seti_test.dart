@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 22', () async {
+  test('veri seti 150 nokta ve surum 24', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 22);
+    expect(veri['surum'], 24);
     expect(noktalar.length, 150);
   });
 
@@ -134,11 +134,11 @@ void main() {
     }
   });
 
-  test('medya künyesi 82 noktada ve 140 satır', () {
+  test('medya künyesi 99 noktada ve 159 satır', () {
     final medyali = noktalar.where((n) => n.medya.isNotEmpty).toList();
-    expect(medyali.length, 82);
+    expect(medyali.length, 99);
     final satir = noktalar.fold<int>(0, (t, n) => t + n.medya.length);
-    expect(satir, 140);
+    expect(satir, 159);
     for (final n in medyali) {
       for (final m in n.medya) {
         if (m.tur != 'foto') continue;
@@ -194,7 +194,7 @@ void main() {
         );
       }
     }
-    expect(satir, 140);
+    expect(satir, 159);
   });
 
   test('fotograf kunyesi onayli ve kaynak adresi tasiyor', () {
@@ -209,6 +209,6 @@ void main() {
         expect(m.kunye, isNotEmpty, reason: '${n.ad}: kunye satiri bos');
       }
     }
-    expect(foto, 110);
+    expect(foto, 129);
   });
 }
