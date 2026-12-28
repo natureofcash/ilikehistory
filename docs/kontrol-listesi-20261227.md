@@ -1,7 +1,7 @@
 # I Like History — Proje Kontrol Listesi
 
 Tarih: 27.12.2026 · Depo: `natureofcash/ilikehistory` · Son commit: `a6ee093`
-Durum: **25 tamam · 3 kısmen · 16 bekliyor** (44 madde)
+Durum: **27 tamam · 3 kısmen · 14 bekliyor** (45 madde)
 
 İşaret ölçütü: bir madde ancak **çalıştığı kanıtlanmışsa** işaretlenir. Kod yazıldı ama
 cihazda denenmediyse işaretlenmez.
@@ -63,7 +63,8 @@ cihazda denenmediyse işaretlenmez.
 | E3 | Eski-yeni fotoğraf karşılaştırma | ✅ |
 | E4 | Paylaşım şablonları | ✅ |
 | E5 | Dikey kısa video oluşturma | ✅ |
-| E6 | Sosyal medya paylaşımı | ⬜ |
+| E6 | Sosyal medya paylaşımı | ✅ |
+| E7 | Paylaşım önizleme sayfası | ✅ |
 
 ## F. AR ve yön rehberi — 0/6
 

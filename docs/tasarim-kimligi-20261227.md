@@ -167,7 +167,29 @@ görüntü tam çözünürlükte kalır.
   ve sayfa bunu yazar.
 - **Test**: `app/test/paylasim_test.dart` 6 test.
 
-## 10. Bilinen eksik
+## 10. Sosyal medya paylaşımı (E6) ve önizleme sayfası (E7)
+
+Paylaşım sayfası artık iki iş yapar: kartı PNG olarak dışa aktarır ve noktayı
+sosyal kanallarda paylaşır.
+
+- **Kanal düğmeleri**: X, WhatsApp, Telegram, Facebook, Instagram, TikTok,
+  LinkedIn, E-posta. Her biri `server/app/sosyal.py` ile aynı kuralı yazan
+  `app/lib/servisler/sosyal.dart` üzerinden adres üretir; `utm_source` kanal
+  adını taşır, böylece hangi kanaldan geldiği ayrılır.
+- **Instagram ve TikTok elle**: bu iki servis metin+bağlantı paylaşım adresi
+  sunmuyor; gönderi yalnız uygulamadan yükleniyor. Düğme metni ve bağlantıyı
+  panoya kopyalar,   uygulamayı açar; kullanıcı gönderiye yapıştırır. Görsel olarak 1080×1080
+  kart ya da 9:16 video kullanılır.
+- **Önizleme sayfası** `GET /paylas/{slug}`: Open Graph ve Twitter Card
+  etiketleri (`og:title`, `og:description`, `og:image`, `twitter:card`),
+  arşiv rozeti, künye, kanal düğmeleri ve 9:16 video oynatıcısı. Sayfa
+  "karşılaştırma" sunmadığını alt satırda açıkça yazar.
+- **Video servisi** `GET /medya-video/{ad}`: yalnız `.mp4`, yol kaçışı 404.
+- **Doğruluk kuralı korunur**: başlık ve metin arşivde "1893 yılında çekilmiş
+  bir fotoğraf" der; "o gün ile bugün karşılaştırması" demez.
+- **Test**: `server/tests/test_sosyal.py` 12, `app/test/sosyal_test.dart` 11.
+
+## 11. Bilinen eksik
 
 - **Kamera açısı eşleştirmesi** yok (E2 🟡): `cekim_konum` ve `kamera_yonu`
   alanları tabloda duruyor, 4 arşiv satırında da boş. Çekim noktası

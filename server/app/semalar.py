@@ -69,6 +69,23 @@ class NoktaDetay(NoktaOzet):
     youtube_ref: YoutubeRef | None = None
 
 
+class SosyalPaylasim(BaseModel):
+    """E6 — bir noktanın sosyal medya paylaşım bilgileri."""
+
+    slug: str
+    baslik: str = Field(description="Kart ve paylaşım başlığı")
+    metin: str = Field(description="Gövde metni; karşılaştırma iddiası taşımaz")
+    kunye: str = Field(description="Lisansın istediği atıf satırı")
+    gorsel: str | None = Field(default=None, description="Paylaşılacak fotoğraf")
+    video: str | None = Field(default=None, description="Varsa 9:16 kısa video")
+    baglantilar: dict[str, str] = Field(
+        default={}, description="Kanal adı → paylaşım adresi"
+    )
+    onizleme: dict[str, str] = Field(
+        default={}, description="Open Graph / Twitter Card etiketleri"
+    )
+
+
 class Sayfalama(BaseModel):
     toplam: int
     limit: int

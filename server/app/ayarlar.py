@@ -29,6 +29,10 @@ class Ayarlar(BaseSettings):
     varsayilan_yaricap_m: int = 1000
     en_yuksek_yaricap_m: int = 100_000
 
+    # Paylaşım (E6/E7): bağlantılar bu tabanlara göre kurulur
+    web_taban: str = "http://127.0.0.1:58049"
+    api_taban: str = "http://127.0.0.1:8099"
+
     # Medya yükleme
     yukleme_dizini: str = "yuklemeler"
     en_yuksek_dosya_mb: int = 25

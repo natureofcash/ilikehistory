@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../modeller/nokta.dart';
+import '../servisler/sosyal.dart';
 import '../tema.dart';
 import 'paylasim_karti.dart';
 
@@ -135,11 +138,95 @@ class _PaylasimSayfasiState extends State<PaylasimSayfasi> {
                 Text(_sonuc!,
                     style: TextStyle(fontSize: 11.5, color: r.soluk)),
               ],
+              const SizedBox(height: 16),
+              Text('Sosyal medyada paylaş',
+                  style: TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 0.6,
+                      fontWeight: FontWeight.w600,
+                      color: r.soluk)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final kanal in _kanallar.entries)
+                    OutlinedButton(
+                      onPressed: () => _kanalaAc(kanal.key),
+                      style: OutlinedButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
+                        textStyle: const TextStyle(fontSize: 11.5),
+                      ),
+                      child: Text(kanal.value),
+                    ),
+                ],
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  /// E6 — kanal düğmeleri. Yalnız metin ve bağlantı paylaşırlar; kart
+  /// görselini paylaşmak için yukarıdaki "Kartı paylaş" düğmesi kullanılır.
+  static const Map<String, String> _kanallar = {
+    'x': 'X',
+    'whatsapp': 'WhatsApp',
+    'telegram': 'Telegram',
+    'facebook': 'Facebook',
+    'instagram': 'Instagram',
+    'tiktok': 'TikTok',
+    'linkedin': 'LinkedIn',
+    'eposta': 'E-posta',
+  };
+
+  /// Noktanın herkese açık önizleme sayfası (E7).
+  String get _paylasAdresi {
+    final slug = widget.nokta.slug.isEmpty ? widget.nokta.id : widget.nokta.slug;
+    final taban = Uri.base.origin;
+    return '$taban/paylas/$slug';
+  }
+
+  Future<void> _kanalaAc(String kanal) async {
+    final medya = _secenekler.isEmpty ? null : _secenekler[_sira];
+    final adres = _paylasAdresi;
+    final baslik = baslikMetni(
+      widget.nokta.ad,
+      ilce: widget.nokta.ilce,
+      yil: medya?.cekimYili,
+    );
+    final metin = paylasimMetni(
+      widget.nokta.ad,
+      ilce: widget.nokta.ilce,
+      yil: medya?.cekimYili,
+      arsiv: medya?.arsiv ?? false,
+    );
+    final hedef = baglantilar(adres, baslik, metin)[kanal];
+    if (hedef == null) return;
+    // Instagram ve TikTok metin+bağlantı paylaşım adresi sunmuyor: metin
+    // panoya kopyalanır, uygulama açılır, kullanıcı yapıştırır.
+    final elle = elleKanallar.contains(kanal);
+    if (elle) {
+      await Clipboard.setData(ClipboardData(text: '$metin $adres'));
+    }
+    final ok = await launchUrl(
+      Uri.parse(hedef),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!mounted) return;
+    setState(() {
+      if (elle) {
+        _sonuc = '${_kanallar[kanal]} için metin ve bağlantı panoya kopyalandı; '
+            'uygulamada gönderiye yapıştır.';
+      } else {
+        _sonuc = ok
+            ? '${_kanallar[kanal]} açıldı.'
+            : '${_kanallar[kanal]} açılamadı; adresi kopyalayabilirsin: $hedef';
+      }
+    });
   }
 
   /// Çip etiketi: yıl varsa yıl, yoksa "Bugün". Aynı etiket birden fazla
@@ -159,7 +246,8 @@ class _PaylasimSayfasiState extends State<PaylasimSayfasi> {
     return '$temel $kacinci';
   }
 
-  Future<void> _paylas() async {    setState(() {
+  Future<void> _paylas() async {
+    setState(() {
       _calisiyor = true;
       _sonuc = null;
     });

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ baslik }} — I Like History</title>
+{% for ad, deger in onizleme.items() %}
+{% if ad.startswith('twitter:') %}
+<meta name="{{ ad }}" content="{{ deger }}">
+{% else %}
+<meta property="{{ ad }}" content="{{ deger }}">
+{% endif %}
+{% endfor %}
+<style>
+  :root { --orman:#1B3A34; --kagit:#F7F2E8; --yuzey:#FFFDF8; --murekkep:#2B3330;
+          --soluk:#55635C; --kehribar:#E3A23B; --yosun:#2F6B5A; --cizgi:#E0D8C8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--kagit); color:var(--murekkep);
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .serit { background:var(--orman); color:var(--kagit); padding:14px 20px;
+           display:flex; align-items:baseline; gap:10px; }
+  .serit b { font-family: Georgia, "Times New Roman", serif; font-size:19px;
+             letter-spacing:.4px; font-weight:600; }
+  .serit span { font-size:11.5px; opacity:.85; }
+  main { max-width:720px; margin:0 auto; padding:18px 18px 40px; }
+  .kart { background:var(--yuzey); border:1px solid var(--cizgi);
+          border-radius:12px; overflow:hidden; }
+  .foto { position:relative; background:#ddd8cc; }
+  .foto img { display:block; width:100%; height:auto; }
+  .rozet { position:absolute; left:12px; top:12px; background:var(--kehribar);
+           color:var(--murekkep); font-size:11.5px; font-weight:700;
+           padding:4px 10px; border-radius:20px; }
+  .govde { padding:16px 18px 18px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size:25px;
+       margin:0 0 6px; color:var(--orman); line-height:1.2; }
+  .alt { font-size:12px; color:var(--yosun); font-weight:600; margin-bottom:10px; }
+  p.metin { font-size:14px; line-height:1.55; margin:0 0 12px; }
+  .kunye { font-size:11.5px; color:var(--soluk); border-top:1px solid var(--cizgi);
+           padding-top:10px; }
+  .kunye a { color:var(--soluk); }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.7px;
+       color:var(--soluk); margin:22px 0 8px; }
+  .kanallar { display:flex; flex-wrap:wrap; gap:8px; }
+  .kanallar a { display:inline-block; text-decoration:none; font-size:13px;
+                font-weight:600; color:var(--orman); background:var(--yuzey);
+                border:1px solid var(--cizgi); border-radius:20px;
+                padding:7px 14px; }
+  .kanallar a:hover { border-color:var(--yosun); }
+  .uyari { font-size:11.5px; color:var(--soluk); margin-top:14px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="serit">
+  <b>I Like History</b>
+  <span>Geçtiğin her yerin bir hikâyesi var</span>
+</div>
+<main>
+  <div class="kart">
+    {% if gorsel %}
+    <div class="foto">
+      <img src="{{ gorsel }}" alt="{{ nokta.ad }}">
+      {% if arsiv and yil %}<div class="rozet">Arşiv · {{ yil }}</div>{% endif %}
+    </div>
+    {% endif %}
+    <div class="govde">
+      <h1>{{ nokta.ad }}</h1>
+      <div class="alt">{{ nokta.ilce or 'Ankara' }} · {{ nokta.kategori }}{% if yil %} · {{ yil }}{% endif %}</div>
+      <p class="metin">{{ metin }}</p>
+      <div class="kunye">Fotoğraf: {{ kunye }}</div>
+    </div>
+  </div>
+
+  <h2>Paylaş</h2>
+  <div class="kanallar">
+    {% for ad, adres in baglantilar.items() if ad not in ('gorsel', 'video') %}
+    <a href="{{ adres }}" rel="nofollow noopener" target="_blank">{{ ad }}</a>
+    {% endfor %}
+  </div>
+  <p class="uyari" style="margin-top:8px">
+    Instagram ve TikTok metin+bağlantı paylaşım adresi sunmuyor; gönderi
+    yalnız uygulamadan yükleniyor. Orada paylaşmak için yukarıdaki metni
+    kopyalayıp uygulamaya yapıştır, görsel olarak 1080 × 1080 kartı ya da
+    9:16 videoyu kullan.
+  </p>
+
+  {% if baglantilar.video %}
+  <h2>Kısa video (9:16)</h2>
+  <video src="{{ baglantilar.video }}" controls playsinline
+         style="width:100%;max-width:320px;border-radius:12px;border:1px solid var(--cizgi)"></video>
+  {% endif %}
+
+  <p class="uyari">
+    Bu sayfa tek bir fotoğrafı kendi çekim yılıyla gösterir. Aynı açıdan
+    çekilmediği için “o gün ile bugün karşılaştırması” olarak sunulmaz.
+    Uygulamada aç: <a href="{{ adres }}">{{ adres }}</a>
+  </p>
+</main>
+</body>
+</html>

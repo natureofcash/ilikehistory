@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from . import sorgular
+from . import sorgular, sosyal
 from .ayarlar import ayarlar
 from .semalar import (
     KisiDetay,
@@ -24,6 +24,7 @@ from .semalar import (
     NoktaListesi,
     Saglik,
     Sayfalama,
+    SosyalPaylasim,
     VeriSeti,
     YakinListesi,
 )
@@ -863,6 +864,18 @@ def medya_dosya(ad: str):
     return FileResponse(yol)
 
 
+@app.get("/medya-video/{ad}", tags=["sosyal"])
+def medya_video(ad: str):
+    """E5 çıktısı kısa videoyu servis eder (`server/yuklemeler/video/`)."""
+    guvenli = _guvenli_ad(ad)
+    if guvenli != ad or not guvenli.endswith(".mp4"):
+        raise HTTPException(status_code=404, detail="dosya bulunamadi")
+    yol = _yukleme_dizini() / "video" / guvenli
+    if not yol.is_file():
+        raise HTTPException(status_code=404, detail="dosya bulunamadi")
+    return FileResponse(yol, media_type="video/mp4")
+
+
 @app.post("/yonetim/medya/{medya_id}/sil", tags=["yonetim"])
 def yonetim_medya_sil(medya_id: str):
     """Medya satırını ve diskteki dosyasını siler."""
@@ -1116,4 +1129,109 @@ def yonetim_ses_sure(
         )
     return RedirectResponse(
         _donus_adresi(donus, "mesaj", f"{slug} suresi guncellendi"), status_code=303
+    )
+
+
+# --- E6: sosyal medya paylaşımı -------------------------------------------------
+
+
+def _sosyal_kayit(slug: str) -> dict:
+    """Noktanın paylaşım için gereken alanları; yoksa 404."""
+    kayit = sorgular.detay(slug)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
+    return kayit
+
+
+def _paylasim_medyasi(kayit: dict) -> dict | None:
+    """Paylaşılacak fotoğraf: önce arşiv (yılıyla), yoksa ilk onaylı fotoğraf."""
+    fotolar = [
+        m
+        for m in (kayit.get("medya") or [])
+        if m.get("tur") == "foto" and m.get("dogrulama") == "onaylandi"
+    ]
+    arsiv = [m for m in fotolar if m.get("arsiv_turu") == "arsiv"]
+    return (arsiv or fotolar or [None])[0]
+
+
+def _paylasim_videosu(slug: str) -> str | None:
+    """`db/video_uret.py` çıktısı varsa adresi."""
+    ad = f"{_guvenli_ad(slug)}.mp4"
+    yol = _yukleme_dizini() / "video" / ad
+    return f"/medya-video/{ad}" if yol.is_file() else None
+
+
+@app.get("/noktalar/{slug}/sosyal", response_model=SosyalPaylasim, tags=["sosyal"])
+def nokta_sosyal(slug: str) -> SosyalPaylasim:
+    """E6 — paylaşım başlığı, metni, künyesi, kanal bağlantıları."""
+    kayit = _sosyal_kayit(slug)
+    medya = _paylasim_medyasi(kayit)
+    yil = None
+    if medya and medya.get("cekim_at"):
+        yil = int(str(medya["cekim_at"])[:4])
+    arsiv = bool(medya and medya.get("arsiv_turu") == "arsiv")
+    adres = f"{ayarlar().web_taban.rstrip('/')}/?nokta={slug}"
+    baslik = sosyal.baslik_metni(kayit["ad"], kayit.get("ilce"), yil)
+    metin = sosyal.paylasim_metni(kayit["ad"], kayit.get("ilce"), yil, arsiv)
+    kunye = sosyal.kunye_metni(
+        (medya or {}).get("yukleyen"),
+        (medya or {}).get("lisans_metni"),
+        (medya or {}).get("lisans_url"),
+    )
+    gorsel = (medya or {}).get("dosya_yolu")
+    video = _paylasim_videosu(slug)
+    return SosyalPaylasim(
+        slug=slug,
+        baslik=baslik,
+        metin=metin,
+        kunye=kunye,
+        gorsel=gorsel,
+        video=video,
+        baglantilar=sosyal.baglantilar(adres, baslik, metin, gorsel, video),
+        onizleme=sosyal.onizleme_etiketi(baslik, metin, gorsel, adres),
+    )
+
+
+# --- E7: paylaşım önizleme sayfası (Open Graph) ---------------------------------
+
+
+@app.get("/paylas/{slug}", response_class=HTMLResponse, tags=["sosyal"])
+def paylas_sayfasi(request: Request, slug: str):
+    """E7 — sosyal medyanın önizleme çekebileceği herkese açık sayfa.
+
+    Sayfa tek noktayı gösterir; `og:` etiketleri kartın başlığını, metnini ve
+    fotoğrafını taşır. Fotoğraf arşivse yılı yazılır, "karşılaştırma" denmez.
+    """
+    kayit = _sosyal_kayit(slug)
+    medya = _paylasim_medyasi(kayit)
+    yil = int(str(medya["cekim_at"])[:4]) if medya and medya.get("cekim_at") else None
+    arsiv = bool(medya and medya.get("arsiv_turu") == "arsiv")
+    adres = f"{ayarlar().web_taban.rstrip('/')}/?nokta={slug}"
+    baslik = sosyal.baslik_metni(kayit["ad"], kayit.get("ilce"), yil)
+    metin = sosyal.paylasim_metni(kayit["ad"], kayit.get("ilce"), yil, arsiv)
+    kunye = sosyal.kunye_metni(
+        (medya or {}).get("yukleyen"),
+        (medya or {}).get("lisans_metni"),
+        (medya or {}).get("lisans_url"),
+    )
+    return _sablonlar.TemplateResponse(
+        request,
+        "paylas.html",
+        {
+            "nokta": kayit,
+            "baslik": baslik,
+            "metin": metin,
+            "kunye": kunye,
+            "gorsel": (medya or {}).get("dosya_yolu"),
+            "yil": yil,
+            "arsiv": arsiv,
+            "adres": adres,
+            "onizleme": sosyal.onizleme_etiketi(
+                baslik, metin, (medya or {}).get("dosya_yolu"), adres
+            ),
+            "baglantilar": sosyal.baglantilar(
+                adres, baslik, metin, (medya or {}).get("dosya_yolu"),
+                _paylasim_videosu(slug),
+            ),
+        },
     )
