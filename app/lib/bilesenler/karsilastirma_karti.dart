@@ -132,6 +132,8 @@ class _KarsilastirmaKartiState extends State<KarsilastirmaKarti> {
                 const SizedBox(height: 2),
                 Text('Bugün: ${guncel.kunye}',
                     style: TextStyle(fontSize: 10.5, color: context.r.soluk)),
+                const SizedBox(height: 6),
+                _AciNotu(arsiv: arsiv, guncel: guncel),
                 if (arsivler.length > 1) ...[
                   const SizedBox(height: 8),
                   Wrap(
@@ -171,6 +173,61 @@ class _KarsilastirmaKartiState extends State<KarsilastirmaKarti> {
       loadingBuilder: (_, child, ilerleme) => ilerleme == null
           ? child
           : Container(color: context.r.kagit),
+    );
+  }
+}
+
+/// İki kamera yönü arasındaki en küçük fark, 0–180 derece (E2).
+///
+/// Yön bilinmiyorsa `null` döner; açı uydurulmaz.
+double? aciFarki(double? a, double? b) {
+  if (a == null || b == null) return null;
+  final d = (a - b).abs() % 360;
+  return d > 180 ? 360 - d : d;
+}
+
+/// İki fotoğrafın kamera yönü karşılaştırması (E2).
+///
+/// Plan satır 187: aynı açıdan çekilmemiş fotoğraf gerçek zaman
+/// karşılaştırması gibi sunulmaz. Yön bilgisi yoksa "bilinmiyor" yazılır,
+/// açı uydurulmaz.
+class _AciNotu extends StatelessWidget {
+  const _AciNotu({required this.arsiv, required this.guncel});
+
+  final Medya arsiv;
+  final Medya guncel;
+
+  /// İki yön arasındaki en küçük fark, 0–180 derece.
+  static double? fark(double? a, double? b) => aciFarki(a, b);
+
+  @override
+  Widget build(BuildContext context) {
+    final f = fark(arsiv.kameraYonu, guncel.kameraYonu);
+    final (String metin, Color renk) = switch (f) {
+      null => ('Kamera açısı bilinmiyor — karşılaştırma değil, iki ayrı fotoğraf.',
+          context.r.soluk),
+      final d when d <= 20 => (
+          'Aynı yönden çekilmiş (fark ${d.round()}°).',
+          context.r.yosun
+        ),
+      final d when d <= 60 => (
+          'Yakın yönden çekilmiş (fark ${d.round()}°).',
+          context.r.yosun
+        ),
+      final d => (
+          'Farklı yönden çekilmiş (fark ${d.round()}°) — karşılaştırma değil.',
+          context.r.kiremit
+        ),
+    };
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(Icons.explore_outlined, size: 13, color: renk),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Text(metin, style: TextStyle(fontSize: 10.5, color: renk)),
+        ),
+      ],
     );
   }
 }

@@ -193,6 +193,10 @@ class MedyaKaydi(BaseModel):
         default=None,
         description="None = güncel fotoğraf, 'arsiv' = tarihî arşiv görseli",
     )
+    kamera_yonu: float | None = Field(
+        default=None,
+        description="Kameranın baktığı yön, 0–360 derece; E2 açı eşleşmesi",
+    )
     dogrulama: str = Field(
         default="bekliyor",
         description="bekliyor, onaylandi, reddedildi — C2 doğrulama kuyruğu",

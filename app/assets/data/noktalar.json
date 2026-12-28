@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Yayın durumu veritabanındaki icerik.yayin_durumu alanından okunmuştur.",
   "sehir": "Ankara",
-  "surum": 26,
+  "surum": 27,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -43,7 +43,8 @@
           "kaynak_url": null,
           "sanatci": "ilikehistory/db/model_uret.py",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -56,7 +57,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_in_1995,_castle_VB.jpg",
           "sanatci": "Valdemar Bednarz",
           "cekim_at": "1995-01-01T02:00:00+02:00",
-          "arsiv_turu": "arsiv"
+          "arsiv_turu": "arsiv",
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -69,7 +71,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Serveti_funun-1893-07-20-1_Ankara.jpg",
           "sanatci": "Servet-i Fünun Dergisi",
           "cekim_at": "1893-01-01T01:56:56+01:56:56",
-          "arsiv_turu": "arsiv"
+          "arsiv_turu": "arsiv",
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -82,7 +85,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Kalesi_giri%C5%9F.jpg",
           "sanatci": "LordReco",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -95,7 +99,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Castle,_early_1950s_(16851315102)_(Colourised).jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": "1950-01-01T02:00:00+02:00",
-          "arsiv_turu": "arsiv"
+          "arsiv_turu": "arsiv",
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -108,7 +113,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Kale_i%C3%A7.jpg",
           "sanatci": "LordReco",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -121,7 +127,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Castle.jpg",
           "sanatci": "Bernard Gagnon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -134,7 +141,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 49,
@@ -173,7 +181,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 31,
@@ -219,7 +228,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Arslanhane_Cami,_2019_13.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -232,7 +242,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Aslanhane_Camii_Columns_in_2014_15.jpg",
           "sanatci": "Dosseman",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -245,7 +256,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Arslanhani_Camii_Aussen.JPG",
           "sanatci": "Elelicht",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -258,7 +270,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 36,
@@ -304,7 +317,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 36,
@@ -343,7 +357,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 32,
@@ -373,7 +388,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Tarihi_Hamam%C3%B6n%C3%BC_Evleri,_Ankara.jpg",
           "sanatci": "BIG-K006",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -417,7 +433,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AugustusAnkara6.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -430,7 +447,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AugustusAnkara1.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -443,7 +461,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AugustusAnkara3.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -456,7 +475,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 43,
@@ -495,7 +515,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Haci_Bayram_Mosque_02.jpg",
           "sanatci": "Bernard Gagnon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -508,7 +529,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 36,
@@ -547,7 +569,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:J%C3%BClian_S%C3%BCtunu_01.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -560,7 +583,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraColumnFar.JPG",
           "sanatci": "Stephan Garcia",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -573,7 +597,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:J%C3%BClian_S%C3%BCtunu_03.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -586,7 +611,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 30,
@@ -615,7 +641,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Orange_roman_theatre.jpg",
           "sanatci": "The original uploader was ChrisO at English Wikipedia.",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "ilce": "Altındağ"
@@ -653,7 +680,8 @@
           "kaynak_url": null,
           "sanatci": "ilikehistory/db/model_uret.py",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -666,7 +694,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Roma_Hamam%C4%B1.jpg",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -679,7 +708,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Ancient_Roman_Bath_Sarcophagus.JPG",
           "sanatci": "Blcksprt",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -692,7 +722,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Ancient_Roman_Bath_sarcophagus%27s_inscription.JPG",
           "sanatci": "Blcksprt",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -705,7 +736,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 37,
@@ -744,7 +776,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumAlaca1.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -757,7 +790,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumAlaca3.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -770,7 +804,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumKargamisch.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -783,7 +818,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 26,
@@ -822,7 +858,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_(I._T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi_Binas%C4%B1),_2023_132.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -835,7 +872,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_(I._T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi_Binas%C4%B1),_2023_02.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -848,7 +886,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_(I._T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi_Binas%C4%B1),_2023_157.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -861,7 +900,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 45,
@@ -913,7 +953,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara-Turkey-viewP5280009.JPG",
           "sanatci": "Kafkasmurat",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -926,7 +967,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara-Turkey-viewP5280007.JPG",
           "sanatci": "Kafkasmurat",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -939,7 +981,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara-Turkey-viewP5280008.JPG",
           "sanatci": "Kafkasmurat",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -952,7 +995,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 41,
@@ -983,7 +1027,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Mehmet_Akif_Ersoy_m%C3%BCze_evi.JPG",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -1022,7 +1067,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Castle.jpg",
           "sanatci": "Bernard Gagnon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1035,7 +1081,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Kalesi_giri%C5%9F.jpg",
           "sanatci": "LordReco",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1048,7 +1095,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Kale_i%C3%A7.jpg",
           "sanatci": "LordReco",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1061,7 +1109,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 27
@@ -1105,7 +1154,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:G%C3%B6kyay_Vakf%C4%B1_Satran%C3%A7_M%C3%BCzesi,_2023_28.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -1154,7 +1204,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 30
@@ -1194,7 +1245,8 @@
           "kaynak_url": null,
           "sanatci": "ilikehistory/db/model_uret.py",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1207,7 +1259,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 35
@@ -1237,7 +1290,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:T%C3%BCrkiye_%C4%B0%C5%9F_Bankas%C4%B1_M%C3%BCzesi_logo.png",
           "sanatci": "Türkiye İş Bankası Museum",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -1276,7 +1330,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Avni_Lifij-Kara_G%C3%BCn.jpg",
           "sanatci": "Hüseyin Avni Lifij",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1289,7 +1344,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Almancesmesi.JPG",
           "sanatci": "Bedri Kullari",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1302,7 +1358,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 36
@@ -1349,7 +1406,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumAlaca3.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1362,7 +1420,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumAlaca1.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1375,7 +1434,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:AnkaraMuseumKargamisch.jpg",
           "sanatci": "Klaus-Peter Simon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1388,7 +1448,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 44
@@ -1418,7 +1479,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ulucanlar_Cezaevi_M%C3%BCzesi_Giri%C5%9Fi.jpg",
           "sanatci": "Aroyyo",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -1447,7 +1509,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_vak%C4%B1f_eserleri_m%C3%BCzesi.JPG",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -1503,7 +1566,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Erimtan_1.jpg",
           "sanatci": "Nedim Ardoğa",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1516,7 +1580,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Erimtan_2.jpg",
           "sanatci": "Nedim Ardoğa",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1529,7 +1594,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Erimtan.jpg",
           "sanatci": "Nedim Ardoğa",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1542,7 +1608,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 31
@@ -1624,7 +1691,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Kalesi_giri%C5%9F.jpg",
           "sanatci": "LordReco",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1637,7 +1705,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Kale_i%C3%A7.jpg",
           "sanatci": "LordReco",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -1650,7 +1719,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Castle.jpg",
           "sanatci": "Bernard Gagnon",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1663,7 +1733,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 32
@@ -1703,7 +1774,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kale,_Alt%C4%B1nda%C4%9F_(2023)_45.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1716,7 +1788,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 28
@@ -1746,7 +1819,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Rahmi_ko%C3%A7_m%C3%BCzesi.jpg",
           "sanatci": "Ahmetan",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -1806,7 +1880,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kelime_M%C3%BCzesi_109.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -1855,7 +1930,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kur%C5%9Funlu_Camii_%C4%B0%C3%A7inden.jpg",
           "sanatci": "Canercangul",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1868,7 +1944,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 29
@@ -1908,7 +1985,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Pirin%C3%A7_Han_-_panoramio.jpg",
           "sanatci": "Jorge Franganillo",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -1921,7 +1999,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 29
@@ -1951,7 +2030,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Hasan_Fehmi_Ata%C3%A7_Apartman%C4%B1,_2019_03.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2008,7 +2088,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Hatuniye_Fountain_(Hac%C4%B1_Bayram)_03.jpg",
           "sanatci": "Sadrettin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2047,7 +2128,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Roman_theater_in_1993.jpg",
           "sanatci": "Mark Landon (photographed in 1993; digitized in 2021)",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -2060,7 +2142,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Roma_Tiyatrosu.jpg",
           "sanatci": "Canercangul",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -2073,7 +2156,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:The_Roman_Theatre_of_Ancyra,_2nd_half_of_the_1st_century_AD_-_beg_of_the_2nd_century_AD,_Ankara,_Turkey_(25743100044).jpg",
           "sanatci": "Carole Raddato from Frankfurt, Germany",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -2086,7 +2170,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 30
@@ -2116,7 +2201,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Tomb_of_Karya%C4%9Fd%C4%B1_Hatun.jpg",
           "sanatci": "Nedim Ardoğa",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -2183,7 +2269,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Erzurumlu_Nafiz_Bey_Apartman%C4%B1.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2240,7 +2327,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Roman_Military_banner.svg",
           "sanatci": "Sonarpulse",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2269,7 +2357,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ataturk%27s_Mausoleum_(6225341313).jpg",
           "sanatci": "William Neuheisel from DC, US",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2298,7 +2387,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_U%C4%9Furmumcu_-_panoramio_(1).jpg",
           "sanatci": "halisyalcinkaya",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2327,7 +2417,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:%C4%B0hsan_Do%C4%9Framac%C4%B1_Heykeli.jpg",
           "sanatci": "AtheistGeorgian",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2384,7 +2475,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:H%C3%BCrriyet_Kulesi_2022-09-17_15.29.43_1792514596.JPG",
           "sanatci": "Canercangul",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2413,7 +2505,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Istiklal_Avenue_in_Istanbul_-_Turkey.jpg",
           "sanatci": "Mark Ahsmann",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2442,7 +2535,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:M%C3%BCdafaa-i_Hukuk_Kulesi_2020-01-15_11.31.03_1792141031.JPG",
           "sanatci": "Kemal KOZBAEV",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2471,7 +2565,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Torre_de_la_Rep%C3%BAblica_de_Atat%C3%BCrk,_Ankara,_Turqu%C3%ADa,_2024-10-03,_DD_79.jpg",
           "sanatci": "Diego Delso",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2500,7 +2595,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Orden-Pobeda-Marshal_Vasilevsky.jpg",
           "sanatci": "Фред Искендеров",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2529,7 +2625,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:23_Nisan_Kulesi_2020-01-15_11.30.38_1792136374.JPG",
           "sanatci": "Kemal KOZBAEV",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2558,7 +2655,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Torre_da_Paz.jpg",
           "sanatci": "Silvio Vicente, Igreja Bela Vista, São Paulo, Brasil",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2587,7 +2685,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Mehmet%C3%A7ik_Kulesi_2022-11-10_11.04.21_1793609378.JPG",
           "sanatci": "Canercangul",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2630,7 +2729,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Inonu_Ismet_(cropped).jpg",
           "sanatci": "Unknown. Official photo of President.",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2687,7 +2787,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Max_Planck_by_Hugo_Erfurth_1938cr_-_restoration1.jpg",
           "sanatci": "Hugo Erfurth",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2730,7 +2831,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg",
           "sanatci": "Charles_Darwin_seated.jpg: Henry Maull (1829–1914) and John Fox (1832–1907) (Maull &amp; Fox) [3]\nderivative work: Beao",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2759,7 +2861,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Enrico_Fermi_1943-49.jpg",
           "sanatci": "Department of Energy-Office of Public Affairs, restored by Yann",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2788,7 +2891,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ernest_Rutherford_LOC.jpg",
           "sanatci": "George Grantham Bain Collection (Library of Congress)",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2817,7 +2921,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Oppenheimer_(cropped).jpg",
           "sanatci": "Unknown authorUnknown author",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2846,7 +2951,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Curie_and_Poincare_1911_Solvay.jpg",
           "sanatci": null,
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2875,7 +2981,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:The_Shannon_Portrait_of_the_Hon_Robert_Boyle.jpg",
           "sanatci": "Johann Kerseboom",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2904,7 +3011,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Wolfgang_Pauli_ETH-Bib_Portr_01042.jpg",
           "sanatci": "Bettina Katzenstein / ETH Zürich",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -2961,7 +3069,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Jinnah1945c.jpg",
           "sanatci": "Unknown authorUnknown author",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3018,7 +3127,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg",
           "sanatci": "Unknown authorUnknown author",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3047,7 +3157,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg",
           "sanatci": "Godfrey Kneller",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3090,7 +3201,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Turkey-Greece-Bulgaria_on_Treaty_of_Lausanne.png",
           "sanatci": null,
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3119,7 +3231,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%81%D1%82%D1%80%D0%B5%D1%87%D0%B0_%D1%81_%D0%9D%D1%83%D1%80%D1%81%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%BE%D0%BC_%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D1%8B%D0%BC_(2025-05-29)_3_(cropped).jpg",
           "sanatci": "Official website of the President of Russia",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3190,7 +3303,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Mehmet_Akif_Ersoy_m%C3%BCze_evi.JPG",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -3236,7 +3350,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Tonyukuk-%C3%B6zg%C3%BCn_yaz%C4%B1m.JPG",
           "sanatci": "Onur.kaptan",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3265,7 +3380,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Bilge_Tonyukuk_-_Orkhon_Inscriptions.jpeg",
           "sanatci": "Vezirtonyukuk",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3294,7 +3410,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kultigin_Monument_of_Orkhon_Inscriptions.jpeg",
           "sanatci": "Vezirtonyukuk",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -3375,7 +3492,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Leyla_Gencer_An%C4%B1t%C4%B1.jpg",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3418,7 +3536,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Muhsinertu%C4%9Frul.JPG",
           "sanatci": "Vikiçizer",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3447,7 +3566,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Tankut_Oktem.tif",
           "sanatci": "Oylum Öktem İşözen",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3476,7 +3596,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Mustafa_Kemal_Ataturk_Reforma_Mex_D.F.jpg",
           "sanatci": "Sarumo74",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3505,7 +3626,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg",
           "sanatci": "Unknown authorUnknown author",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3534,7 +3656,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Milli_M%C3%BCcadelede_Atat%C3%BCrk_Konutu_ve_Demiryollar%C4%B1_M%C3%BCzesi.jpg",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3563,7 +3686,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Museum_of_Ataturk40.JPG",
           "sanatci": "Sanjageni",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3592,7 +3716,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:An%C4%B1tkabir,_An%C4%B1ttepe_09.jpg",
           "sanatci": "puffin11k",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3635,7 +3760,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Cin_Ali_museum.jpg",
           "sanatci": "Pedro",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -3688,7 +3814,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Pembe_K%C3%B6%C5%9Fk_-_%C4%B0smet_%C4%B0n%C3%B6n%C3%BC%27n%C3%BCn_Evi.jpg",
           "sanatci": "Nurperix",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3731,7 +3858,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Mehmet_Akif_Ersoy_m%C3%BCze_evi.JPG",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -3788,7 +3916,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:ODT%C3%9C_Bilim_ve_Teknoloji_M%C3%BCzesi.jpg",
           "sanatci": "Veritas-tr",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -3851,7 +3980,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:CerModern_02.jpg",
           "sanatci": "Sadrettin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -3864,7 +3994,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 31
@@ -3908,7 +4039,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Devlet_Mezarl%C4%B1%C4%9F%C4%B1_Ota%C4%9F.JPG",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "kaynaklar": [
@@ -3954,7 +4086,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_(2026-12-19).jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4011,7 +4144,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:15_July_Square_Izmir.jpg",
           "sanatci": "Btian P. Dorsam",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4064,7 +4198,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_in_Turkey.svg",
           "sanatci": "TUBS",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -4077,7 +4212,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 33
@@ -4107,7 +4243,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:15_temmuz_station_(2).jpg",
           "sanatci": "Alikam1896",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4216,7 +4353,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Bin_Tepe,_large_tumulus.jpg",
           "sanatci": "Jona Lendering",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -4229,7 +4367,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 26
@@ -4259,7 +4398,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Yumurtatepe_T%C3%BCm%C3%BCl%C3%BCs%C3%BC%27nden_%C3%A7ekilmi%C5%9F_bir_foto%C4%9Fraf.jpg",
           "sanatci": "Reality",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4316,7 +4456,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kore_Sava%C5%9F%C4%B1_An%C4%B1t%C4%B1,_Ankara.jpg",
           "sanatci": "Modern primat",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4369,7 +4510,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Alt%C4%B1nk%C3%B6y_A%C3%A7%C4%B1k_Hava_M%C3%BCzesi_03.jpg",
           "sanatci": "gokhanksm",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -4382,7 +4524,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 31
@@ -4412,7 +4555,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Roman_Baths_3315.jpg",
           "sanatci": "Dosseman",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4455,7 +4599,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Banque_Imperial_Ottomane.jpg",
           "sanatci": "E4024",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4484,7 +4629,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Turkey_adm_location_map.svg",
           "sanatci": "NordNordWest",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4523,7 +4669,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:PTT_Pul_M%C3%BCzesi,_2023_08.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -4536,7 +4683,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 30
@@ -4566,7 +4714,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:T%C3%BCrkHavaKurumuM%C3%BCzesiGiri%C5%9F.jpg",
           "sanatci": "Nosferatü",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4605,7 +4754,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:20141231_142225_Ankara_palas.jpg",
           "sanatci": "Kafkasmurat",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -4618,7 +4768,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:1928_11_29_Serveti_Funun_Meclis_Binasi_1.jpg",
           "sanatci": "Servet-i Fünun Dergisi",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -4631,7 +4782,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:1928_11_29_Serveti_Funun_Meclis_Binasi_2.jpg",
           "sanatci": "Servet-i Fünun Dergisi",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -4644,7 +4796,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 35
@@ -4674,7 +4827,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Eski_Mehmet%C3%A7ik_Gazinosu,_Kurtulu%C5%9F_Sava%C5%9F%C4%B1_M%C3%BCzesi_yan%C4%B1_(2007).jpg",
           "sanatci": "brewbooks",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4703,7 +4857,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Eski_Osmanl%C4%B1_Bankas%C4%B1,_K%C4%B1rklareli_-_Greek_Plaque_in_the_Shutter_20260223_134033.jpg",
           "sanatci": "Alicembasli",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4732,7 +4887,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ziraat_Bank_Museum_2.jpg",
           "sanatci": "Celal Erdogdu",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     },
@@ -4771,7 +4927,8 @@
           "kaynak_url": null,
           "sanatci": "ilikehistory/db/model_uret.py",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -4784,7 +4941,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Palas.JPG",
           "sanatci": "Vikiçizer",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -4797,7 +4955,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Palas_Frontal.jpg",
           "sanatci": "Hajo-Muc",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -4810,7 +4969,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:IMG-20180928-WA0055_31.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         },
         {
           "tur": "foto",
@@ -4823,7 +4983,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:DE20002_Ankara.jpg",
           "sanatci": "Phil Wormald collection",
           "cekim_at": "1969-01-01T02:00:00+02:00",
-          "arsiv_turu": "arsiv"
+          "arsiv_turu": "arsiv",
+          "kamera_yonu": null
         },
         {
           "tur": "ses",
@@ -4836,7 +4997,8 @@
           "kaynak_url": null,
           "sanatci": "edge-tts tr-TR-EmelNeural",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ],
       "anlatim_suresi_sn": 35
@@ -4894,7 +5056,8 @@
           "kaynak_url": "https://commons.wikimedia.org/wiki/File:Ankara_Para%C5%9F%C3%BCt_Kulesi,_Ankara_(24.03.2023)_107.jpg",
           "sanatci": "Gargarapalvin",
           "cekim_at": null,
-          "arsiv_turu": null
+          "arsiv_turu": null,
+          "kamera_yonu": null
         }
       ]
     }

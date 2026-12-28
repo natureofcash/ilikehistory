@@ -150,7 +150,7 @@ def detay(slug: str) -> dict | None:
         """
         SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
                lisans_metni, lisans_url, kaynak_url, yukleyen, dogrulama,
-               cekim_at, arsiv_turu
+               cekim_at, arsiv_turu, kamera_yonu
         FROM medya
         WHERE nokta_id = %(nokta_id)s::uuid
         ORDER BY tur, olusturma_at
@@ -282,7 +282,7 @@ def nokta_medya(slug: str) -> list[dict] | None:
         """
         SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
                lisans_metni, lisans_url, kaynak_url, yukleyen, cekim_at,
-               arsiv_turu
+               arsiv_turu, kamera_yonu
         FROM medya
         WHERE nokta_id = %(nokta_id)s::uuid
         ORDER BY tur, olusturma_at

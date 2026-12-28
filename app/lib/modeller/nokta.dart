@@ -195,6 +195,10 @@ class Medya {
   /// `null` = güncel fotoğraf, `arsiv` = tarihî arşiv görseli.
   final String? arsivTuru;
 
+  /// Fotoğrafın çekildiği kamera yönü, 0–360 derece. Bilinmiyorsa `null`;
+  /// E2 — açı eşleşmesi bu alandan hesaplanır.
+  final double? kameraYonu;
+
   const Medya({
     required this.tur,
     required this.dosyaYolu,
@@ -207,6 +211,7 @@ class Medya {
     this.yukleyen,
     this.cekimAt,
     this.arsivTuru,
+    this.kameraYonu,
   });
 
   factory Medya.fromJson(Map<String, dynamic> j, {String? taban}) {
@@ -225,6 +230,7 @@ class Medya {
       yukleyen: (j['sanatci'] as String?) ?? (j['yukleyen'] as String?),
       cekimAt: j['cekim_at'] as String?,
       arsivTuru: j['arsiv_turu'] as String?,
+      kameraYonu: (j['kamera_yonu'] as num?)?.toDouble(),
     );
   }
 

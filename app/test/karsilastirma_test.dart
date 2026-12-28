@@ -136,7 +136,95 @@ void main() {
       expect(find.text('Geçmiş ve bugün'), findsOneWidget);
     });
   });
+
+  group('E2 — kamera açısı', () {
+    test('kamera_yonu JSONdan okunur', () {
+      final m = Medya.fromJson({
+        'tur': 'foto',
+        'dosya_yolu': 'https://ornek.test/a.jpg',
+        'lisans': 'cc_by',
+        'lisans_metni': 'CC BY 4.0',
+        'arsiv_turu': 'arsiv',
+        'kamera_yonu': 45.5,
+      });
+      expect(m.kameraYonu, 45.5);
+    });
+
+    test('kamera_yonu yoksa null kalır, sıfır uydurulmaz', () {
+      final m = Medya.fromJson({
+        'tur': 'foto',
+        'dosya_yolu': 'https://ornek.test/b.jpg',
+        'lisans': 'cc_by',
+        'lisans_metni': 'CC BY 4.0',
+      });
+      expect(m.kameraYonu, isNull);
+    });
+
+    test('açı farkı 180 dereceyi geçmez', () {
+      expect(aciFarki(350, 10), 20);
+      expect(aciFarki(10, 350), 20);
+      expect(aciFarki(0, 180), 180);
+      expect(aciFarki(90, 90), 0);
+    });
+
+    test('yön bilinmiyorsa fark hesaplanmaz', () {
+      expect(aciFarki(null, 45), isNull);
+      expect(aciFarki(45, null), isNull);
+      expect(aciFarki(null, null), isNull);
+    });
+
+    testWidgets('yön yoksa "bilinmiyor" yazar', (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+      )));
+      await tester.pump();
+      expect(find.textContaining('Kamera açısı bilinmiyor'), findsOneWidget);
+    });
+
+    testWidgets('aynı yönde "aynı yönden" yazar', (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950, yon: 40),
+          _foto('https://ornek.test/b.jpg', yon: 50),
+        ]),
+      )));
+      await tester.pump();
+      expect(find.textContaining('Aynı yönden çekilmiş'), findsOneWidget);
+    });
+
+    testWidgets('farklı yönde "karşılaştırma değil" yazar', (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950, yon: 0),
+          _foto('https://ornek.test/b.jpg', yon: 150),
+        ]),
+      )));
+      await tester.pump();
+      expect(find.textContaining('Farklı yönden çekilmiş'), findsOneWidget);
+    });
+  });
 }
+
+Map<String, dynamic> _foto(String adres,
+        {bool arsiv = false, int? yil, double? yon}) =>
+    {
+      'tur': 'foto',
+      'dosya_yolu': adres,
+      'lisans': 'cc_by',
+      'lisans_metni': 'CC BY 4.0',
+      'dogrulama': 'onaylandi',
+      if (arsiv) 'arsiv_turu': 'arsiv',
+      if (yil != null) 'cekim_at': '$yil-01-01T00:00:00Z',
+      if (yon != null) 'kamera_yonu': yon,
+    };
+
+Widget _sarmal(Widget cocuk) => MaterialApp(
+      theme: mvTema(),
+      home: Scaffold(body: SingleChildScrollView(child: cocuk)),
+    );
 
 Map<String, dynamic> _medya(String adres, {int? yil}) => {
       'tur': 'foto',
