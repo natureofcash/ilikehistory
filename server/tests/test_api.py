@@ -1845,3 +1845,33 @@ def test_veri_seti_bolumler(istemci):
         ]
         assert len(bolumlu) == 4, n["id"]
         assert all(m.get("sure_sn") for m in bolumlu)
+
+
+def test_yonetim_kapisi(istemci):
+    """ILH_YONETIM=0 iken yönetim uçları 404 döner, okuma uçları açık kalır."""
+    from app.ayarlar import ayarlar
+
+    eski = ayarlar().yonetim
+    try:
+        ayarlar().yonetim = False
+        assert istemci.get("/yonetim").status_code == 404
+        assert istemci.get("/yonetim/dogrulama").status_code == 404
+        assert istemci.get("/yonetim/yayin").status_code == 404
+        assert istemci.get("/yonetim/ses").status_code == 404
+        # Okuma uçları ve ses dosyaları kapanmaz.
+        assert istemci.get("/saglik").status_code == 200
+        assert istemci.get("/veri-seti").status_code == 200
+    finally:
+        ayarlar().yonetim = eski
+
+
+def test_yonetim_acikken_200(istemci):
+    """Varsayılan ayarda panel açık; kapı yanlışlıkla kapatmıyor."""
+    from app.ayarlar import ayarlar
+
+    eski = ayarlar().yonetim
+    try:
+        ayarlar().yonetim = True
+        assert istemci.get("/yonetim").status_code == 200
+    finally:
+        ayarlar().yonetim = eski

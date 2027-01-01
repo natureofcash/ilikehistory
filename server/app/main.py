@@ -9,7 +9,12 @@ from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import (
+    FileResponse,
+    HTMLResponse,
+    PlainTextResponse,
+    RedirectResponse,
+)
 from fastapi.templating import Jinja2Templates
 
 from . import sorgular, sosyal
@@ -55,6 +60,20 @@ app.add_middleware(
     allow_methods=["GET"],
     allow_headers=["*"],
 )
+
+
+# Yönetim paneli uçlarında kimlik doğrulama yok (localhost varsayımı). Saha
+# sunucusunda `ILH_YONETIM=0` ile bu uçlar kapanır; istek 404 alır.
+# `/medya-dosya` ve `/medya-video` kapanmaz: ses oynatma ve paylaşım önizlemesi
+# bu uçları kullanır.
+_YONETIM_YOLU = "/yonetim"
+
+
+@app.middleware("http")
+async def yonetim_kapisi(request: Request, call_next):
+    if not ayarlar().yonetim and request.url.path.startswith(_YONETIM_YOLU):
+        return PlainTextResponse("Not Found", status_code=404)
+    return await call_next(request)
 
 
 @app.get("/saglik", response_model=Saglik, tags=["sistem"])

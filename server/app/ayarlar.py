@@ -37,6 +37,10 @@ class Ayarlar(BaseSettings):
     yukleme_dizini: str = "yuklemeler"
     en_yuksek_dosya_mb: int = 25
 
+    # Yönetim paneli (HTML). Saha sunucusunda kapatılır: panelde kimlik
+    # doğrulama yok, uçlar localhost varsayımıyla yazıldı.
+    yonetim: bool = True
+
     @property
     def dsn(self) -> str:
         parola = f":{self.db_sifre}" if self.db_sifre else ""
