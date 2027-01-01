@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 29', () async {
+  test('veri seti 150 nokta ve surum 31', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 29);
+    expect(veri['surum'], 31);
     expect(noktalar.length, 150);
   });
 
@@ -134,11 +134,11 @@ void main() {
     }
   });
 
-  test('medya künyesi 99 noktada ve 163 satır', () {
+  test('medya künyesi 99 noktada ve 283 satır', () {
     final medyali = noktalar.where((n) => n.medya.isNotEmpty).toList();
     expect(medyali.length, 99);
     final satir = noktalar.fold<int>(0, (t, n) => t + n.medya.length);
-    expect(satir, 163);
+    expect(satir, 283);
     for (final n in medyali) {
       for (final m in n.medya) {
         if (m.tur != 'foto') continue;
@@ -168,7 +168,36 @@ void main() {
         expect(n.sesliAnlatim, isNull, reason: '${n.ad}: sesliAnlatim dolu');
       }
     }
-    expect(sesli, 30);
+    // 30 tek parça ses (onaylı) + 120 bölüm sesi (onay bekliyor).
+    expect(sesli, 150);
+  });
+
+  test('bölümlü anlatım 30 noktada dört bölüm', () {
+    final bolumlu = noktalar.where((n) => n.bolumler.isNotEmpty).toList();
+    expect(bolumlu.length, 30);
+    var bolum = 0;
+    var sesliBolum = 0;
+    for (final n in bolumlu) {
+      expect(n.bolumler.length, 4, reason: n.ad);
+      bolum += n.bolumler.length;
+      for (final b in n.bolumler) {
+        expect(b.baslik.isNotEmpty, isTrue, reason: n.ad);
+        expect(b.metin.isNotEmpty, isTrue, reason: n.ad);
+      }
+      final parcalar = n.sesParcalari;
+      expect(parcalar.length, 4, reason: '${n.ad}: ses parçası');
+      expect([for (final p in parcalar) p.bolumSira], [0, 1, 2, 3],
+          reason: n.ad);
+      for (final p in parcalar) {
+        expect(p.sureSn, isNotNull, reason: '${n.ad}: bölüm süresi');
+        sesliBolum++;
+      }
+      final toplam =
+          parcalar.fold<int>(0, (t, p) => t + (p.sureSn ?? 0));
+      expect(toplam, n.anlatimSuresiSn, reason: '${n.ad}: süre toplamı');
+    }
+    expect(bolum, 120);
+    expect(sesliBolum, 120);
   });
 
   test('sesli anlatimi olan nokta sayisi 30 ve sureleri olculu', () {
@@ -194,7 +223,7 @@ void main() {
         );
       }
     }
-    expect(satir, 163);
+    expect(satir, 283);
   });
 
   test('fotograf kunyesi onayli ve kaynak adresi tasiyor', () {

@@ -157,17 +157,30 @@ def detay(slug: str) -> dict | None:
     )
 
     # Medya: foto, ses, video, belge, AR modeli. Lisans künyesiyle birlikte.
+    # Bölümlü ses (1+2+3): `bolum_sira` / `bolum_baslik` / `sure_sn` de taşınır.
     nokta["medya"] = sorgula(
         """
         SELECT id::text AS id, tur, dosya_yolu, lisans, lisans_surum,
                lisans_metni, lisans_url, kaynak_url, yukleyen, dogrulama,
-               cekim_at, arsiv_turu, kamera_yonu
+               cekim_at, arsiv_turu, kamera_yonu, bolum_sira, bolum_baslik,
+               sure_sn
         FROM medya
         WHERE nokta_id = %(nokta_id)s::uuid
-        ORDER BY tur, olusturma_at
+        ORDER BY tur, bolum_sira NULLS FIRST, olusturma_at
         """,
         {"nokta_id": nokta["id"]},
     )
+
+    # Anlatımın başlıklı dilimleri; yoksa NULL.
+    bolum = sorgula_tek(
+        """
+        SELECT bolumler
+        FROM icerik
+        WHERE nokta_id = %(nokta_id)s::uuid AND dil = 'tr'
+        """,
+        {"nokta_id": nokta["id"]},
+    )
+    nokta["bolumler"] = bolum["bolumler"] if bolum else None
     return nokta
 
 
@@ -1090,10 +1103,11 @@ def toplu_noktalar() -> list[dict]:
         """
         SELECT nokta_id::text AS nokta_id, id::text AS id, tur, dosya_yolu,
                lisans, lisans_surum, lisans_metni, lisans_url, kaynak_url,
-               yukleyen, dogrulama, cekim_at, arsiv_turu
+               yukleyen, dogrulama, cekim_at, arsiv_turu, kamera_yonu,
+               bolum_sira, bolum_baslik, sure_sn
         FROM medya
         WHERE nokta_id = ANY(%(kimlikler)s::uuid[])
-        ORDER BY tur, olusturma_at
+        ORDER BY tur, bolum_sira NULLS FIRST, olusturma_at
         """,
         {"kimlikler": kimlikler},
     ):
@@ -1132,9 +1146,22 @@ def toplu_noktalar() -> list[dict]:
     ):
         videolar[v.pop("nokta_id")].append(v)
 
+    # Anlatım bölümleri: metnin başlıklı dilimleri (1+2+3).
+    bolumler: dict[str, object] = {k: None for k in kimlikler}
+    for b in sorgula(
+        """
+        SELECT nokta_id::text AS nokta_id, bolumler
+        FROM icerik
+        WHERE dil = 'tr' AND nokta_id = ANY(%(kimlikler)s::uuid[])
+        """,
+        {"kimlikler": kimlikler},
+    ):
+        bolumler[b["nokta_id"]] = b["bolumler"]
+
     for s in satirlar:
         s["dis_icerik"] = dis.get(s["id"], [])
         liste = videolar.get(s["id"], [])
         s["youtube"] = liste
         s["youtube_ref"] = liste[0] if liste else None
+        s["bolumler"] = bolumler.get(s["id"])
     return satirlar

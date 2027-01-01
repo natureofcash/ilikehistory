@@ -48,12 +48,36 @@ class Nokta {
   /// Foto, ses, video, belge ve AR kayıtları; lisans künyesiyle.
   final List<Medya> medya;
 
+  /// Anlatımın başlıklı dilimleri (`icerik.bolumler`). Boşsa metin tek
+  /// parçadır; oynatıcı o zaman tek dosya çalar.
+  final List<Bolum> bolumler;
+
   /// Dinlenebilir sesli anlatım: onaylanmış ilk `ses` kaydı; yoksa null.
+  /// Bölümlü ses varsa ilk bölüm döner.
   Medya? get sesliAnlatim {
     for (final m in medya) {
       if (m.oynatilabilirSes) return m;
     }
     return null;
+  }
+
+  /// Bölüm sırasına göre onaylı ses kayıtları. Bölümlü ses yoksa boş liste.
+  List<Medya> get sesBolumleri {
+    final liste = medya
+        .where((m) => m.oynatilabilirSes && m.bolumSira != null)
+        .toList();
+    liste.sort((a, b) => a.bolumSira!.compareTo(b.bolumSira!));
+    return List.unmodifiable(liste);
+  }
+
+  /// Bölümlü ses var mı: en az iki onaylı bölüm sesi.
+  bool get bolumluSes => sesBolumleri.length >= 2;
+
+  /// Oynatıcının çalacağı parçalar: bölümlü ses varsa bölümler, yoksa tek ses.
+  List<Medya> get sesParcalari {
+    if (bolumluSes) return sesBolumleri;
+    final tek = sesliAnlatim;
+    return tek == null ? const [] : List.unmodifiable([tek]);
   }
 
   const Nokta({
@@ -80,6 +104,7 @@ class Nokta {
     this.youtube = const [],
     this.disIcerik = const [],
     this.medya = const [],
+    this.bolumler = const [],
   });
 
   factory Nokta.fromJson(Map<String, dynamic> j, {String? medyaTaban}) {
@@ -130,6 +155,11 @@ class Nokta {
               ?.whereType<Map>()
               .map((e) => Medya.fromJson(Map<String, dynamic>.from(e),
                   taban: medyaTaban))
+              .toList() ??
+          const [],
+      bolumler: (j['bolumler'] as List?)
+              ?.whereType<Map>()
+              .map((e) => Bolum.fromJson(Map<String, dynamic>.from(e)))
               .toList() ??
           const [],
     );
@@ -218,6 +248,15 @@ class Medya {
   /// E2 — açı eşleşmesi bu alandan hesaplanır.
   final double? kameraYonu;
 
+  /// Ses kaydının ait olduğu bölüm sırası (0 tabanlı). Tek parça seste null.
+  final int? bolumSira;
+
+  /// Ses kaydının bölüm başlığı; `bolumSira` doluysa dolu.
+  final String? bolumBaslik;
+
+  /// Ses kaydının süresi, saniye; ölçülmemişse null.
+  final int? sureSn;
+
   const Medya({
     required this.tur,
     required this.dosyaYolu,
@@ -231,6 +270,9 @@ class Medya {
     this.cekimAt,
     this.arsivTuru,
     this.kameraYonu,
+    this.bolumSira,
+    this.bolumBaslik,
+    this.sureSn,
   });
 
   factory Medya.fromJson(Map<String, dynamic> j, {String? taban}) {
@@ -250,6 +292,9 @@ class Medya {
       cekimAt: j['cekim_at'] as String?,
       arsivTuru: j['arsiv_turu'] as String?,
       kameraYonu: (j['kamera_yonu'] as num?)?.toDouble(),
+      bolumSira: (j['bolum_sira'] as num?)?.toInt(),
+      bolumBaslik: j['bolum_baslik'] as String?,
+      sureSn: (j['sure_sn'] as num?)?.toInt(),
     );
   }
 
@@ -297,6 +342,24 @@ class Medya {
     final ab = parcalar[parcalar.length - 2];
     return '${u.scheme}://${u.host}$onek/thumb/$a/$ab/$ad/500px-$ad';
   }
+}
+
+/// Anlatımın başlıklı bir dilimi (`icerik.bolumler`).
+///
+/// Bölümler tam metnin dilimleridir; ayrı yazılmış ikinci bir metin yoktur.
+/// Ses her bölümden ayrı üretilir, oynatıcı bölümleri sırayla çalar.
+class Bolum {
+  final String baslik;
+  final String metin;
+
+  const Bolum({required this.baslik, required this.metin});
+
+  factory Bolum.fromJson(Map<String, dynamic> j) => Bolum(
+        baslik: (j['baslik'] as String?) ?? '',
+        metin: (j['metin'] as String?) ?? '',
+      );
+
+  bool get gecerli => baslik.isNotEmpty && metin.isNotEmpty;
 }
 
 /// Dış içerik kaydı: bir noktaya bağlı haber, belgesel, araştırma, etkinlik,

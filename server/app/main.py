@@ -1165,13 +1165,18 @@ def _sosyal_kayit(slug: str) -> dict:
 
 
 def _paylasim_medyasi(kayit: dict) -> dict | None:
-    """Paylaşılacak fotoğraf: önce arşiv (yılıyla), yoksa ilk onaylı fotoğraf."""
+    """Paylaşılacak fotoğraf: önce en eski arşiv (yılıyla), yoksa ilk onaylı fotoğraf.
+
+    Arşiv satırlarının `olusturma_at` değeri aynı olduğu için liste sırası
+    belirsizdi; seçim `cekim_at`a göre en eskiden yapılır.
+    """
     fotolar = [
         m
         for m in (kayit.get("medya") or [])
         if m.get("tur") == "foto" and m.get("dogrulama") == "onaylandi"
     ]
     arsiv = [m for m in fotolar if m.get("arsiv_turu") == "arsiv"]
+    arsiv.sort(key=lambda m: str(m.get("cekim_at") or "9999"))
     return (arsiv or fotolar or [None])[0]
 
 

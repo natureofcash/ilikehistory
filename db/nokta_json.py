@@ -30,8 +30,14 @@ DSN = os.environ.get(
 )
 JSON_YOLU = Path(__file__).resolve().parent.parent / "app" / "assets" / "data" / "noktalar.json"
 
-# JSON'a taşınan nokta düzeyi alanlar.
-ALANLAR = ("ad", "kategori", "donem", "ilce", "sehir", "enlem", "boylam", "ozet")
+# JSON'a taşınan nokta düzeyi alanlar. `bolumler` anlatımın başlıklı
+# dilimleridir (1+2+3); `aciklama` burada yazılmaz (db/icerik_json.py'nin işi).
+ALANLAR = ("ad", "kategori", "donem", "ilce", "sehir", "enlem", "boylam",
+          "ozet", "bolumler")
+
+# Veritabanındaki yer tutucu açıklama JSON'a taşınmaz: uygulama "anlatım yok"
+# durumunu alanın yokluğuyla anlar.
+YER_TUTUCU = "[Anlatım henüz yazılmadı"
 
 
 def main() -> int:
@@ -54,12 +60,12 @@ def main() -> int:
             db = {s["slug"]: s for s in cur.fetchall()}
             cur.execute(
                 """
-                SELECT n.slug, i.ozet
+                SELECT n.slug, i.ozet, i.aciklama, i.bolumler
                 FROM icerik i JOIN nokta n ON n.id = i.nokta_id
                 WHERE i.dil = 'tr'
                 """
             )
-            ozetler = {s["slug"]: s["ozet"] for s in cur.fetchall()}
+            icerikler = {s["slug"]: s for s in cur.fetchall()}
 
     degisen: list[tuple[str, str, object, object]] = []
     for nokta in veri["noktalar"]:
@@ -69,8 +75,8 @@ def main() -> int:
             print(f"  ! {slug}: veritabaninda yok, atlandi")
             continue
         for alan in ALANLAR:
-            if alan == "ozet":
-                yeni = ozetler.get(slug)
+            if alan in ("ozet", "bolumler"):
+                yeni = (icerikler.get(slug) or {}).get(alan)
             else:
                 yeni = kaynak[alan]
             if yeni is None:
@@ -78,6 +84,12 @@ def main() -> int:
             if nokta.get(alan) != yeni:
                 degisen.append((slug, alan, nokta.get(alan), yeni))
                 nokta[alan] = yeni
+
+        # Yer tutucu açıklama JSON'da durmaz; varsa temizlenir.
+        mevcut = nokta.get("aciklama")
+        if isinstance(mevcut, str) and mevcut.startswith(YER_TUTUCU):
+            degisen.append((slug, "aciklama", mevcut, None))
+            nokta.pop("aciklama", None)
 
     for slug, alan, eski, yeni in degisen:
         print(f"  ~ {slug}.{alan}: {eski!r} -> {yeni!r}")

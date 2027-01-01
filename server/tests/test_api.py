@@ -1438,25 +1438,69 @@ def test_ses_panosu(ses_istemci):
     assert "ses kaydı" in yanit.text
 
 
-def test_ses_suzgecleri(ses_istemci):
-    """Sesli/sessiz süzgeci ses satırı eklenince değişir."""
-    sessiz = ses_istemci.get("/yonetim/ses?durum=sessiz").text
-    assert "120 kayıt" in sessiz
+def _sayi(html: str) -> int:
+    """Sayfadaki "N kayıt" sayısını okur."""
+    import re
 
+    bulunan = re.search(r"(\d+) kayıt", html)
+    assert bulunan, "sayfada kayıt sayacı yok"
+    return int(bulunan.group(1))
+
+
+def _db_ses_sayisi(durum: str | None = None) -> int:
+    """Veritabanından sesli nokta sayısı; süzgeçle aynı tanım."""
+    from app.veritabani import sorgula_tek
+
+    if durum == "sesli":
+        kosul = "EXISTS (SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'ses')"
+    elif durum == "sessiz":
+        kosul = "NOT EXISTS (SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'ses')"
+    else:
+        kosul = (
+            "EXISTS (SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'ses' "
+            f"AND m.dogrulama = '{durum}')"
+        )
+    satir = sorgula_tek(f"SELECT count(*) AS toplam FROM nokta n WHERE {kosul}")
+    return int(satir["toplam"]) if satir else 0
+
+
+def test_ses_suzgecleri(ses_istemci):
+    """Sesli/sessiz süzgeci ses satırı eklenince değişir.
+
+    Sayılar veritabanından okunur: bölümlü ses üretimi satır ekledikçe sabit
+    sayıya bağlı test kırılıyordu (120 bölüm sesi `bekliyor` olarak girdi).
+    """
+    sessiz_once = _sayi(ses_istemci.get("/yonetim/ses?durum=sessiz").text)
+    assert sessiz_once == _db_ses_sayisi("sessiz")
+    sesli_once = _db_ses_sayisi("sesli")
+
+    # Sesli noktaya ikinci ses satırı: nokta sayıları değişmez.
     _ses_ekle("ankara-kalesi")
     try:
-        sesli = ses_istemci.get("/yonetim/ses?durum=sesli").text
-        assert "30 kayıt" in sesli
-        assert "bekliyor" in sesli
+        for durum in ("sesli", "sessiz", "bekliyor", "onaylandi"):
+            sayfa = ses_istemci.get(f"/yonetim/ses?durum={durum}").text
+            assert _sayi(sayfa) == _db_ses_sayisi(durum), durum
+        assert "bekliyor" in ses_istemci.get("/yonetim/ses?durum=sesli").text
+    finally:
+        _ses_temizle()
 
-        bekleyen = ses_istemci.get("/yonetim/ses?durum=bekliyor").text
-        assert "1 kayıt" in bekleyen
+    # Sessiz noktaya ses satırı: sessiz bir azalır, sesli bir artar.
+    from app.veritabani import sorgula_tek
 
-        sessiz = ses_istemci.get("/yonetim/ses?durum=sessiz").text
-        assert "120 kayıt" in sessiz
-
-        onayli = ses_istemci.get("/yonetim/ses?durum=onaylandi").text
-        assert "30 kayıt" in onayli
+    bos = sorgula_tek(
+        """
+        SELECT n.slug FROM nokta n
+        WHERE NOT EXISTS (SELECT 1 FROM medya m
+                          WHERE m.nokta_id = n.id AND m.tur = 'ses')
+        ORDER BY n.slug LIMIT 1
+        """
+    )
+    assert bos, "sessiz nokta kalmadı"
+    _ses_ekle(bos["slug"])
+    try:
+        assert _sayi(ses_istemci.get("/yonetim/ses?durum=sessiz").text) == sessiz_once - 1
+        assert _sayi(ses_istemci.get("/yonetim/ses?durum=sesli").text) == sesli_once + 1
+        assert _sayi(ses_istemci.get("/yonetim/ses?durum=bekliyor").text) == _db_ses_sayisi("bekliyor")
     finally:
         _ses_temizle()
 
@@ -1742,3 +1786,61 @@ def test_youtube_dogrulanmamis_gelmez(istemci):
         assert govde["youtube_ref"]["video_id"] != "AAAAAAAAAAA"
     finally:
         calistir("DELETE FROM youtube_ref WHERE video_id = 'AAAAAAAAAAA'")
+
+
+# ── Bölümlü anlatım (1+2+3) ───────────────────────────────────
+
+
+def test_detay_bolumler(istemci):
+    """ankara-kalesi dört bölüm taşır; birleşim açıklamaya eşittir."""
+    govde = istemci.get("/noktalar/ankara-kalesi").json()
+    bolumler = govde["bolumler"]
+    assert bolumler and len(bolumler) == 4
+    assert all(b["baslik"] and b["metin"] for b in bolumler)
+    birlesim = " ".join(b["metin"].strip() for b in bolumler)
+    assert birlesim == (govde["aciklama"] or "").strip()
+
+
+def test_detay_bolum_sesleri(istemci):
+    """Bölüm sesleri sıra ve süreyle gelir; sıra 0'dan başlar."""
+    govde = istemci.get("/noktalar/ankara-kalesi").json()
+    sesler = [m for m in govde["medya"] if m["tur"] == "ses"]
+    bolumlu = [m for m in sesler if m["bolum_sira"] is not None]
+    assert len(bolumlu) == 4
+    assert [m["bolum_sira"] for m in bolumlu] == [0, 1, 2, 3]
+    for m in bolumlu:
+        assert m["bolum_baslik"]
+        assert m["sure_sn"] and 0 < m["sure_sn"] <= 3600
+    # Tek parça ses satırı duruyor (silinmedi), bölüm sırası boş.
+    assert any(m["bolum_sira"] is None for m in sesler)
+
+
+def test_detay_bolum_suresi_toplami(istemci):
+    """Bölüm süreleri toplamı anlatım süresine eşit."""
+    govde = istemci.get("/noktalar/ankara-kalesi").json()
+    toplam = sum(
+        m["sure_sn"] for m in govde["medya"]
+        if m["tur"] == "ses" and m["bolum_sira"] is not None
+    )
+    assert toplam == govde["anlatim_suresi_sn"]
+
+
+def test_bolumsuz_nokta(istemci):
+    """Bölümü olmayan noktada bolumler None döner."""
+    govde = istemci.get("/noktalar/15-temmuz-aniti").json()
+    assert govde["bolumler"] is None
+
+
+def test_veri_seti_bolumler(istemci):
+    """Veri setinde bölümler ve bölüm ses alanları taşınır."""
+    veri = istemci.get("/veri-seti").json()
+    dolu = [n for n in veri["noktalar"] if n.get("bolumler")]
+    assert len(dolu) == 30
+    for n in dolu:
+        assert len(n["bolumler"]) == 4
+        bolumlu = [
+            m for m in n["medya"]
+            if m["tur"] == "ses" and m.get("bolum_sira") is not None
+        ]
+        assert len(bolumlu) == 4, n["id"]
+        assert all(m.get("sure_sn") for m in bolumlu)

@@ -59,6 +59,13 @@ class KaynakKaydi(BaseModel):
     bagimsiz: bool | None = None
 
 
+class BolumKaydi(BaseModel):
+    """Anlatımın başlıklı bir dilimi (`icerik.bolumler`)."""
+
+    baslik: str
+    metin: str
+
+
 class NoktaDetay(NoktaOzet):
     aciklama: str | None = None
     icerik_baslik: str | None = None
@@ -74,6 +81,13 @@ class NoktaDetay(NoktaOzet):
     dis_icerik: list[DisIcerikKaydi] = Field(
         default_factory=list,
         description="Noktaya bağlı onaylı dış içerik; onaysız satır dönmez",
+    )
+    bolumler: list[BolumKaydi] | None = Field(
+        default=None,
+        description=(
+            "Anlatımın başlıklı dilimleri; birleşimi `aciklama`ya eşittir. "
+            "Yoksa null (tek parça metin)."
+        ),
     )
 
 
@@ -218,6 +232,16 @@ class MedyaKaydi(BaseModel):
     arsiv_turu: str | None = Field(
         default=None,
         description="None = güncel fotoğraf, 'arsiv' = tarihî arşiv görseli",
+    )
+    bolum_sira: int | None = Field(
+        default=None,
+        description="Ses kaydının bölüm sırası (0 tabanlı); tek parça seste null",
+    )
+    bolum_baslik: str | None = Field(
+        default=None, description="Ses kaydının bölüm başlığı"
+    )
+    sure_sn: int | None = Field(
+        default=None, description="Ses kaydının ölçülmüş süresi, saniye"
     )
     kamera_yonu: float | None = Field(
         default=None,
