@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Yayın durumu veritabanındaki icerik.yayin_durumu alanından okunmuştur.",
   "sehir": "Ankara",
-  "surum": 28,
+  "surum": 29,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -183,7 +183,17 @@
         "kanal": "iFaruk",
         "yil": null,
         "donem": "Havadan 4K"
-      }
+      },
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Ankara Kale'sindeki çatlaklar onarılıyor",
+          "kaynak_ad": "Anka Haber Ajansı",
+          "url": "https://ankahaber.net/haber/detay/ankara_kalesindeki_catlaklar_onariliyor_bekir_odemis_calismalari_2025_yili_mart_ayinda_tamamlamayi_planliyoruz_211446",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "ahi-elvan-camii",
@@ -359,7 +369,17 @@
         }
       ],
       "anlatim_suresi_sn": 36,
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Tarihi mekânda ortak hafıza: Rahmi M. Koç Müzesi",
+          "kaynak_ad": "Hürriyet",
+          "url": "https://www.hurriyet.com.tr/yerel-haberler/ankara/tarihi-mekanda-ortak-hafiza-43168419",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "karacabey-hamami",
@@ -547,7 +567,25 @@
         "kanal": "HAMZA BOZKURT",
         "yil": null,
         "donem": "Tapınak anlatımı"
-      }
+      },
+      "dis_icerik": [
+        {
+          "tur": "arastirma",
+          "baslik": "The Ancyra Project: The Temple of Augustus and Rome in Ankara",
+          "kaynak_ad": "ISPRS Archives",
+          "url": "https://www.isprs.org/proceedings/xxxiv/5-w12/proceedings/18.pdf",
+          "yayin_at": null,
+          "dil": "tr"
+        },
+        {
+          "tur": "arastirma",
+          "baslik": "İlahi Augustus'un Ankaralı Yüzü: Monumentum Ancyranum",
+          "kaynak_ad": "Dini Araştırmalar (DergiPark)",
+          "url": "https://dergipark.org.tr/tr/pub/da/article/1823827",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "haci-bayram-camii",
@@ -624,7 +662,25 @@
         "kanal": "Nil Ceren Ulusoy",
         "yil": null,
         "donem": "Cami altındaki Roma kalıntısı"
-      }
+      },
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Hacı Bayram Veli'nin doğduğu ev restore ediliyor",
+          "kaynak_ad": "Arkeolojik Haber",
+          "url": "https://www.arkeolojikhaber.com/haber-haci-bayram-velinin-dogdugu-ev-restore-ediliyor-koyune-de-eski-adi-verilmek-isteniyor-37754/",
+          "yayin_at": null,
+          "dil": "tr"
+        },
+        {
+          "tur": "haber",
+          "baslik": "Tarihi camideki restorasyon kalem işçiliklerini ortaya çıkardı",
+          "kaynak_ad": "Habertürk",
+          "url": "https://www.haberturk.com/video/haber/izle/tarihi-camideki-restorasyon-kalem-isciliklerini-ortaya-cikardi/825279",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "julianus-sutunu",
@@ -1353,7 +1409,17 @@
           "kamera_yonu": null
         }
       ],
-      "anlatim_suresi_sn": 35
+      "anlatim_suresi_sn": 35,
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Tarihi Ankara evleri onarıldı",
+          "kaynak_ad": "Hürriyet",
+          "url": "https://www.hurriyet.com.tr/yerel-haberler/ankara/tarihi-ankara-evleri-onarildi-7389828",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "turkiye-is-bankasi-iktisadi-bagimsizlik-muzesi",
@@ -1572,7 +1638,25 @@
         "kanal": "AAD Kanal",
         "yil": null,
         "donem": "Müze anlatımı"
-      }
+      },
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Anadolu Medeniyetleri Müzesi'nde 288 eser ilk kez sergilenecek",
+          "kaynak_ad": "GZT",
+          "url": "https://www.gzt.com/tarih/anadolu-medeniyetleri-muzesinde-288-eser-4244617",
+          "yayin_at": null,
+          "dil": "tr"
+        },
+        {
+          "tur": "etkinlik",
+          "baslik": "Antik Shu Hazineleri sergisi Anadolu Medeniyetleri Müzesi'nde açıldı",
+          "kaynak_ad": "İletişim Başkanlığı",
+          "url": "https://www.iletisim.gov.tr/turkce/yerel_basin/detay/antik-shu-hazineleri-sergisi-anadolu-medeniyetler-muzesinde-acildi-ankara",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "ulucanlar-cezaevi-muzesi",
@@ -2294,7 +2378,25 @@
           "kamera_yonu": null
         }
       ],
-      "anlatim_suresi_sn": 30
+      "anlatim_suresi_sn": 30,
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Antik Roma Tiyatrosu kazısında Osmanlı'nın ilk hamam örneği keşfedildi",
+          "kaynak_ad": "DHA",
+          "url": "https://www.dha.com.tr/yerel-haberler/ankara/altindag/antik-roma-tiyatrosu-kazisinda-osmanlinin-ilk-2512583",
+          "yayin_at": null,
+          "dil": "tr"
+        },
+        {
+          "tur": "haber",
+          "baslik": "İki bin yıllık tarih canlanıyor: Antik Roma Tiyatrosu yeniden hayat buluyor",
+          "kaynak_ad": "Ankara Büyükşehir Belediyesi",
+          "url": "https://www.ankara.bel.tr/haberler/iki-bin-yillik-tarih-canlaniyor-antik-roma-tiyatrosu-yeniden-hayat-buluyor-16137",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "karyagdi-hatun-turbesi",
@@ -4118,7 +4220,25 @@
           "kamera_yonu": null
         }
       ],
-      "anlatim_suresi_sn": 31
+      "anlatim_suresi_sn": 31,
+      "dis_icerik": [
+        {
+          "tur": "etkinlik",
+          "baslik": "Ankara'da 32 projelik sergi: Kırsalın geleceği CerModern'de",
+          "kaynak_ad": "Güçlü Anadolu Gazetesi",
+          "url": "https://www.gucluanadolugazetesi.com/ankarada-32-projelik-sergi-kirsalin-gelecegi-cermodernde",
+          "yayin_at": null,
+          "dil": "tr"
+        },
+        {
+          "tur": "etkinlik",
+          "baslik": "CerModern'de yeni sezon \"Eş Zaman İnsan\" sergisiyle başlıyor",
+          "kaynak_ad": "Haber Ankara",
+          "url": "https://www.haberankara.com/kultur-sanat/cermodernde-yeni-sezon-es-zaman-insan-sergisiyle-basliyor-320810",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "kemal-kurdas-aniti",
@@ -4920,7 +5040,17 @@
           "kamera_yonu": null
         }
       ],
-      "anlatim_suresi_sn": 35
+      "anlatim_suresi_sn": 35,
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Cumhuriyet'in hafızası II. TBMM Binası ele alındı",
+          "kaynak_ad": "Gülce Haber",
+          "url": "https://gulcehaber.com/gundem/cumhuriyetin-hafizasi-ii-tbmm-binasi-ele-alindi-423347.html",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "kurtulus-savasi-muzesi",
@@ -5121,7 +5251,17 @@
           "kamera_yonu": null
         }
       ],
-      "anlatim_suresi_sn": 35
+      "anlatim_suresi_sn": 35,
+      "dis_icerik": [
+        {
+          "tur": "haber",
+          "baslik": "Ankara Palas Müzesi bir yılda 209 binin üzerinde ziyaretçi ağırladı",
+          "kaynak_ad": "Anadolu Ajansı",
+          "url": "https://aa.com.tr/tr/kultur/ankara-palas-muzesi-bir-yilda-209-binin-uzerinde-ziyaretci-agirladi/3485532",
+          "yayin_at": null,
+          "dil": "tr"
+        }
+      ]
     },
     {
       "id": "ataturk-kosku",

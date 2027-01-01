@@ -143,7 +143,11 @@ def veri_seti() -> VeriSeti:
     """
     noktalar = sorgular.toplu_noktalar()
     surum = sum(
-        1 + len(n.get("kaynaklar") or []) + len(n.get("medya") or [])
+        1
+        + len(n.get("kaynaklar") or [])
+        + len(n.get("medya") or [])
+        + len(n.get("youtube") or [])
+        + len(n.get("dis_icerik") or [])
         for n in noktalar
     )
     return VeriSeti(surum=surum, sehir="Ankara", noktalar=noktalar)

@@ -1595,10 +1595,15 @@ def test_veri_seti_kunye_ve_medya(istemci):
 
 
 def test_veri_seti_surum_satir_sayisi(istemci):
-    """surum = nokta + künye + medya satır sayısı."""
+    """surum = nokta + künye + medya + video + dış içerik satır sayısı."""
     veri = istemci.get("/veri-seti").json()
     beklenen = sum(
-        1 + len(n["kaynaklar"]) + len(n["medya"]) for n in veri["noktalar"]
+        1
+        + len(n["kaynaklar"])
+        + len(n["medya"])
+        + len(n.get("youtube") or [])
+        + len(n.get("dis_icerik") or [])
+        for n in veri["noktalar"]
     )
     assert veri["surum"] == beklenen
 
@@ -1625,7 +1630,7 @@ def test_osm_kimlik_liste_ve_detayda(istemci):
 
 def test_dis_icerik_bos(istemci):
     """Dış içeriği olmayan noktada liste boş döner."""
-    yanit = istemci.get("/noktalar/ankara-kalesi/dis-icerik")
+    yanit = istemci.get("/noktalar/15-temmuz-aniti/dis-icerik")
     assert yanit.status_code == 200
     assert yanit.json() == []
 

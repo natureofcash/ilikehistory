@@ -1102,4 +1102,39 @@ def toplu_noktalar() -> list[dict]:
     for s in satirlar:
         s["kaynaklar"] = kaynaklar.get(s["id"], [])
         s["medya"] = medyalar.get(s["id"], [])
+
+    # Dış içerik: yalnız onaydan geçmiş satır (C2 kapısı).
+    dis: dict[str, list[dict]] = {k: [] for k in kimlikler}
+    for d in sorgula(
+        """
+        SELECT nokta_id::text AS nokta_id, id::text AS id, tur, baslik,
+               kaynak_ad, url, yayin_at, dil, dogrulama
+        FROM dis_icerik
+        WHERE nokta_id = ANY(%(kimlikler)s::uuid[])
+          AND dogrulama = 'onaylandi'
+        ORDER BY yayin_at DESC NULLS LAST, baslik
+        """,
+        {"kimlikler": kimlikler},
+    ):
+        dis[d.pop("nokta_id")].append(d)
+
+    # Videolar: yalnız doğrulanmış satır; ilki `youtube_ref` olarak da yazılır.
+    videolar: dict[str, list[dict]] = {k: [] for k in kimlikler}
+    for v in sorgula(
+        """
+        SELECT nokta_id::text AS nokta_id, video_id, baslik, kanal, yil, donem,
+               dogrulandi
+        FROM youtube_ref
+        WHERE nokta_id = ANY(%(kimlikler)s::uuid[]) AND dogrulandi
+        ORDER BY yil DESC NULLS LAST, baslik
+        """,
+        {"kimlikler": kimlikler},
+    ):
+        videolar[v.pop("nokta_id")].append(v)
+
+    for s in satirlar:
+        s["dis_icerik"] = dis.get(s["id"], [])
+        liste = videolar.get(s["id"], [])
+        s["youtube"] = liste
+        s["youtube_ref"] = liste[0] if liste else None
     return satirlar

@@ -71,6 +71,10 @@ class NoktaDetay(NoktaOzet):
         default_factory=list,
         description="Noktanın tüm doğrulanmış videoları; youtube_ref ilkini taşır",
     )
+    dis_icerik: list[DisIcerikKaydi] = Field(
+        default_factory=list,
+        description="Noktaya bağlı onaylı dış içerik; onaysız satır dönmez",
+    )
 
 
 class SosyalPaylasim(BaseModel):

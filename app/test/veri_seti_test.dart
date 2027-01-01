@@ -29,10 +29,10 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 28', () async {
+  test('veri seti 150 nokta ve surum 29', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 28);
+    expect(veri['surum'], 29);
     expect(noktalar.length, 150);
   });
 
