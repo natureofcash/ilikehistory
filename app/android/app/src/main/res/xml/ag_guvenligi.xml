@@ -13,5 +13,8 @@
         <domain includeSubdomains="false">localhost</domain>
         <!-- Saha testi: aynı Wi-Fi'daki bu makine (LAN IP). -->
         <domain includeSubdomains="false">192.168.1.112</domain>
+        <!-- Saha testi: Tailscale özel ağı (1 Ocak 2027). -->
+        <domain includeSubdomains="false">100.105.185.38</domain>
+        <domain includeSubdomains="true">ilikehistory-saha.tail3836b9.ts.net</domain>
     </domain-config>
 </network-security-config>
