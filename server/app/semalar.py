@@ -170,6 +170,24 @@ class MimariDonusum(BaseModel):
 # ── B5: Medya ─────────────────────────────────────────────────
 
 
+class DisIcerikKaydi(BaseModel):
+    """Bir noktaya bağlı dış içerik: haber, belgesel, araştırma, etkinlik, arşiv, podcast."""
+
+    id: str
+    tur: str = Field(description="haber, belgesel, arastirma, etkinlik, arsiv, podcast")
+    baslik: str
+    kaynak_ad: str = Field(description="Yayıncı, kanal veya kurum adı")
+    url: str
+    yayin_at: datetime | None = Field(
+        default=None, description="Yayın tarihi; arşivde bilinmeyebilir"
+    )
+    dil: str = Field(default="tr", description="İki harfli ISO dil kodu")
+    dogrulama: str = Field(
+        default="bekliyor",
+        description="bekliyor, onaylandi, reddedildi — onaysız dış içerik yayına gitmez",
+    )
+
+
 class MedyaKaydi(BaseModel):
     id: str
     tur: str = Field(description="foto, ses, video, belge, ar_model")

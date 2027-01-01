@@ -1618,3 +1618,80 @@ def test_osm_kimlik_liste_ve_detayda(istemci):
     assert dolu, "en az bir noktada osm_kimlik olmalı"
     detay = istemci.get("/noktalar/anadolu-medeniyetleri-muzesi").json()
     assert detay["osm_kimlik"] == "way/363095473"
+
+
+# ── Dış içerik: haber, belgesel, araştırma, etkinlik, arşiv ────
+
+
+def test_dis_icerik_bos(istemci):
+    """Dış içeriği olmayan noktada liste boş döner."""
+    yanit = istemci.get("/noktalar/ankara-kalesi/dis-icerik")
+    assert yanit.status_code == 200
+    assert yanit.json() == []
+
+
+def test_dis_icerik_404(istemci):
+    assert istemci.get("/noktalar/olmayan-nokta/dis-icerik").status_code == 404
+
+
+def test_dis_icerik_yalniz_onayli_doner(istemci):
+    """Onaysız dış içerik uygulamaya gitmez; onaylı satır gider."""
+    from app.veritabani import calistir
+
+    calistir(
+        """
+        INSERT INTO dis_icerik (nokta_id, tur, baslik, kaynak_ad, url,
+                                yayin_at, dogrulama, dogrulayan, dogrulama_at)
+        SELECT id, 'haber', 'Test Onayli Haber', 'Test Gazetesi',
+               'https://ornek.test/onayli-haber', now() - INTERVAL '2 day',
+               'onaylandi', 'editor', now()
+        FROM nokta WHERE slug = 'ankara-kalesi'
+        ON CONFLICT (nokta_id, url) DO NOTHING
+        """
+    )
+    calistir(
+        """
+        INSERT INTO dis_icerik (nokta_id, tur, baslik, kaynak_ad, url, dogrulama)
+        SELECT id, 'haber', 'Test Bekleyen Haber', 'Test Gazetesi',
+               'https://ornek.test/bekleyen-haber', 'bekliyor'
+        FROM nokta WHERE slug = 'ankara-kalesi'
+        ON CONFLICT (nokta_id, url) DO NOTHING
+        """
+    )
+    try:
+        govde = istemci.get("/noktalar/ankara-kalesi/dis-icerik").json()
+        basliklar = {s["baslik"] for s in govde}
+        assert "Test Onayli Haber" in basliklar
+        assert "Test Bekleyen Haber" not in basliklar
+        satir = next(s for s in govde if s["baslik"] == "Test Onayli Haber")
+        assert satir["tur"] == "haber"
+        assert satir["kaynak_ad"] == "Test Gazetesi"
+        assert satir["dogrulama"] == "onaylandi"
+        assert satir["dil"] == "tr"
+        assert satir["yayin_at"] is not None
+    finally:
+        calistir("DELETE FROM dis_icerik WHERE url LIKE 'https://ornek.test/%'")
+
+
+def test_dis_icerik_tur_suzgeci(istemci):
+    """`?tur=` yalnız istenen türü döndürür."""
+    from app.veritabani import calistir
+
+    for tur, adres in (("haber", "haber-1"), ("belgesel", "belgesel-1")):
+        calistir(
+            """
+            INSERT INTO dis_icerik (nokta_id, tur, baslik, kaynak_ad, url,
+                                    dogrulama, dogrulayan, dogrulama_at)
+            SELECT id, %(tur)s, %(baslik)s, 'Test Kaynak',
+                   %(url)s, 'onaylandi', 'editor', now()
+            FROM nokta WHERE slug = 'ankara-kalesi'
+            ON CONFLICT (nokta_id, url) DO NOTHING
+            """,
+            {"tur": tur, "baslik": f"Test {tur}", "url": f"https://ornek.test/{adres}"},
+        )
+    try:
+        govde = istemci.get("/noktalar/ankara-kalesi/dis-icerik?tur=belgesel").json()
+        assert [s["tur"] for s in govde] == ["belgesel"]
+        assert govde[0]["baslik"] == "Test belgesel"
+    finally:
+        calistir("DELETE FROM dis_icerik WHERE url LIKE 'https://ornek.test/%'")

@@ -291,6 +291,31 @@ def nokta_medya(slug: str) -> list[dict] | None:
     )
 
 
+def nokta_dis_icerik(slug: str, tur: str | None = None) -> list[dict] | None:
+    """Bir noktanın onaylı dış içeriği. Nokta yoksa None.
+
+    Yalnız `dogrulama = 'onaylandi'` satırlar döner: onaysız haber veya
+    video uygulamaya hiç gitmez (C2 ile aynı kapı).
+    """
+    var_mi = sorgula_tek("SELECT id::text AS id FROM nokta WHERE slug = %(slug)s", {"slug": slug})
+    if var_mi is None:
+        return None
+    kosullar = ["nokta_id = %(nokta_id)s::uuid", "dogrulama = 'onaylandi'"]
+    degerler: dict = {"nokta_id": var_mi["id"]}
+    if tur:
+        kosullar.append("tur = %(tur)s")
+        degerler["tur"] = tur
+    return sorgula(
+        f"""
+        SELECT id::text AS id, tur, baslik, kaynak_ad, url, yayin_at, dil, dogrulama
+        FROM dis_icerik
+        WHERE {' AND '.join(kosullar)}
+        ORDER BY yayin_at DESC NULLS LAST, baslik
+        """,
+        degerler,
+    )
+
+
 # ── C1: Yönetim — nokta ve içerik yazma ───────────────────────
 
 

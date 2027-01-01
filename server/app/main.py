@@ -15,6 +15,7 @@ from fastapi.templating import Jinja2Templates
 from . import sorgular, sosyal
 from .ayarlar import ayarlar
 from .semalar import (
+    DisIcerikKaydi,
     KisiDetay,
     KisiListesi,
     MedyaKaydi,
@@ -207,6 +208,22 @@ def nokta_medya(slug: str) -> list[MedyaKaydi]:
     if kayit is None:
         raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
     return [MedyaKaydi(**s) for s in kayit]
+
+
+@app.get(
+    "/noktalar/{slug}/dis-icerik",
+    response_model=list[DisIcerikKaydi],
+    tags=["nokta"],
+)
+def nokta_dis_icerik(slug: str, tur: str | None = None) -> list[DisIcerikKaydi]:
+    """Bir noktanın onaylı dış içeriği (haber, belgesel, araştırma, etkinlik, arşiv).
+
+    Yalnız onaydan geçmiş satırlar döner.
+    """
+    kayit = sorgular.nokta_dis_icerik(slug, tur)
+    if kayit is None:
+        raise HTTPException(status_code=404, detail=f"nokta bulunamadi: {slug}")
+    return [DisIcerikKaydi(**s) for s in kayit]
 
 
 # ── C1: Yönetim paneli (sunucu tarafı HTML) ───────────────────
