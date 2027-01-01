@@ -67,6 +67,10 @@ class NoktaDetay(NoktaOzet):
     kaynaklar: list[KaynakKaydi] = []
     medya: list[MedyaKaydi] = []
     youtube_ref: YoutubeRef | None = None
+    youtube: list[YoutubeRef] = Field(
+        default_factory=list,
+        description="Noktanın tüm doğrulanmış videoları; youtube_ref ilkini taşır",
+    )
 
 
 class SosyalPaylasim(BaseModel):

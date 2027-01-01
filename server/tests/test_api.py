@@ -1695,3 +1695,45 @@ def test_dis_icerik_tur_suzgeci(istemci):
         assert govde[0]["baslik"] == "Test belgesel"
     finally:
         calistir("DELETE FROM dis_icerik WHERE url LIKE 'https://ornek.test/%'")
+
+
+# ── YouTube referansları ──────────────────────────────────────
+
+
+def test_youtube_ref_dolu(istemci):
+    """ankara-kalesi'nin doğrulanmış videoları detayda görünür."""
+    govde = istemci.get("/noktalar/ankara-kalesi").json()
+    assert govde["youtube_ref"] is not None
+    assert len(govde["youtube_ref"]["video_id"]) == 11
+    assert govde["youtube_ref"]["dogrulandi"] is True
+    assert len(govde["youtube"] or []) >= 1
+    kimlikler = {v["video_id"] for v in govde["youtube"]}
+    assert govde["youtube_ref"]["video_id"] in kimlikler
+
+
+def test_youtube_ref_olmayan_nokta(istemci):
+    """Videosu olmayan noktada youtube_ref None, liste boş."""
+    govde = istemci.get("/noktalar/1-inci-derece-nirengi-pilyesi").json()
+    assert govde["youtube_ref"] is None
+    assert govde["youtube"] == []
+
+
+def test_youtube_dogrulanmamis_gelmez(istemci):
+    """`dogrulandi = false` video detay listesine girmez."""
+    from app.veritabani import calistir
+
+    calistir(
+        """
+        INSERT INTO youtube_ref (nokta_id, video_id, baslik, kanal, dogrulandi)
+        SELECT id, 'AAAAAAAAAAA', 'Test Dogrulanmamis', 'Test Kanal', false
+        FROM nokta WHERE slug = 'ankara-kalesi'
+        ON CONFLICT (nokta_id, video_id) DO NOTHING
+        """
+    )
+    try:
+        govde = istemci.get("/noktalar/ankara-kalesi").json()
+        kimlikler = {v["video_id"] for v in govde["youtube"]}
+        assert "AAAAAAAAAAA" not in kimlikler
+        assert govde["youtube_ref"]["video_id"] != "AAAAAAAAAAA"
+    finally:
+        calistir("DELETE FROM youtube_ref WHERE video_id = 'AAAAAAAAAAA'")

@@ -133,6 +133,17 @@ def detay(slug: str) -> dict | None:
     )
     nokta["youtube_ref"] = video
 
+    # Aynı noktanın tüm doğrulanmış videoları (detay tek video taşır).
+    nokta["youtube"] = sorgula(
+        """
+        SELECT video_id, baslik, kanal, yil, donem, dogrulandi
+        FROM youtube_ref
+        WHERE nokta_id = %(nokta_id)s::uuid AND dogrulandi
+        ORDER BY yil DESC NULLS LAST, baslik
+        """,
+        {"nokta_id": nokta["id"]},
+    )
+
     # Kaynak künyesi: metnin dayandığı kurum ve yayınlar.
     nokta["kaynaklar"] = sorgula(
         """
