@@ -38,6 +38,13 @@ class Nokta {
   /// Gömülecek YouTube videosu; yoksa null. Yalnız gömme — indirme yok.
   final YoutubeRef? youtubeRef;
 
+  /// Noktanın tüm doğrulanmış videoları. `youtubeRef` ilkini taşır.
+  final List<YoutubeRef> youtube;
+
+  /// Noktaya bağlı onaylı dış içerik: haber, belgesel, araştırma, etkinlik,
+  /// arşiv, podcast. Onaysız satır JSON'a hiç girmez.
+  final List<DisIcerik> disIcerik;
+
   /// Foto, ses, video, belge ve AR kayıtları; lisans künyesiyle.
   final List<Medya> medya;
 
@@ -70,6 +77,8 @@ class Nokta {
     this.onemliOlaylar = const [],
     this.kaynaklar = const [],
     this.youtubeRef,
+    this.youtube = const [],
+    this.disIcerik = const [],
     this.medya = const [],
   });
 
@@ -107,6 +116,16 @@ class Nokta {
           ? YoutubeRef.fromJson(
               Map<String, dynamic>.from(j['youtube_ref'] as Map))
           : null,
+      youtube: (j['youtube'] as List?)
+              ?.whereType<Map>()
+              .map((e) => YoutubeRef.fromJson(Map<String, dynamic>.from(e)))
+              .toList() ??
+          const [],
+      disIcerik: (j['dis_icerik'] as List?)
+              ?.whereType<Map>()
+              .map((e) => DisIcerik.fromJson(Map<String, dynamic>.from(e)))
+              .toList() ??
+          const [],
       medya: (j['medya'] as List?)
               ?.whereType<Map>()
               .map((e) => Medya.fromJson(Map<String, dynamic>.from(e),
@@ -278,6 +297,76 @@ class Medya {
     final ab = parcalar[parcalar.length - 2];
     return '${u.scheme}://${u.host}$onek/thumb/$a/$ab/$ad/500px-$ad';
   }
+}
+
+/// Dış içerik kaydı: bir noktaya bağlı haber, belgesel, araştırma, etkinlik,
+/// arşiv veya podcast. `dis_icerik` tablosuyla aynı alanlar.
+///
+/// Yalnız onaydan geçmiş satır uygulamaya gelir; `dogrulama` alanı JSON'da
+/// taşınmaz çünkü onaysız satır hiç yazılmaz.
+class DisIcerik {
+  /// `haber` | `belgesel` | `arastirma` | `etkinlik` | `arsiv` | `podcast`
+  final String tur;
+  final String baslik;
+
+  /// Yayıncı, kanal veya kurum adı.
+  final String kaynakAd;
+  final String url;
+
+  /// Yayın tarihi (ISO 8601); arşivde bilinmeyebilir.
+  final String? yayinAt;
+  final String dil;
+
+  const DisIcerik({
+    required this.tur,
+    required this.baslik,
+    required this.kaynakAd,
+    required this.url,
+    this.yayinAt,
+    this.dil = 'tr',
+  });
+
+  factory DisIcerik.fromJson(Map<String, dynamic> j) => DisIcerik(
+        tur: (j['tur'] as String?) ?? 'haber',
+        baslik: (j['baslik'] as String?) ?? '',
+        kaynakAd: (j['kaynak_ad'] as String?) ?? '',
+        url: (j['url'] as String?) ?? '',
+        yayinAt: j['yayin_at'] as String?,
+        dil: (j['dil'] as String?) ?? 'tr',
+      );
+
+  bool get gecerli => baslik.isNotEmpty && url.startsWith('http');
+
+  /// Yayın yılı; tarih yoksa null. Yıl uydurulmaz.
+  int? get yayinYili {
+    final ham = yayinAt;
+    if (ham == null || ham.length < 4) return null;
+    return int.tryParse(ham.substring(0, 4));
+  }
+
+  /// Türün Türkçe etiketi; rozetlerde görünür.
+  String get turEtiketi {
+    switch (tur) {
+      case 'haber':
+        return 'Haber';
+      case 'belgesel':
+        return 'Belgesel';
+      case 'arastirma':
+        return 'Araştırma';
+      case 'etkinlik':
+        return 'Etkinlik';
+      case 'arsiv':
+        return 'Arşiv';
+      case 'podcast':
+        return 'Podcast';
+      default:
+        return 'İçerik';
+    }
+  }
+
+  /// Künyede görünen tek satır: kaynak · yıl.
+  String get kunye =>
+      [kaynakAd, yayinYili?.toString()].whereType<String>().where((e) => e.isNotEmpty).join(' · ');
 }
 
 /// YouTube başvurusu. Yalnız gömme oynatılır; indirme, önbellek veya

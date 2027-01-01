@@ -99,16 +99,27 @@ Tablo şu an boş: uç çalışıyor, içerik henüz yok.
 
 Testler kendi satırını kurar ve `finally` bloğunda siler; gerçek veriye dokunmaz.
 
-## 6. Uygulama tarafı — henüz yok
+## 6. Uygulama tarafı — bağlandı
 
-Bu iş paketi yalnız **veri ve okuma ucunu** kurdu. Uygulamada:
+`db/medya_json.py` deseni izlendi: tablo → JSON → model → kart.
 
-- `Nokta` modelinde `disIcerik` alanı yok,
-- `nokta_detay.dart` ekranında dış içerik kartı yok,
-- `noktalar.json` içinde dış içerik taşınmıyor.
+| Katman | Ne |
+|---|---|
+| `db/dis_icerik_json.py` | `dis_icerik` + `youtube_ref` → `noktalar.json`; yalnız `onaylandi` / `dogrulandi` satır yazılır |
+| `Nokta.disIcerik` | JSON `dis_icerik` dizisi; alan yoksa boş liste |
+| `Nokta.youtube` | JSON `youtube` dizisi; `youtubeRef` ilkini taşır (geriye dönük uyumluluk) |
+| `DisIcerikKarti` | Detay ekranında "Çevremde" kartı; tür rozeti + künye + başlık, dokununca tarayıcı |
+| `YoutubeListesiKarti` | İlk video gömülü oynatıcı, kalanı liste satırı |
 
-Sıradaki adım bunları eklemek. `db/medya_json.py` deseni izlenecek:
-tablo → JSON → model → kart.
+Kapı modelde de var: `DisIcerik.gecerli` (başlık dolu + `http` adres) ve
+`YoutubeRef.gecerli` (11 karakter kimlik + başlık) geçmeyen satır çizilmez.
+Onaysız dış içerik JSON'a hiç yazılmadığı için uygulamaya da gelmiyor.
+
+`surum` 27 → **28**. `flutter test` **133/133**, `pytest` **122/122**,
+`flutter analyze` 0 hata. Sürüm `0.16.0+16`.
+
+Ölçüm (`http://127.0.0.1:58049/?nokta=ankara-kalesi`): detay ekranında
+"Videolar · 4 video" kartı, ilk video gömülü, kalan üçü liste satırı.
 
 ## 7. Açık kalan
 

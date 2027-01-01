@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../bilesenler/dis_icerik_karti.dart';
 import '../bilesenler/karsilastirma_karti.dart';
 import '../bilesenler/medya_karti.dart';
 import '../bilesenler/model_karti.dart';
 import '../bilesenler/paylasim_sayfasi.dart';
 import '../bilesenler/ses_karti.dart';
 import '../bilesenler/youtube_karti.dart';
+import '../bilesenler/youtube_listesi.dart';
 import '../modeller/nokta.dart';
 import '../tema.dart';
 import 'ar_ekrani.dart';
@@ -114,7 +116,16 @@ class NoktaDetay extends StatelessWidget {
             const SizedBox(height: 12),
           ],
           if (nokta.youtubeRef != null) ...[
-            YoutubeKarti(ref: nokta.youtubeRef!),
+            YoutubeListesiKarti(
+              videolar: nokta.youtube.isNotEmpty
+                  ? nokta.youtube
+                  : [nokta.youtubeRef!],
+              gomulu: YoutubeKarti(ref: nokta.youtubeRef!, kart: false),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (nokta.disIcerik.isNotEmpty) ...[
+            DisIcerikKarti(nokta: nokta),
             const SizedBox(height: 12),
           ],
           const SizedBox(height: 12),

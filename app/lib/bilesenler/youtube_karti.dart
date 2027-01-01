@@ -11,8 +11,12 @@ import '../tema.dart';
 /// yoktur (YouTube Developer Policies). Künye her zaman görünür, böylece
 /// video yüklenemese de kaynağı okunur.
 class YoutubeKarti extends StatefulWidget {
-  const YoutubeKarti({super.key, required this.ref});
+  const YoutubeKarti({super.key, required this.ref, this.kart = true});
   final YoutubeRef ref;
+
+  /// `false` iken kart kabı ve başlık satırı çizilmez; liste kartının içine
+  /// gömülürken kullanılır (çift çerçeve olmasın diye).
+  final bool kart;
 
   @override
   State<YoutubeKarti> createState() => _YoutubeKartiState();
@@ -56,15 +60,16 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
   @override
   Widget build(BuildContext context) {
     final r = widget.ref;
-    return MvKart(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+    final govde = Padding(
+      padding: EdgeInsets.all(widget.kart ? 14 : 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.kart)
             Row(
               children: [
-                Icon(Icons.play_circle_outline, size: 18, color: context.r.yosun),
+                Icon(Icons.play_circle_outline,
+                    size: 18, color: context.r.yosun),
                 const SizedBox(width: 8),
                 const Text('Video',
                     style: TextStyle(
@@ -74,7 +79,7 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
                     style: TextStyle(fontSize: 10, color: context.r.soluk)),
               ],
             ),
-            const SizedBox(height: 10),
+          if (widget.kart) const SizedBox(height: 10),
             if (_denetleyici != null)
               ClipRRect(
                 borderRadius: BorderRadius.circular(10),
@@ -120,7 +125,8 @@ class _YoutubeKartiState extends State<YoutubeKarti> {
             ),
           ],
         ),
-      ),
-    );
+      );
+
+    return widget.kart ? MvKart(child: govde) : govde;
   }
 }

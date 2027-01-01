@@ -1,7 +1,7 @@
 name: ilikehistory
 description: I Like History — konum tabanlı tarih ve kültür keşif uygulaması.
 publish_to: "none"
-version: 0.15.0+15
+version: 0.16.0+16
 
 environment:
   sdk: ">=3.3.0 <4.0.0"

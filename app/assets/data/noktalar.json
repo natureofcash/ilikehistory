@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Yayın durumu veritabanındaki icerik.yayin_durumu alanından okunmuştur.",
   "sehir": "Ankara",
-  "surum": 27,
+  "surum": 28,
   "noktalar": [
     {
       "id": "ankara-kalesi",
@@ -146,7 +146,44 @@
         }
       ],
       "anlatim_suresi_sn": 49,
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "youtube": [
+        {
+          "video_id": "iN_rsfIfIgc",
+          "baslik": "ANKARA KALESİ - 4K",
+          "kanal": "iFaruk",
+          "yil": null,
+          "donem": "Havadan 4K"
+        },
+        {
+          "video_id": "xWor3MDx4S0",
+          "baslik": "Ankara Kalesi - Havadan Çekim, Gezi Rehberi",
+          "kanal": "3Bilen1Gezen",
+          "yil": null,
+          "donem": "Gezi rehberi"
+        },
+        {
+          "video_id": "PUZTemh-2yk",
+          "baslik": "Ankara Kalesi Belgeseli",
+          "kanal": "shadow gamer TR",
+          "yil": null,
+          "donem": "Belgesel"
+        },
+        {
+          "video_id": "7hOTuCWw2Qs",
+          "baslik": "Ankaranin tasina bak",
+          "kanal": "Mehmet Gündüz",
+          "yil": null,
+          "donem": "Restorasyon belgeseli (2013)"
+        }
+      ],
+      "youtube_ref": {
+        "video_id": "iN_rsfIfIgc",
+        "baslik": "ANKARA KALESİ - 4K",
+        "kanal": "iFaruk",
+        "yil": null,
+        "donem": "Havadan 4K"
+      }
     },
     {
       "id": "ahi-elvan-camii",
@@ -480,7 +517,37 @@
         }
       ],
       "anlatim_suresi_sn": 43,
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "youtube": [
+        {
+          "video_id": "sVVZ3s0ADkM",
+          "baslik": "Ankara'daki tarihi imparator Agustus tapınağı",
+          "kanal": "HAMZA BOZKURT",
+          "yil": null,
+          "donem": "Tapınak anlatımı"
+        },
+        {
+          "video_id": "dq3oXR6ssqU",
+          "baslik": "Augustus Tapınağı; Ankara/Temple of Augustus; Ankara 🇹🇷",
+          "kanal": "Bülent Hikmet Acar",
+          "yil": null,
+          "donem": "Tapınak anlatımı"
+        },
+        {
+          "video_id": "ShRPqhMbxTg",
+          "baslik": "Tarihi Ankara Augustus Tapınağı | Temple Of Augustus |",
+          "kanal": "Numan Koçak",
+          "yil": null,
+          "donem": "Tapınak anlatımı"
+        }
+      ],
+      "youtube_ref": {
+        "video_id": "sVVZ3s0ADkM",
+        "baslik": "Ankara'daki tarihi imparator Agustus tapınağı",
+        "kanal": "HAMZA BOZKURT",
+        "yil": null,
+        "donem": "Tapınak anlatımı"
+      }
     },
     {
       "id": "haci-bayram-camii",
@@ -534,7 +601,30 @@
         }
       ],
       "anlatim_suresi_sn": 36,
-      "ilce": "Altındağ"
+      "ilce": "Altındağ",
+      "youtube": [
+        {
+          "video_id": "wfUsfr18M_4",
+          "baslik": "Ankara’nın Gizlenen Tarihi: Hacı Bayram Veli Camii'nin Altındaki 2000 Yıllık Sır! 🏛️🕌",
+          "kanal": "Nil Ceren Ulusoy",
+          "yil": null,
+          "donem": "Cami altındaki Roma kalıntısı"
+        },
+        {
+          "video_id": "caj2js5b_bM",
+          "baslik": "Hacı Bayram Veli Camii ve Türbesi | Ankara - Ulus |",
+          "kanal": "Numan Koçak",
+          "yil": null,
+          "donem": "Cami ve türbe"
+        }
+      ],
+      "youtube_ref": {
+        "video_id": "wfUsfr18M_4",
+        "baslik": "Ankara’nın Gizlenen Tarihi: Hacı Bayram Veli Camii'nin Altındaki 2000 Yıllık Sır! 🏛️🕌",
+        "kanal": "Nil Ceren Ulusoy",
+        "yil": null,
+        "donem": "Cami altındaki Roma kalıntısı"
+      }
     },
     {
       "id": "julianus-sutunu",
@@ -1452,7 +1542,37 @@
           "kamera_yonu": null
         }
       ],
-      "anlatim_suresi_sn": 44
+      "anlatim_suresi_sn": 44,
+      "youtube": [
+        {
+          "video_id": "ctGaTvD6zGw",
+          "baslik": "ANADOLU MEDENİYETLERİ MÜZESİ 🎧",
+          "kanal": "AAD Kanal",
+          "yil": null,
+          "donem": "Müze anlatımı"
+        },
+        {
+          "video_id": "meKQO4p2r9s",
+          "baslik": "Anadolu Medeniyetleri Müzesi | Müzelerin Yıldızları | 2. Bölüm",
+          "kanal": "TRT 2",
+          "yil": null,
+          "donem": "TRT 2 — Müzelerin Yıldızları"
+        },
+        {
+          "video_id": "NC_rLfNczCU",
+          "baslik": "Anadolu Medeniyetleri Müzesi: 10 Bin Yıllık Tarihin Buluşma Noktası #ankara",
+          "kanal": "Senem Güler",
+          "yil": null,
+          "donem": "Müze anlatımı"
+        }
+      ],
+      "youtube_ref": {
+        "video_id": "ctGaTvD6zGw",
+        "baslik": "ANADOLU MEDENİYETLERİ MÜZESİ 🎧",
+        "kanal": "AAD Kanal",
+        "yil": null,
+        "donem": "Müze anlatımı"
+      }
     },
     {
       "id": "ulucanlar-cezaevi-muzesi",
