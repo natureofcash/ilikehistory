@@ -1811,8 +1811,9 @@ def test_detay_bolum_sesleri(istemci):
     for m in bolumlu:
         assert m["bolum_baslik"]
         assert m["sure_sn"] and 0 < m["sure_sn"] <= 3600
-    # Tek parça ses satırı duruyor (silinmedi), bölüm sırası boş.
-    assert any(m["bolum_sira"] is None for m in sesler)
+    # Tek parça ses satırları silindi (1 Ocak 2027 kararı): yalnız bölüm sesi var.
+    assert len(sesler) == 4
+    assert all(m["bolum_sira"] is not None for m in sesler)
 
 
 def test_detay_bolum_suresi_toplami(istemci):

@@ -67,7 +67,9 @@ noktalar sonraki turda üretildi. Son durum:
 - **120 bölüm sesi, 30 nokta**, toplam **3808 sn (63:28)**
 - bölüm süresi **25–45 sn**
 - `anlatim_suresi_sn` = bölüm süreleri toplamı; **30/30 uyuşuyor**, fark yok
-- eski tek parça 30 ses satırı **silinmedi** (silme ayrı onay ister)
+- eski tek parça 30 ses satırı **1 Ocak 2027'de silindi** (kullanıcı kararı);
+  döküm `session-home/tek-parca-ses-yedek.json`, geri alma
+  `session-home/tek-parca-ses-geri.sql`
 
 ## 5. Onay kapısı
 
@@ -99,7 +101,7 @@ Canlı ölçüm: `GET /noktalar/ankara-kalesi` → `bolumler` 4, `medya` içinde
   yazılmaz (`db/icerik_json.py`'nin işi) ve yer tutucu
   `[Anlatım henüz yazılmadı …]` değeri JSON'dan temizlenir
 - `db/medya_json.py` `bolum_sira / bolum_baslik / sure_sn` alanlarını taşır
-- `surum` 29 → **31** (medya satırı 163 → 283)
+- `surum` 29 → **32** (medya satırı 283 → 253; tek parça ses silindi)
 
 ## 8. Uygulama
 
@@ -138,7 +140,6 @@ Yan düzeltmeler:
 
 ## 10. Açık kalan
 
-- Tek parça 30 ses satırı duruyor; silme ayrı onay ister
 - 110 nokta hâlâ anlatımsız, dolayısıyla bölümsüz
 - Bölüm sesleri `server/yuklemeler/` altında ve `.gitignore`'da; depoda yok
 - Uygulamada bölüm listesi yalnız ≥2 bölümde çizilir; tek bölümlü nokta için
