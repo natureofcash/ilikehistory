@@ -27,6 +27,15 @@ class KonumIzleyici {
   static const _sonBildirimAnahtar = 'son_bildirim_nokta';
   static const _bildirimAraligiSaat = 24;
 
+  /// Son okunan konum; hiç okunmadıysa null. Ekran listeyi buna göre süzer.
+  Position? _sonKonum;
+  Position? get sonKonum => _sonKonum;
+
+  final _konumDenetleyici = StreamController<Position>.broadcast();
+
+  /// Her yeni konumda bir kez yayın yapar; ekran `accuracy` ve merkezi buradan alır.
+  Stream<Position> get konumAkisi => _konumDenetleyici.stream;
+
   bool get calisiyor => _abonelik != null;
 
   /// İzin durumunu döndürür; gerekirse ister.
@@ -68,9 +77,12 @@ class KonumIzleyici {
   Future<void> durdur() async {
     await _abonelik?.cancel();
     _abonelik = null;
+    _sonKonum = null;
   }
 
   Future<void> _degerlendir(Position konum, HareketModu mod) async {
+    _sonKonum = konum;
+    if (!_konumDenetleyici.isClosed) _konumDenetleyici.add(konum);
     final tahmin = modTahmin(konum.speed < 0 ? 0 : konum.speed);
     final s = depo.tetiklenen(konum.latitude, konum.longitude, tahmin);
     if (s == null) return;
@@ -115,6 +127,27 @@ class KonumIzleyici {
     await durdur();
     await bildirim.temizle();
   }
+
+  /// Denetleyiciyi kapatır; widget `dispose` içinde çağırır.
+  Future<void> eldenCikar() async {
+    await durdur();
+    await _konumDenetleyici.close();
+  }
 }
 
 enum KonumDurumu { izinli, izinYok, kaliciRed, servisKapali }
+
+/// Liste merkezi: konum okunduysa o, okunmadıysa Ankara Kale.
+///
+/// Saf fonksiyon: sensör ve widget gerektirmez, testte doğrudan sınanır.
+({double enlem, double boylam}) listeMerkezi({
+  double? enlem,
+  double? boylam,
+}) {
+  const varsayilanEnlem = 39.9417;
+  const varsayilanBoylam = 32.8644;
+  return (
+    enlem: enlem ?? varsayilanEnlem,
+    boylam: boylam ?? varsayilanBoylam,
+  );
+}

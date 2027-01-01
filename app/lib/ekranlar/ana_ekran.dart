@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:geolocator/geolocator.dart';
 
 import '../bilesenler/paylasim_sayfasi.dart';
 import '../modeller/nokta.dart';
@@ -175,8 +178,7 @@ class _KesfetSekmesi extends StatefulWidget {
 
 class _KesfetSekmesiState extends State<_KesfetSekmesi> {
   // Konum izni verilene kadar Ankara Kale merkezi kullanılır; ekranda yazar.
-  static const _varsayilanEnlem = 39.9417;
-  static const _varsayilanBoylam = 32.8644;
+  // Merkez seçimi `listeMerkezi()` içinde, testten erişilebilir duruyor.
 
   /// Kademeli listeleme yarıçapı (km). Yalnız listeyi süzer; bildirim
   /// yarıçapı noktanın kendi alanından gelir ve bundan bağımsızdır.
@@ -197,16 +199,24 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
   KonumDurumu _durum = KonumDurumu.izinYok;
   bool _mesgul = false;
 
+  /// Son okunan konum; null ise liste Ankara Kale merkezine göre süzülür.
+  Position? _konum;
+  StreamSubscription<Position>? _konumAboneligi;
+
   @override
   void initState() {
     super.initState();
+    _konumAboneligi = _izleyici.konumAkisi.listen((k) {
+      if (mounted) setState(() => _konum = k);
+    });
     _durumuOku();
   }
 
   @override
   void dispose() {
+    _konumAboneligi?.cancel();
     _aramaDenetleyici.dispose();
-    _izleyici.durdur();
+    _izleyici.eldenCikar();
     super.dispose();
   }
 
@@ -214,6 +224,12 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
     final d = await _izleyici.izinDurumu();
     if (!mounted) return;
     setState(() => _durum = d);
+    // İzin daha önce verilmişse takibi kendiliğinden başlat.
+    if (d == KonumDurumu.izinli && !_izleyici.calisiyor) {
+      final ok = await _izleyici.baslat();
+      if (!mounted) return;
+      setState(() => _durum = ok ? KonumDurumu.izinli : d);
+    }
   }
 
   Future<void> _acKapat() async {
@@ -233,9 +249,13 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
   @override
   Widget build(BuildContext context) {
     final yaricapKm = _kademeler[_kademe];
+    final merkez = listeMerkezi(
+      enlem: _konum?.latitude,
+      boylam: _konum?.longitude,
+    );
     final yaricapListe = widget.depo.yaricapIcinde(
-      _varsayilanEnlem,
-      _varsayilanBoylam,
+      merkez.enlem,
+      merkez.boylam,
       yaricapKm * 1000,
       limit: 200,
     );
@@ -260,7 +280,7 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
         const SizedBox(height: 14),
         _konumKarti(),
         const SizedBox(height: 12),
-        _mesafeKarti(yaricapKm, yaricapListe.length),
+        _mesafeKarti(yaricapKm, yaricapListe.length, konumVar: _konum != null),
         if (kategoriler.length > 1) ...[
           const SizedBox(height: 12),
           _kategoriKarti(kategoriler, secili, yaricapListe.length),
@@ -466,7 +486,7 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
     );
   }
 
-  Widget _mesafeKarti(double yaricapKm, int adet) {
+  Widget _mesafeKarti(double yaricapKm, int adet, {bool konumVar = false}) {
     final etiket = yaricapKm < 1
         ? '${(yaricapKm * 1000).round()} m'
         : '${yaricapKm.round()} km';
@@ -517,8 +537,11 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Yalnız listeyi süzer. Yaklaşma bildirimi noktanın kendi '
-              'yarıçapıyla çalışır, bu ayardan etkilenmez.',
+              konumVar
+                  ? 'Konumuna göre süzülüyor. Yalnız listeyi süzer; yaklaşma '
+                      'bildirimi noktanın kendi yarıçapıyla çalışır.'
+                  : 'Ankara Kale merkezine göre süzülüyor. Konumu açınca kendi '
+                      'konumuna göre süzülür.',
               style: TextStyle(fontSize: 11, color: context.r.soluk),
             ),
           ],
@@ -532,7 +555,10 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
     final (baslik, aciklama, ikon) = switch (_durum) {
       KonumDurumu.izinli when acik => (
           'Konum açık',
-          'Yaklaştığın noktada bildirim alacaksın. Takibi istediğin an kapatabilirsin.',
+          _konum == null
+              ? 'Konum bekleniyor…'
+              : 'Doğruluk ±${_konum!.accuracy.round()} m · yaklaştığın noktada '
+                  'bildirim alacaksın. Takibi istediğin an kapatabilirsin.',
           Icons.my_location,
         ),
       KonumDurumu.kaliciRed => (
