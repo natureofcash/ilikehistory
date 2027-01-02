@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
+import '../bilesenler/ar_paylasim_karti.dart';
 import '../modeller/nokta.dart';
 import '../tema.dart';
 
@@ -36,6 +39,7 @@ class _ArEkraniState extends State<ArEkrani> {
   String? _hata;
   double _opaklik = 0.45;
   bool _hazir = false;
+  bool _cekiliyor = false;
 
   /// Arşiv fotoğrafı: en eski çekim önce gelir.
   Medya? get _arsiv {
@@ -85,6 +89,35 @@ class _ArEkraniState extends State<ArEkrani> {
     super.dispose();
   }
 
+  /// Madde 3 — kareyi çek ve paylaşım sayfasını aç.
+  ///
+  /// Kamera hazır değilse (masaüstü, web, emülatör) kare alınamaz; paylaşım
+  /// sayfası yine açılır, kart yalnız arşiv fotoğrafıyla hazırlanır. Bu
+  /// durumda kullanıcıya "kamera karesi alınamadı" yazılır.
+  Future<void> _cek() async {
+    if (_cekiliyor) return;
+    setState(() => _cekiliyor = true);
+    Uint8List? bayt;
+    final kamera = _kamera;
+    if (kamera != null && kamera.value.isInitialized) {
+      try {
+        final dosya = await kamera.takePicture();
+        bayt = await dosya.readAsBytes();
+      } catch (_) {
+        // Kare alınamadı: paylaşım arşivle devam eder, akış kesilmez.
+        bayt = null;
+      }
+    }
+    if (!mounted) return;
+    setState(() => _cekiliyor = false);
+    await ArPaylasimSayfasi.ac(
+      context,
+      widget.nokta,
+      opaklik: _opaklik,
+      canli: bayt,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final r = context.r;
@@ -124,6 +157,8 @@ class _ArEkraniState extends State<ArEkrani> {
           _AltPanel(
             opaklik: _opaklik,
             arsivVar: arsiv != null,
+            cekiliyor: _cekiliyor,
+            onCek: _cek,
             kunye: arsiv == null
                 ? null
                 : [
@@ -207,6 +242,8 @@ class _AltPanel extends StatelessWidget {
     required this.kunye,
     required this.onOpaklik,
     required this.renk,
+    required this.cekiliyor,
+    required this.onCek,
   });
 
   final double opaklik;
@@ -214,6 +251,8 @@ class _AltPanel extends StatelessWidget {
   final String? kunye;
   final ValueChanged<double> onOpaklik;
   final MvRenkler renk;
+  final bool cekiliyor;
+  final VoidCallback onCek;
 
   @override
   Widget build(BuildContext context) {
@@ -247,6 +286,21 @@ class _AltPanel extends StatelessWidget {
           if (kunye != null && kunye!.isNotEmpty)
             Text('Fotoğraf: $kunye',
                 style: TextStyle(fontSize: 10.5, color: renk.soluk)),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: cekiliyor ? null : onCek,
+              icon: cekiliyor
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.camera_alt_outlined, size: 18),
+              label: Text(cekiliyor ? 'Kare alınıyor…' : 'Kareyi çek ve paylaş'),
+            ),
+          ),
         ],
       ),
     );
