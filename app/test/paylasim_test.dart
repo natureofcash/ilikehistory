@@ -84,17 +84,21 @@ void main() {
         home: Scaffold(body: PaylasimSayfasi(nokta: n)),
       ));
       expect(find.text('Paylaşım kartı'), findsOneWidget);
-      expect(find.byType(ChoiceChip), findsNWidgets(3));
+      // Madde 9: 3 tür çipi + 3 fotoğraf yıl çipi.
+      expect(find.byType(ChoiceChip), findsNWidgets(6));
       expect(find.text('Kartı paylaş'), findsOneWidget);
     });
 
-    testWidgets('fotoğrafsız noktada çip çıkmaz', (tester) async {
+    testWidgets('fotoğrafsız noktada yıl çipi çıkmaz', (tester) async {
       final n = _nokta([]);
       await tester.pumpWidget(MaterialApp(
         theme: mvTema(),
         home: Scaffold(body: PaylasimSayfasi(nokta: n)),
       ));
-      expect(find.byType(ChoiceChip), findsNothing);
+      // Madde 9: fotoğraf türü düşer, keşif ve AR kalır; yıl çipi yok.
+      expect(find.byType(ChoiceChip), findsNWidgets(2));
+      expect(find.text('Keşif kartı'), findsOneWidget);
+      expect(find.text('AR karesi'), findsOneWidget);
       expect(find.text('Kartı paylaş'), findsOneWidget);
     });
   });

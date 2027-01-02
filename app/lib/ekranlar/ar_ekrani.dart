@@ -3,7 +3,8 @@ import 'dart:typed_data';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 
-import '../bilesenler/ar_paylasim_karti.dart';
+import '../bilesenler/paylasim_sayfasi.dart';
+import '../bilesenler/paylasim_turu.dart';
 import '../modeller/nokta.dart';
 import '../tema.dart';
 
@@ -94,6 +95,9 @@ class _ArEkraniState extends State<ArEkrani> {
   /// Kamera hazır değilse (masaüstü, web, emülatör) kare alınamaz; paylaşım
   /// sayfası yine açılır, kart yalnız arşiv fotoğrafıyla hazırlanır. Bu
   /// durumda kullanıcıya "kamera karesi alınamadı" yazılır.
+  ///
+  /// Madde 9: kare, paylaşım sayfasına `arKaresi` olarak geçer; sayfada tür
+  /// değiştirilirse aynı kare yeniden kullanılır.
   Future<void> _cek() async {
     if (_cekiliyor) return;
     setState(() => _cekiliyor = true);
@@ -110,11 +114,11 @@ class _ArEkraniState extends State<ArEkrani> {
     }
     if (!mounted) return;
     setState(() => _cekiliyor = false);
-    await ArPaylasimSayfasi.ac(
+    await PaylasimSayfasi.ac(
       context,
       widget.nokta,
-      opaklik: _opaklik,
-      canli: bayt,
+      baslangicTuru: PaylasimTuru.ar,
+      arKaresi: bayt,
     );
   }
 

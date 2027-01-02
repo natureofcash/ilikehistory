@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -5,24 +7,50 @@ import 'package:url_launcher/url_launcher.dart';
 import '../modeller/nokta.dart';
 import '../servisler/sosyal.dart';
 import '../tema.dart';
+import 'ar_paylasim_karti.dart';
 import 'paylasim_karti.dart';
+import 'paylasim_turu.dart';
 
 /// E4 — Paylaşım sayfası (alt sayfa).
 ///
 /// Kart 1080×1080 üretilir; ekranda `FittedBox` ile küçültülür, yakalanan
 /// görüntü yine tam çözünürlükte olur.
+///
+/// Madde 9: sayfa artık **tür seçtirir** — fotoğraf, keşif kartı, AR karesi.
+/// Tür `baslangicTuru` ile dışarıdan da verilebilir; verilmezse fotoğraf varsa
+/// fotoğraf, yoksa keşif kartı açılır.
 class PaylasimSayfasi extends StatefulWidget {
-  const PaylasimSayfasi({super.key, required this.nokta});
+  const PaylasimSayfasi({
+    super.key,
+    required this.nokta,
+    this.baslangicTuru,
+    this.arKaresi,
+  });
 
   final Nokta nokta;
 
+  /// Açılışta seçili tür. `null` ise `PaylasimTuru.varsayilan` uygulanır.
+  final PaylasimTuru? baslangicTuru;
+
+  /// AR ekranından gelindiyse çekilen kare; AR türü seçilince kullanılır.
+  final Uint8List? arKaresi;
+
   /// Alt sayfa olarak açar.
-  static Future<void> ac(BuildContext context, Nokta nokta) {
+  static Future<void> ac(
+    BuildContext context,
+    Nokta nokta, {
+    PaylasimTuru? baslangicTuru,
+    Uint8List? arKaresi,
+  }) {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: context.r.kagit,
-      builder: (_) => PaylasimSayfasi(nokta: nokta),
+      builder: (_) => PaylasimSayfasi(
+        nokta: nokta,
+        baslangicTuru: baslangicTuru,
+        arKaresi: arKaresi,
+      ),
     );
   }
 
@@ -33,6 +61,9 @@ class PaylasimSayfasi extends StatefulWidget {
 class _PaylasimSayfasiState extends State<PaylasimSayfasi> {
   final _anahtar = GlobalKey();
   late int _sira;
+  late PaylasimTuru _tur;
+  late final List<PaylasimTuru> _turler =
+      PaylasimTuru.uygunlar(widget.nokta);
   bool _calisiyor = false;
   String? _sonuc;
 
@@ -46,6 +77,10 @@ class _PaylasimSayfasiState extends State<PaylasimSayfasi> {
   void initState() {
     super.initState();
     _sira = 0;
+    final istenen = widget.baslangicTuru;
+    _tur = istenen != null && _turler.contains(istenen)
+        ? istenen
+        : PaylasimTuru.varsayilan(widget.nokta);
   }
 
   @override
@@ -86,15 +121,36 @@ class _PaylasimSayfasiState extends State<PaylasimSayfasi> {
                 style: TextStyle(fontSize: 11.5, color: r.soluk),
               ),
               const SizedBox(height: 12),
+              // Madde 9 — tür seçimi.
+              if (_turler.length > 1) ...[
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final t in _turler)
+                      ChoiceChip(
+                        label: Text(t.etiket,
+                            style: const TextStyle(fontSize: 11)),
+                        selected: t == _tur,
+                        onSelected: (_) => setState(() {
+                          _tur = t;
+                          _sonuc = null;
+                        }),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _tur.aciklama,
+                  style: TextStyle(fontSize: 11, color: r.soluk, height: 1.4),
+                ),
+                const SizedBox(height: 10),
+              ],
               // Kart ekrana sığsın; yakalama tam çözünürlükte yapılır.
               AspectRatio(
                 aspectRatio: 1,
                 child: FittedBox(
-                  child: PaylasimKarti(
-                    nokta: widget.nokta,
-                    medya: medya,
-                    anahtar: _anahtar,
-                  ),
+                  child: _kart(medya),
                 ),
               ),
               if (_secenekler.length > 1) ...[
@@ -167,6 +223,26 @@ class _PaylasimSayfasiState extends State<PaylasimSayfasi> {
           ),
         ),
       ),
+    );
+  }
+
+  /// Seçili türe göre kartı çizer.
+  ///
+  /// AR türünde `ArPaylasimKarti` kullanılır: çekilen kare + arşiv katmanı.
+  /// Kare gelmediyse kart yalnız arşivle hazırlanır ve bunu yazar.
+  Widget _kart(Medya? medya) {
+    if (_tur == PaylasimTuru.ar) {
+      return ArPaylasimKarti(
+        anahtar: _anahtar,
+        nokta: widget.nokta,
+        opaklik: 0.45,
+        canli: widget.arKaresi,
+      );
+    }
+    return PaylasimKarti(
+      nokta: widget.nokta,
+      medya: _tur == PaylasimTuru.kesif ? null : medya,
+      anahtar: _anahtar,
     );
   }
 
