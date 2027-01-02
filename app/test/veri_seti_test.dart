@@ -29,20 +29,20 @@ void main() {
         .toList(growable: false);
   });
 
-  test('veri seti 150 nokta ve surum 32', () async {
+  test('veri seti 157 nokta ve surum 37', () async {
     final metin = await rootBundle.loadString('assets/data/noktalar.json');
     final veri = jsonDecode(metin) as Map<String, dynamic>;
-    expect(veri['surum'], 32);
-    expect(noktalar.length, 150);
+    expect(veri['surum'], 37);
+    expect(noktalar.length, 157);
   });
 
-  test('ilçe dağılımı Çankaya 96 + Altındağ 54, boş yok', () {
+  test('ilçe dağılımı Çankaya 103 + Altındağ 54, boş yok', () {
     final sayim = <String, int>{};
     for (final n in ham) {
       final anahtar = (n['ilce'] as String?) ?? 'elle';
       sayim[anahtar] = (sayim[anahtar] ?? 0) + 1;
     }
-    expect(sayim['Çankaya'], 96);
+    expect(sayim['Çankaya'], 103);
     expect(sayim['Altındağ'], 54);
     expect(sayim.containsKey('elle'), isFalse,
         reason: 'ilçesi boş nokta kalmamalı: db/ilce_duzelt.sql');
@@ -65,11 +65,11 @@ void main() {
     final depo = NoktaDeposu(baslangic: noktalar);
     expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 500, limit: 500).length, 19);
     expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 1000, limit: 500).length, 53);
-    expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 5000, limit: 500).length, 103);
+    expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 5000, limit: 500).length, 110);
     expect(
-        depo.yaricapIcinde(kaleEnlem, kaleBoylam, 25000, limit: 500).length, 149);
+        depo.yaricapIcinde(kaleEnlem, kaleBoylam, 25000, limit: 500).length, 156);
     expect(depo.yaricapIcinde(kaleEnlem, kaleBoylam, 100000, limit: 500).length,
-        150);
+        157);
   });
 
   test('1 km içindeki ilk üç nokta ve mesafeleri', () {
@@ -98,9 +98,9 @@ void main() {
     }
   });
 
-  test('yazılmış anlatım 40 noktada; 30 yayında, 10 doğrulamada', () {
+  test('yazılmış anlatım 47 noktada; 30 yayında, 17 doğrulamada', () {
     final yazili = noktalar.where((n) => n.ozet != null && n.aciklama != null);
-    expect(yazili.length, 40);
+    expect(yazili.length, 47);
     for (final n in yazili) {
       expect(n.ozet!.length, greaterThan(40), reason: n.ad);
       expect(n.aciklama!.length, greaterThan(150), reason: n.ad);
@@ -111,7 +111,7 @@ void main() {
       expect(n.onayBekliyor, isFalse, reason: '${n.ad} hâlâ onay bekliyor');
     }
     final dogrulamada = noktalar.where((n) => n.onayBekliyor).toList();
-    expect(dogrulamada.length, 10);
+    expect(dogrulamada.length, 17);
   });
 
   test('anlatımı olmayan nokta 110 tane ve içeriksiz', () {

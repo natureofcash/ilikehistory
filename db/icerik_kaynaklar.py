@@ -644,4 +644,198 @@ KURATOR: dict[str, dict] = {
             ("website", "Vikipedi (Türkçe)", "Karyağdı Hatun Türbesi", 2026, "https://tr.wikipedia.org/wiki/Karya%C4%9Fd%C4%B1_Hatun_T%C3%BCrbesi"),
         ],
     },
+
+    "kizilay-meydani": {
+        "ozet": (
+            "Ankara'nın merkezindeki kent meydanı; adını 1929'da meydana "
+            "bakan Kızılay genel merkez binasından alır."
+        ),
+        "aciklama": (
+            "Kızılay Meydanı ya da resmî adıyla 15 Temmuz Kızılay Millî İrade "
+            "Meydanı, Ankara'nın merkezindeki kent meydanıdır. Doğudan Ziya "
+            "Gökalp Caddesi, batıdan Gazi Mustafa Kemal Bulvarı, kuzey-güney "
+            "ekseninde ise Atatürk Bulvarı'nın kesiştiği noktada yer alır. "
+            "Meydanda hem metro hem Ankaray istasyonu bulunur; çevresinde çok "
+            "sayıda büro, mağaza, kafe ve park vardır. Adını, 1929 yılında "
+            "meydana bakan bir noktada Türk Kızılayı için inşa edilen genel "
+            "merkez binasından almıştır. O bina yıkılmış ve yerine Kızılay AVM "
+            "inşa edilmiş olsa da ad toplum tarafından benimsenmiş ve günlük "
+            "hayatta kullanılmaya devam etmiştir. Meydanın adı 1960 Darbesi "
+            "sonrasında bir süre Hürriyet Meydanı olarak değiştirilmiş, 15 "
+            "Temmuz Darbe Girişimi sonrasında ise Ankara Büyükşehir Belediyesi "
+            "kararıyla 15 Temmuz Kızılay Millî İrade Meydanı olmuştur; bu "
+            "değişiklikle birlikte metro, Ankaray ve EGO otobüslerinin ana "
+            "durak adları da değişmiştir. Meydan tarih boyunca millî ve resmî "
+            "bayramların kutlandığı, kortejlerin ve yürüyüşlerin başladığı bir "
+            "merkez olmuş; ulusal ve uluslararası boyuttaki siyasi eylemlerin, "
+            "protestoların ve yürüyüşlerin de toplanma noktası olmuştur."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Kızılay Meydanı", 2026, "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1lay_Meydan%C4%B1"),
+        ],
+    },
+    "guvenpark": {
+        "ozet": (
+            "Kızılay Meydanı'nda, şehrin cumhuriyet tarihinin ilk parkı; "
+            "Clemens Holzmeister'in park ve anıt projesiyle yapıldı."
+        ),
+        "aciklama": (
+            "Güvenpark, Ankara'da Kızılay Meydanı'nda bulunan ve şehrin "
+            "cumhuriyet tarihinin ilk parkı olarak kayıtlı parktır. Clemens "
+            "Holzmeister tarafından meydana bir park ve anıt yapımı projesi "
+            "sonucu yapılmış, içine Güvenpark Anıtı yerleştirilmiş ve park "
+            "adını bu anıttan almıştır. Bugün parkta yetişkin ağaçlar, havuz, "
+            "oturaklar ve çocuk parkı bulunur. Park, alanının bir bölümünü "
+            "zaman içinde dolmuş, otobüs durakları ve metro çalışmaları "
+            "sonucu kaybetmiştir. Kızılay Meydanı'nın hemen yanında olması "
+            "sebebiyle meydanla birlikte kentin merkezindeki açık alan "
+            "dokusunun parçasıdır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Güvenpark", 2026, "https://tr.wikipedia.org/wiki/G%C3%BCvenpark"),
+        ],
+    },
+    "yuksel-caddesi": {
+        "ozet": (
+            "Çankaya'da cadde; yürüyüş, protesto ve siyasi olaylarla tanınır, "
+            "Kızılay çıkışında İnsan Hakları Anıtı bulunur."
+        ),
+        "aciklama": (
+            "Yüksel Caddesi, Ankara'nın Çankaya ilçesinde bulunan bir "
+            "caddedir. Şehir merkezindeki önemli ulaşım, alışveriş ve "
+            "sosyalleşme merkezlerinden biri olmasının yanı sıra tarihi "
+            "boyunca ev sahipliği yaptığı yürüyüşler, protesto gösterileri ve "
+            "siyasi olaylarla tanınır. Caddenin Kızılay Meydanı tarafındaki "
+            "çıkışında, heykeltıraş Metin Yurdanur tarafından 1990 yılında "
+            "yapılmış İnsan Hakları Anıtı bulunur. Cadde, 1929'da uygulamaya "
+            "geçirilen Jansen Planı'na göre Karanfil ve Konur Sokak ile "
+            "birlikte Kızılay Meydanı'nın artalanında bürokratlar ve "
+            "milletvekilleri için iki-üç katlı konutların inşa edileceği bir "
+            "yerleşim hattı olarak tasarlanmıştı; 1940'lı yılların ardından "
+            "bölge hızla ticaretin hâkim olduğu ve konutların işyerlerine "
+            "çevrildiği bir alana dönüştü. 1975'te kabul edilen Ankara "
+            "Metropoliten Alan Nazım Planı çerçevesinde Sakarya Caddesi ile "
+            "yakın çevresinin yayalaştırılması projesine dahil edilmiş, 1978'de "
+            "tamamlanan etütlerin ardından caddenin Atatürk Bulvarı ile "
+            "Mithatpaşa Caddesi arasındaki yaklaşık 450 metrelik bölümü "
+            "trafiğe kapatılmıştır. Kasım 2016'da Nuriye Gülmen ve Semih "
+            "Özakça, İnsan Hakları Anıtı önünde oturma eylemine başlamıştır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Yüksel Caddesi", 2026, "https://tr.wikipedia.org/wiki/Y%C3%BCksel_Caddesi"),
+        ],
+    },
+    "adnan-otuken-il-halk-kutuphanesi": {
+        "ozet": (
+            "Kızılay'da Kumrular Sokak'ta halk kütüphanesi; 500 bini aşkın "
+            "materyalle Ankara'nın en geniş koleksiyonuna ev sahipliği yapar."
+        ),
+        "aciklama": (
+            "Adnan Ötüken İl Halk Kütüphanesi, Ankara'nın Çankaya ilçesinde "
+            "bulunan bir halk kütüphanesidir. Kızılay semtindeki Kumrular "
+            "Sokak'ta, tarihî Saraçoğlu Mahallesi projesinde sosyal tesis "
+            "ihtiyacını karşılamak için inşa edilmiş binada hizmet verir. "
+            "Ankara'daki halk kütüphaneleri arasında en çok ziyaret edilen "
+            "kütüphane ve 500 bini aşkın materyalle en geniş koleksiyona ev "
+            "sahipliği yapan kurumdur. Ankara'da bir halk kütüphanesi "
+            "kurulması düşüncesi ilk kez Hâkimiyet-i Milliye'nin 30 Haziran "
+            "1921 tarihli sayısında dile getirilmiş, uygun bina bulunamadığı "
+            "için Maarif Bakanlığı binasının alt katı düzenlenmiş ve 25 "
+            "Temmuz 1922'de fiilen hayata geçirilen Maarif Umumi Kütüphanesi "
+            "ertesi gün açılarak Ankara'nın ilk kamu kütüphanesi olmuştur. "
+            "Koleksiyonun büyümesiyle 1939'da Ulus'taki Kediseven Sokak "
+            "üzerindeki bir binanın zemin ve bodrum katlarına taşınmış, 1943'te "
+            "teknik aksaklıklar sebebiyle kapatılmış, 1948'de yeniden hizmete "
+            "açılmıştır. 1947'de bakanlık binasında çıkan yangında orada "
+            "bırakılan süreli yayın koleksiyonu yok olmuştur."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Adnan Ötüken İl Halk Kütüphanesi", 2026, "https://tr.wikipedia.org/wiki/Adnan_%C3%96t%C3%BCken_%C4%B0l_Halk_K%C3%BCt%C3%BCphanesi"),
+        ],
+    },
+    "hitit-gunes-kursu-aniti": {
+        "ozet": (
+            "1978'de heykeltıraş Nusret Suman tarafından yapılan ve Sıhhiye "
+            "Meydanı'na konulan anıt; Alacahöyük'teki Hatti eserinin kopyası."
+        ),
+        "aciklama": (
+            "Hitit Güneş Kursu Anıtı, 1978 yılında heykeltıraş Nusret Suman "
+            "tarafından yapılan ve Sıhhiye Meydanı'na konulan anıttır. "
+            "Alacahöyük'teki kazılarda ele geçirilmiş bir Hatti eserinin "
+            "kopyasıdır. 1973'te Belediye Başkanı Vedat Dalokay tarafından "
+            "şehrin sembolü hâline getirilmiştir. Hatti krallarının "
+            "mezarlarından çıkan Hitit Güneş Kursu örnekleri Anadolu "
+            "Medeniyetleri Müzesi'nde görülebilir. Anıt, Anadolu Sigorta "
+            "tarafından 1977 yılında Ankara halkına armağan edilmiştir. 2022 "
+            "yılında Ankara Büyükşehir Belediyesi ve Anadolu Sigorta iş "
+            "birliğiyle restore edilmiştir. Anıt, Kızılay'a yürüme mesafesinde, "
+            "Sıhhiye Meydanı'nda yer aldığı için kentin merkezindeki anıt "
+            "dokusunun parçasıdır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Hitit Güneş Kursu Anıtı", 2026, "https://tr.wikipedia.org/wiki/Hitit_G%C3%BCne%C5%9F_Kursu_An%C4%B1t%C4%B1"),
+        ],
+    },
+    "kocatepe-camii": {
+        "ozet": (
+            "Kocatepe semtinde 1967'de inşaatına başlanan ve 1987'de "
+            "tamamlanan cami; 88 metre yüksekliğinde dört minaresi var."
+        ),
+        "aciklama": (
+            "Kocatepe Camii, Ankara'nın Kocatepe semtinde 1967'de inşaatına "
+            "başlanan ve Türkiye Diyanet Vakfı tarafından 1987'de inşaatı "
+            "tamamlanan camidir. Cami için açılan yarışmayı Mimar Vedat "
+            "Dalokay'ın hazırladığı proje kazanmış ve temel bu projeye göre "
+            "atılmış, ancak proje fazla modern bulunduğu için vazgeçilmiştir. "
+            "Bunun yerine 1967'de Hüsrev Tayla ve Fatin Uluengin'in çizdiği "
+            "projeye göre temel yeniden atılmıştır; bu proje Mimar Sinan "
+            "tarzını taklit etmesi nedeniyle eleştirilmiştir. Dalokay'ın "
+            "projesi bazı değişikliklerle Pakistan'daki Faysal Camii'nde "
+            "uygulanmıştır. 1981'de caminin inşaatını ve mal varlığını Türkiye "
+            "Diyanet Vakfı devralmış, inşaat hızlanmış ve cami 1987'de dönemin "
+            "Başbakanı Turgut Özal tarafından ibadete açılmıştır. Cami 4500 "
+            "metrekarelik bir alan üzerinde inşa edilmiştir; alt kısmında "
+            "konferans salonu, kütüphane, otopark, ticarethane ve idari "
+            "birimler bulunur. Ana mekânı dört fil ayağı üzerine oturan bir "
+            "merkezi kubbe ile dört yarım kubbeden oluşur ve 88 metre "
+            "yüksekliğinde dört minaresi vardır. Yazıları Hamit Aytaç ile "
+            "Mahmut Öncü, konferans salonundaki yazıları Emin Barın yazmıştır; "
+            "halı desenleri Afyonkarahisar Ulu Camii'ndeki desenler göz önüne "
+            "alınarak hazırlanmıştır."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Kocatepe Camii", 2026, "https://tr.wikipedia.org/wiki/Kocatepe_Camii"),
+        ],
+    },
+    "tunali-hilmi-caddesi": {
+        "ozet": (
+            "Kavaklıdere'de cadde; kimliği Kuğulu Park ile bütünleşmiştir, "
+            "1964'e kadar adı Özdemir Caddesi'ydi."
+        ),
+        "aciklama": (
+            "Tunalı Hilmi Caddesi, Ankara'nın Çankaya ilçesine bağlı "
+            "Kavaklıdere semtinde bulunan bir caddedir. Caddenin kimliği "
+            "başında bulunan Kuğulu Park ile bütünleşmiştir; iki yanında "
+            "karşılıklı dükkânlar, kafe ve restoranlar ile markaların "
+            "mağazaları ve pasajlar sıralanır, ayrıca birçok ülkenin elçilik "
+            "binası bu cadde üzerindedir. 1964 yılına kadar adı Özdemir "
+            "Caddesi idi; Tunalı Hilmi adını, Jön Türk ve Türkçülük "
+            "hareketinin önde gelen isimlerinden, I., III. ve IV. dönem TBMM "
+            "milletvekili Tunalı Hilmi Bey'den almıştır. Kuğulu Park'ın "
+            "girişine 2006 yılında Tunalı Hilmi'nin heykeli dikilmiştir. "
+            "Geçmişte trafiğe tamamen kapalı olan cadde günümüzde tek yönlü "
+            "trafiğe açıktır ve park yeri sıkıntısı olan bir yoldur; yoğun "
+            "olarak tiyatro ve sokak müziği etkinlikleri için kullanılır. "
+            "Caddede düzeni sağlamak amacıyla esnaf tarafından 1996'da kurulan "
+            "Kavaklıderem Derneği, Türkiye'nin ilk semt derneğidir. Ankara "
+            "Üniversitesi öğretim üyelerinin kurduğu bir kooperatifin 1958'de "
+            "yapımına başladığı Üniversite Apartmanı caddede inşa edilen ilk "
+            "önemli sivil mimari yapılardandır; 1955'te kurulan Flamingo "
+            "Pastanesi caddenin en eski işletmesi olarak 2014'e kadar faaliyet "
+            "sürdürmüştür."
+        ),
+        "kaynaklar": [
+            ("website", "Vikipedi (Türkçe)", "Tunalı Hilmi Caddesi", 2026, "https://tr.wikipedia.org/wiki/Tunal%C4%B1_Hilmi_Caddesi"),
+        ],
+    },
 }

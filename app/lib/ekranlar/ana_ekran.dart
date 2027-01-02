@@ -846,6 +846,14 @@ class _NoktaKarti extends StatelessWidget {
         return Icons.account_balance_outlined;
       case 'han':
         return Icons.storefront_outlined;
+      case 'meydan':
+        return Icons.location_city_outlined;
+      case 'park':
+        return Icons.park_outlined;
+      case 'cadde':
+        return Icons.add_road_outlined;
+      case 'kutuphane':
+        return Icons.local_library_outlined;
       default:
         return Icons.place_outlined;
     }

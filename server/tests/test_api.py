@@ -1263,14 +1263,14 @@ def test_yayin_panosu(yayin_istemci):
 def test_yayin_suzgec_ve_arama(yayin_istemci):
     """Durum süzgeci ve arama sayıyı daraltır."""
     hepsi = yayin_istemci.get("/yonetim/yayin").text
-    assert "150 kayıt" in hepsi
+    assert "157 kayıt" in hepsi
 
     arsiv = yayin_istemci.get("/yonetim/yayin?durum=arsiv").text
     assert "Bu süzgeçte nokta yok" in arsiv or "kayıt" in arsiv
 
     arama = yayin_istemci.get("/yonetim/yayin?arama=kale").text
     assert "kale" in arama.lower()
-    assert "150 kayıt" not in arama
+    assert "157 kayıt" not in arama
 
 
 def test_yayin_tekli_degistir(yayin_istemci):
@@ -1608,14 +1608,14 @@ def test_dogrulama_medya_mesaji(ses_istemci):
 # ── 7. paket: uygulamanın toplu veri ucu ──────────────────────
 
 
-def test_veri_seti_150_nokta(istemci):
-    """Uygulama veri seti tek yanıtta 150 nokta taşır."""
+def test_veri_seti_157_nokta(istemci):
+    """Uygulama veri seti tek yanıtta 157 nokta taşır."""
     yanit = istemci.get("/veri-seti")
     assert yanit.status_code == 200
     veri = yanit.json()
     assert veri["sehir"] == "Ankara"
-    assert len(veri["noktalar"]) == 150
-    assert veri["surum"] > 150
+    assert len(veri["noktalar"]) == 157
+    assert veri["surum"] > 157
 
 
 def test_veri_seti_nokta_alanlari(istemci):

@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ilikehistory/modeller/nokta.dart';
 import 'package:ilikehistory/servisler/cevremde.dart';
 
-/// 150 gerçek noktayla "Çevremde" skor dağılımı.
+/// 157 gerçek noktayla "Çevremde" skor dağılımı.
 ///
 /// Gömülü JSON doğrudan okunur (`assets/data/noktalar.json`), test `app/`
 /// dizininden çalıştığı için yol göreli. Dağılım `print` ile günlüğe
@@ -37,9 +37,9 @@ void main() {
         .toList();
   });
 
-  test('gömülü JSON 150 nokta taşıyor', () {
-    expect(noktalar.length, 150);
-    expect(surum, greaterThanOrEqualTo(32));
+  test('gömülü JSON 157 nokta taşıyor', () {
+    expect(noktalar.length, 157);
+    expect(surum, greaterThanOrEqualTo(34));
   });
 
   test('kale merkezinden 3 km içinde skor dağılımı', () {
@@ -138,7 +138,7 @@ void main() {
     final icerikTam = liste.where((s) => s.icerikPuan == 1.0).length;
 
     // ignore: avoid_print
-    print('--- doğrulama dağılımı (150 nokta) ---');
+    print('--- doğrulama dağılımı (${liste.length} nokta) ---');
     // ignore: avoid_print
     print('doğrulanmış: $dogrulanmis · inceleniyor: $inceleniyor · '
         'doğrulanmamış: $dogrulanmamis');

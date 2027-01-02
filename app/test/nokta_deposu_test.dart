@@ -106,7 +106,7 @@ void main() {
 
     expect(depo.kaynak, 'gomulu');
     expect(depo.agHatasi, contains('500'));
-    expect(depo.noktalar.length, 150);
+    expect(depo.noktalar.length, 157);
   });
 
   test('ağ hatası istisna atmaz, gömülü JSONa düşer', () async {
@@ -117,7 +117,7 @@ void main() {
 
     expect(depo.kaynak, 'gomulu');
     expect(depo.agHatasi, isNotNull);
-    expect(depo.noktalar.length, 150);
+    expect(depo.noktalar.length, 157);
   });
 
   test('taban adres yoksa ağ denenmez, gömülü JSON okunur', () async {
@@ -126,7 +126,7 @@ void main() {
 
     expect(depo.kaynak, 'gomulu');
     expect(depo.agHatasi, isNull);
-    expect(depo.noktalar.length, 150);
+    expect(depo.noktalar.length, 157);
   });
 
   test('sunucu boş liste dönerse gömülü JSONa düşer', () async {
@@ -137,7 +137,7 @@ void main() {
     await depo.yukle();
 
     expect(depo.kaynak, 'gomulu');
-    expect(depo.noktalar.length, 150);
+    expect(depo.noktalar.length, 157);
   });
 
   test('osm_kimlik ve osm adları aynı alana okunur', () async {

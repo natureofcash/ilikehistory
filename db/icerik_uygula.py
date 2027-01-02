@@ -60,7 +60,12 @@ def main() -> int:
                     VALUES (%s::uuid, 'tr', %s, %s, %s, 'dogrulama')
                     ON CONFLICT (nokta_id, dil) DO UPDATE
                     SET ozet = EXCLUDED.ozet,
-                        aciklama = EXCLUDED.aciklama,
+                        aciklama = CASE
+                            WHEN icerik.bolumler IS NOT NULL
+                                 AND jsonb_array_length(icerik.bolumler) > 0
+                            THEN icerik.aciklama
+                            ELSE EXCLUDED.aciklama
+                        END,
                         yayin_durumu = CASE
                             WHEN icerik.yayin_durumu = 'yayinda' THEN 'yayinda'
                             ELSE 'dogrulama'

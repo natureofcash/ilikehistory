@@ -76,7 +76,16 @@ def main() -> int:
             bulunamayan.append(slug)
             continue
         nokta["ozet"] = icerik["ozet"]
-        nokta["aciklama"] = icerik["aciklama"]
+        # Bölümlü anlatımı olan noktada `aciklama` bölümlerin birleşimidir;
+        # KURATOR'deki kısa metin onu ezmemeli (db/bolum_aciklama_duzelt.sql).
+        bolumler = nokta.get("bolumler") or []
+        if bolumler:
+            nokta["aciklama"] = " ".join(
+                (b.get("metin") or "").strip()
+                for b in sorted(bolumler, key=lambda b: b.get("sira") or 0)
+            ).strip()
+        else:
+            nokta["aciklama"] = icerik["aciklama"]
         nokta["kaynaklar"] = [
             {
                 "tur": tur,
