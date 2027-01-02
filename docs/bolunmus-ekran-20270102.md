@@ -34,16 +34,34 @@ kaydırmalı mod vardı: iki fotoğraf üst üste, kaydırıcı aralarını aç�
 
 - `flutter analyze`: **0 hata** (yalnız önceden var olan `youtube_listesi.dart`
   uyarısı).
-- `flutter test`: **178/178** (önceki 173 → +5).
-  - `test/karsilastirma_test.dart`: 22 test (önceki 17 → +5).
+- `flutter test`: **185/185** (önceki 178 → +7).
+  - `test/karsilastirma_test.dart`: 29 test (önceki 22 → +7).
   - Bir eski test güncellendi: yıl çipleri testi artık 4 `ChoiceChip` bekliyor
     (2 mod + 2 yıl). Sayı değişikliği modüllerin eklenmesinden, davranış aynı.
+
+## Mod tercihi kalıcı (ek)
+
+Seçilen mod `shared_preferences`'a yazılıyor, kart açılışta okuyor.
+
+- Anahtar: `karsilastirma_modu_v1` — tema anahtarından (`tema_modu_v1`) ayrı,
+  biri bozulursa diğeri etkilenmesin.
+- `KarsilastirmaModu.coz(String?)`: tanınmayan değerde `null`, sessizce
+  varsayılana düşülür.
+- `karsilastirmaModuYukle()` / `karsilastirmaModuKaydet()`: hata yutulur,
+  tercih okunamazsa kart varsayılan modda açılır.
+- Öncelik: **adres parametresi > kayıtlı tercih > varsayılan**. `NoktaDetay.
+  baslangicKarsilastirma` ve `KarsilastirmaKarti.baslangicModu` artık `null`
+  alabiliyor; `null` ise kayıt okunur, açıkça bir mod verilmişse kayıt okunmaz.
+  Böylece `?karsilastirma=bolunmus` ekran görüntüsü bağlantısı kayıttan
+  etkilenmiyor.
+- Test: `SharedPreferences.setMockInitialValues` ile 7 yeni test (kaydet/yükle,
+  kayıtlı mod açılışta uygulanır, adres parametresi kaydı ezer).
 
 ## Bilerek yapılmayanlar
 
 - Bölünmüş modda sürükleme yok: iki yarı sabit oranda. Kullanıcı oran
   ayarlamak isterse kaydırmalı moda geçer.
-- Mod seçimi hatırlanmıyor (`shared_preferences`'a yazılmadı): kart her
-  açılışta kaydırmalı başlar. Kalıcı tercih istenirse tek anahtar eklenir.
+- Mod seçimi artık hatırlanıyor (`karsilastirma_modu_v1`); yukarıdaki ek
+  bölüme bakın.
 - Dikey bölünme (üst/alt) eklenmedi: belge yan yana demiyor, ama tek eksen
   yeterli görüldü.

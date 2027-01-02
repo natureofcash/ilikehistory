@@ -72,9 +72,11 @@ class _AnaEkranState extends State<AnaEkran> {
       Navigator.of(context).push(MaterialPageRoute(
         builder: (_) => NoktaDetay(
           nokta: eslesen.first,
-          baslangicKarsilastirma: karsilastirma == 'bolunmus'
-              ? KarsilastirmaModu.bolunmus
-              : KarsilastirmaModu.kaydirmali,
+          baslangicKarsilastirma: karsilastirma == null
+              ? null
+              : (karsilastirma == 'bolunmus'
+                  ? KarsilastirmaModu.bolunmus
+                  : KarsilastirmaModu.kaydirmali),
         ),
       ));
       if (paylas) {

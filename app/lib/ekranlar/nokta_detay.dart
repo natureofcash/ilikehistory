@@ -19,12 +19,12 @@ class NoktaDetay extends StatelessWidget {
   const NoktaDetay({
     super.key,
     required this.nokta,
-    this.baslangicKarsilastirma = KarsilastirmaModu.kaydirmali,
+    this.baslangicKarsilastirma,
   });
 
   /// `?karsilastirma=bolunmus` adres parametresi bunu doldurur; ekran
-  /// görüntüsü ve paylaşılan bağlantı için.
-  final KarsilastirmaModu baslangicKarsilastirma;
+  /// görüntüsü ve paylaşılan bağlantı için. `null` ise kayıtlı tercih geçerli.
+  final KarsilastirmaModu? baslangicKarsilastirma;
   final Nokta nokta;
 
   @override

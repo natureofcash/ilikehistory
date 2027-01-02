@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ilikehistory/bilesenler/karsilastirma_karti.dart';
 import 'package:ilikehistory/modeller/nokta.dart';
 import 'package:ilikehistory/tema.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// E1/E2/E3 testleri: arşiv alanları modelde tanınıyor mu, karşılaştırma
 /// kartı doğru koşulda çiziliyor mu.
@@ -208,6 +209,75 @@ void main() {
           KarsilastirmaModu.values
               .every((e) => e.aciklama.trim().isNotEmpty),
           isTrue);
+    });
+  });
+
+  group('Mod tercihi kalıcı', () {
+    setUp(() => SharedPreferences.setMockInitialValues({}));
+
+    test('coz tanınmayan değerde null döner', () {
+      expect(KarsilastirmaModu.coz(null), isNull);
+      expect(KarsilastirmaModu.coz('ucuyor'), isNull);
+      expect(KarsilastirmaModu.coz('bolunmus'), KarsilastirmaModu.bolunmus);
+      expect(KarsilastirmaModu.coz('kaydirmali'),
+          KarsilastirmaModu.kaydirmali);
+    });
+
+    test('kayıt yoksa yukle null döner', () async {
+      expect(await karsilastirmaModuYukle(), isNull);
+    });
+
+    test('kaydet sonra yukle aynı değeri verir', () async {
+      await karsilastirmaModuKaydet(KarsilastirmaModu.bolunmus);
+      expect(await karsilastirmaModuYukle(), KarsilastirmaModu.bolunmus);
+    });
+
+    test('anahtar temadan ayrı', () {
+      expect(karsilastirmaModuAnahtari, isNot('tema_modu_v1'));
+    });
+
+    testWidgets('seçim kaydedilir', (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+      )));
+      await tester.pump();
+      await tester.tap(find.text('Bölünmüş'));
+      await tester.pump();
+      expect(await karsilastirmaModuYukle(), KarsilastirmaModu.bolunmus);
+    });
+
+    testWidgets('kayıtlı mod açılışta uygulanır', (tester) async {
+      SharedPreferences.setMockInitialValues(
+          {karsilastirmaModuAnahtari: 'bolunmus'});
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+      )));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(Slider), findsNothing);
+      expect(find.textContaining('Geçmiş solda, bugün sağda'), findsOneWidget);
+    });
+
+    testWidgets('adres parametresi kaydı ezer', (tester) async {
+      SharedPreferences.setMockInitialValues(
+          {karsilastirmaModuAnahtari: 'bolunmus'});
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+        baslangicModu: KarsilastirmaModu.kaydirmali,
+      )));
+      await tester.pump();
+      await tester.pump();
+      // baslangicModu açıkça kaydırmalı verildi: kayıt okunmaz.
+      expect(find.byType(Slider), findsOneWidget);
     });
   });
 

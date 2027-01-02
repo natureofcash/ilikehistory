@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../modeller/nokta.dart';
 import '../tema.dart';
@@ -23,6 +24,41 @@ enum KarsilastirmaModu {
         KarsilastirmaModu.bolunmus =>
           'Geçmiş solda, bugün sağda; iki fotoğraf yan yana durur.',
       };
+
+  /// Kayıtlı değerden okur; tanınmayan değer `null` döner.
+  static KarsilastirmaModu? coz(String? ham) {
+    for (final m in KarsilastirmaModu.values) {
+      if (m.name == ham) return m;
+    }
+    return null;
+  }
+}
+
+/// Tercih anahtarı. Tema anahtarından (`tema_modu_v1`) ayrı tutuldu:
+/// biri bozulursa diğeri etkilenmesin.
+const String karsilastirmaModuAnahtari = 'karsilastirma_modu_v1';
+
+/// Kayıtlı görünüm modunu okur; kayıt yoksa `null`.
+///
+/// Hata yutulur: tercih okunamazsa kart varsayılan modda açılır, uygulama
+/// açılmamazlık etmez.
+Future<KarsilastirmaModu?> karsilastirmaModuYukle() async {
+  try {
+    final p = await SharedPreferences.getInstance();
+    return KarsilastirmaModu.coz(p.getString(karsilastirmaModuAnahtari));
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Görünüm modunu kaydeder.
+Future<void> karsilastirmaModuKaydet(KarsilastirmaModu mod) async {
+  try {
+    final p = await SharedPreferences.getInstance();
+    await p.setString(karsilastirmaModuAnahtari, mod.name);
+  } catch (_) {
+    // Kaydedilemezse oturum boyunca seçim geçerli kalır.
+  }
 }
 
 /// E3 — Geçmiş–bugün karşılaştırması.
@@ -38,14 +74,14 @@ class KarsilastirmaKarti extends StatefulWidget {
   const KarsilastirmaKarti({
     super.key,
     required this.nokta,
-    this.baslangicModu = KarsilastirmaModu.kaydirmali,
+    this.baslangicModu,
   });
 
   final Nokta nokta;
 
-  /// Açılıştaki mod. `?karsilastirma=bolunmus` adres parametresi bunu
-  /// doldurur; ekran görüntüsü ve paylaşılan bağlantı için.
-  final KarsilastirmaModu baslangicModu;
+  /// Açılıştaki mod. `null` ise kayıtlı tercih okunur; `?karsilastirma=`
+  /// adres parametresi açıkça bir mod verdiyse o kazanır, kayıt okunmaz.
+  final KarsilastirmaModu? baslangicModu;
 
   @override
   State<KarsilastirmaKarti> createState() => _KarsilastirmaKartiState();
@@ -60,7 +96,29 @@ class _KarsilastirmaKartiState extends State<KarsilastirmaKarti> {
 
   /// Görünüm modu. Varsayılan kaydırmalı: tek fotoğrafta ayrıntı daha iyi
   /// görünüyor, bölünmüş mod kullanıcının seçimi.
-  late KarsilastirmaModu _mod = widget.baslangicModu;
+  late KarsilastirmaModu _mod =
+      widget.baslangicModu ?? KarsilastirmaModu.kaydirmali;
+
+  @override
+  void initState() {
+    super.initState();
+    // Kayıtlı tercih yalnız açık bir mod istenmediyse uygulanır: adres
+    // parametresi (`?karsilastirma=bolunmus`) kaydı ezmez, kayıt onu ezmez.
+    if (widget.baslangicModu == null) {
+      _kayitliModuYukle();
+    }
+  }
+
+  Future<void> _kayitliModuYukle() async {
+    final kayitli = await karsilastirmaModuYukle();
+    if (!mounted || kayitli == null || kayitli == _mod) return;
+    setState(() => _mod = kayitli);
+  }
+
+  void _modSec(KarsilastirmaModu m) {
+    setState(() => _mod = m);
+    karsilastirmaModuKaydet(m);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +152,7 @@ class _KarsilastirmaKartiState extends State<KarsilastirmaKarti> {
                     label: Text(m.etiket,
                         style: const TextStyle(fontSize: 11)),
                     selected: _mod == m,
-                    onSelected: (_) => setState(() => _mod = m),
+                    onSelected: (_) => _modSec(m),
                   ),
                   if (m != KarsilastirmaModu.values.last)
                     const SizedBox(width: 6),
