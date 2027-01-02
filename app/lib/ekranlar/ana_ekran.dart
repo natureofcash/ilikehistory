@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:geolocator/geolocator.dart';
 
+import '../bilesenler/karsilastirma_karti.dart';
 import '../bilesenler/paylasim_sayfasi.dart';
 import '../modeller/nokta.dart';
 import '../servisler/bildirim.dart';
@@ -59,7 +60,8 @@ class _AnaEkranState extends State<AnaEkran> {
   /// Ekran görüntüsü ve paylaşılan bağlantı için; bilinmeyen slug yok sayılır.
   /// `&paylas=1` eklenirse paylaşım sayfası da açılır.
   /// `&ar=1` eklenirse kamera üstü tarihî görsel ekranı açılır.
-  void _noktaAc(String slug, {bool paylas = false, bool ar = false}) {
+  void _noktaAc(String slug,
+      {bool paylas = false, bool ar = false, String? karsilastirma}) {
     // Sunucudan gelen veride `id` uuid, `slug` okunabilir kimlik; gömülü
     // JSON'da `id` alanı slug'ı taşır. İkisi de eşleşmeli.
     final eslesen =
@@ -68,7 +70,12 @@ class _AnaEkranState extends State<AnaEkran> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => NoktaDetay(nokta: eslesen.first),
+        builder: (_) => NoktaDetay(
+          nokta: eslesen.first,
+          baslangicKarsilastirma: karsilastirma == 'bolunmus'
+              ? KarsilastirmaModu.bolunmus
+              : KarsilastirmaModu.kaydirmali,
+        ),
       ));
       if (paylas) {
         PaylasimSayfasi.ac(context, eslesen.first);
@@ -90,6 +97,7 @@ class _AnaEkranState extends State<AnaEkran> {
           nokta,
           paylas: Uri.base.queryParameters['paylas'] == '1',
           ar: Uri.base.queryParameters['ar'] == '1',
+          karsilastirma: Uri.base.queryParameters['karsilastirma'],
         );
       }
     } catch (e) {

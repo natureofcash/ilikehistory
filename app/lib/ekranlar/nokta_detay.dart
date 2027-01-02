@@ -16,7 +16,15 @@ import 'ar_ekrani.dart';
 /// Nokta detay ekranı. İçerik doğrulanmadıysa bunu açıkça yazar; uydurma
 /// tarihî metin göstermez.
 class NoktaDetay extends StatelessWidget {
-  const NoktaDetay({super.key, required this.nokta});
+  const NoktaDetay({
+    super.key,
+    required this.nokta,
+    this.baslangicKarsilastirma = KarsilastirmaModu.kaydirmali,
+  });
+
+  /// `?karsilastirma=bolunmus` adres parametresi bunu doldurur; ekran
+  /// görüntüsü ve paylaşılan bağlantı için.
+  final KarsilastirmaModu baslangicKarsilastirma;
   final Nokta nokta;
 
   @override
@@ -107,7 +115,10 @@ class NoktaDetay extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           if (nokta.karsilastirilabilir) ...[
-            KarsilastirmaKarti(nokta: nokta),
+            KarsilastirmaKarti(
+              nokta: nokta,
+              baslangicModu: baslangicKarsilastirma,
+            ),
             const SizedBox(height: 12),
           ],
           if (nokta.medya.isNotEmpty) ...[

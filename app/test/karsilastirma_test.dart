@@ -116,9 +116,11 @@ void main() {
           body: SingleChildScrollView(child: KarsilastirmaKarti(nokta: n)),
         ),
       ));
-      expect(find.byType(ChoiceChip), findsNWidgets(2));
-      // 1893 hem çipte hem başlığın sağındaki "1893 → bugün" etiketinde.
+      // 2 mod çipi (Kaydırmalı, Bölünmüş) + 2 yıl çipi.
+      expect(find.byType(ChoiceChip), findsNWidgets(4));
+      // 1893: yıl çipi + görselin üstündeki etiket.
       expect(find.text('1893'), findsNWidgets(2));
+      // 1950 yalnız çipte; seçili arşiv 1893 olduğu için etikette yok.
       expect(find.text('1950'), findsOneWidget);
     });
 
@@ -134,6 +136,78 @@ void main() {
         ),
       ));
       expect(find.text('Geçmiş ve bugün'), findsOneWidget);
+    });
+  });
+
+  group('Bölünmüş ekran modu', () {
+    testWidgets('iki mod çipi çıkar, varsayılan kaydırmalı', (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+      )));
+      await tester.pump();
+      expect(find.text('Kaydırmalı'), findsOneWidget);
+      expect(find.text('Bölünmüş'), findsOneWidget);
+      // Kaydırmalı modda kaydırıcı var.
+      expect(find.byType(Slider), findsOneWidget);
+      expect(find.textContaining('Kaydırıcıyı sola çekince'), findsOneWidget);
+    });
+
+    testWidgets('bölünmüşe geçince kaydırıcı kalkar, açıklama değişir',
+        (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+      )));
+      await tester.pump();
+      await tester.tap(find.text('Bölünmüş'));
+      await tester.pump();
+      expect(find.byType(Slider), findsNothing);
+      expect(find.textContaining('Geçmiş solda, bugün sağda'), findsOneWidget);
+      // İki etiket de duruyor.
+      expect(find.text('1950'), findsOneWidget);
+      expect(find.text('Bugün'), findsOneWidget);
+    });
+
+    testWidgets('bölünmüş modda iki fotoğraf yan yana', (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+      )));
+      await tester.pump();
+      await tester.tap(find.text('Bölünmüş'));
+      await tester.pump();
+      // İki Image.network yan yana: ikisi de çizilir.
+      expect(find.byType(Image), findsNWidgets(2));
+    });
+
+    testWidgets('mod geri dönünce kaydırıcı geri gelir', (tester) async {
+      await tester.pumpWidget(_sarmal(KarsilastirmaKarti(
+        nokta: _nokta([
+          _foto('https://ornek.test/a.jpg', arsiv: true, yil: 1950),
+          _foto('https://ornek.test/b.jpg'),
+        ]),
+      )));
+      await tester.pump();
+      await tester.tap(find.text('Bölünmüş'));
+      await tester.pump();
+      await tester.tap(find.text('Kaydırmalı'));
+      await tester.pump();
+      expect(find.byType(Slider), findsOneWidget);
+    });
+
+    test('mod etiketleri ayrı ve açıklamaları dolu', () {
+      expect(KarsilastirmaModu.values.map((e) => e.etiket).toSet().length, 2);
+      expect(
+          KarsilastirmaModu.values
+              .every((e) => e.aciklama.trim().isNotEmpty),
+          isTrue);
     });
   });
 
