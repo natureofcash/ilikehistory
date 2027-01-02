@@ -71,6 +71,18 @@ class KonumIzleyici {
     );
     _abonelik = Geolocator.getPositionStream(locationSettings: ayar)
         .listen((konum) => _degerlendir(konum, mod));
+
+    // Akış yalnız hareket edince (25 m) yeni konum verir; ilk sabit konumu
+    // ayrıca iste ki liste beklemeden doğru merkeze göre süzülsün.
+    try {
+      final ilk = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        timeLimit: const Duration(seconds: 20),
+      );
+      await _degerlendir(ilk, mod);
+    } catch (_) {
+      // İlk konum alınamazsa akıştan gelen ilk konumla devam edilir.
+    }
     return true;
   }
 
