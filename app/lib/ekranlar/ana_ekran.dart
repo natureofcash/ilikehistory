@@ -3,10 +3,12 @@ import 'dart:async';
 
 import 'package:geolocator/geolocator.dart';
 
+import '../bilesenler/dogrulama_etiketi.dart';
 import '../bilesenler/karsilastirma_karti.dart';
 import '../bilesenler/paylasim_sayfasi.dart';
 import '../modeller/nokta.dart';
 import '../servisler/bildirim.dart';
+import '../servisler/cevremde.dart';
 import '../servisler/kategori.dart';
 import '../servisler/konum_izleyici.dart';
 import '../servisler/nokta_deposu.dart';
@@ -307,6 +309,15 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
         _konumKarti(),
         const SizedBox(height: 12),
         _mesafeKarti(yaricapKm, yaricapListe.length, konumVar: _konum != null),
+        if (_arama.isEmpty && secili == null) ...[
+          const SizedBox(height: 14),
+          _CevremdeSeridi(
+            merkezEnlem: merkez.enlem,
+            merkezBoylam: merkez.boylam,
+            menzilM: yaricapKm * 1000,
+            noktalar: widget.depo.noktalar,
+          ),
+        ],
         if (kategoriler.length > 1) ...[
           const SizedBox(height: 12),
           _kategoriKarti(kategoriler, secili, yaricapListe.length),
@@ -838,6 +849,177 @@ class _NoktaKarti extends StatelessWidget {
       default:
         return Icons.place_outlined;
     }
+  }
+}
+
+/// "Çevremde" şeridi — mesafe + doğrulama + içerik zenginliği tek skorda.
+///
+/// Yatay kaydırılır; her kart nokta adını, mesafeyi, doğrulama etiketini ve
+/// skorun nedeni olan içerik işaretlerini taşır. Skor sayısı gösterilmez:
+/// kullanıcıya "0,72" demek bir şey anlatmaz, "sesli anlatım · 4 bölüm"
+/// anlatır.
+class _CevremdeSeridi extends StatelessWidget {
+  const _CevremdeSeridi({
+    required this.merkezEnlem,
+    required this.merkezBoylam,
+    required this.menzilM,
+    required this.noktalar,
+  });
+
+  final double merkezEnlem;
+  final double merkezBoylam;
+  final double menzilM;
+  final List<Nokta> noktalar;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.r;
+    final sirali = cevremdeSirala(
+      merkezEnlem,
+      merkezBoylam,
+      noktalar,
+      menzilM: menzilM,
+    );
+    if (sirali.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.explore_outlined, size: 16, color: r.yosun),
+            const SizedBox(width: 8),
+            Text('Çevremde',
+                style: TextStyle(
+                    fontFamily: mvBaslikFont,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: r.baslik)),
+            const Spacer(),
+            Text('${sirali.length} nokta',
+                style: TextStyle(fontSize: 11, color: r.soluk)),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'Mesafe, doğrulama ve içerik zenginliği birlikte sıralanır.',
+          style: TextStyle(fontSize: 11, color: r.soluk),
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: 196,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: sirali.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (_, i) => _CevremdeKarti(sonuc: sirali[i]),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CevremdeKarti extends StatelessWidget {
+  const _CevremdeKarti({required this.sonuc});
+
+  final CevremdeSonuc sonuc;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = context.r;
+    final n = sonuc.nokta;
+    final foto = n.fotograflar.isEmpty ? null : n.fotograflar.first;
+    final isaretler = <String>[
+      if ((n.anlatimSuresiSn ?? 0) > 0) 'Sesli anlatım',
+      if (n.bolumluSes) '${n.bolumler.length} bölüm',
+      if (n.disIcerik.isNotEmpty) 'Dış içerik',
+      if (n.youtube.isNotEmpty) 'Video',
+    ];
+    return SizedBox(
+      width: 208,
+      child: MvKart(
+        child: InkWell(
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => NoktaDetay(nokta: n)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(10)),
+                child: foto == null
+                    ? Container(
+                        height: 88,
+                        width: double.infinity,
+                        color: r.yuzey,
+                        alignment: Alignment.center,
+                        child: Icon(Icons.photo_outlined,
+                            size: 22, color: r.cizgi),
+                      )
+                    : Image.network(
+                        foto.kucukAdres,
+                        height: 88,
+                        width: double.infinity,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => Container(
+                          height: 88,
+                          color: r.yuzey,
+                          alignment: Alignment.center,
+                          child: Icon(Icons.broken_image_outlined,
+                              size: 20, color: r.soluk),
+                        ),
+                      ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      n.ad,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                          fontFamily: mvBaslikFont,
+                          fontSize: 12.5,
+                          height: 1.25,
+                          fontWeight: FontWeight.w600,
+                          color: r.baslik),
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(Icons.near_me_outlined,
+                            size: 12, color: r.yosun),
+                        const SizedBox(width: 4),
+                        Text(sonuc.mesafeEtiketi,
+                            style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: r.yosun)),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    DogrulamaEtiketi(
+                        seviye: n.dogrulamaSeviyesi, aciklamaGoster: false),
+                    if (isaretler.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        isaretler.join(' · '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 10, color: r.soluk),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
