@@ -1,7 +1,7 @@
 {
   "_not": "Gömülü prototip veri seti. Yayın durumu veritabanındaki icerik.yayin_durumu alanından okunmuştur.",
   "sehir": "Ankara",
-  "surum": 37,
+  "surum": 38,
   "noktalar": [
     {
       "id": "1-inci-derece-nirengi-pilyesi",
@@ -206,7 +206,25 @@
           "url": "https://tr.wikipedia.org/wiki/Adnan_%C3%96t%C3%BCken_%C4%B0l_Halk_K%C3%BCt%C3%BCphanesi"
         }
       ],
-      "medya": [],
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Adnan_%C3%96t%C3%BCken_%C4%B0l_Halk_K%C3%BCt%C3%BCphanesi%2C_2021_03.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Adnan_%C3%96t%C3%BCken_%C4%B0l_Halk_K%C3%BCt%C3%BCphanesi,_2021_03.jpg",
+          "sanatci": "Gargarapalvin",
+          "cekim_at": null,
+          "arsiv_turu": null,
+          "kamera_yonu": null,
+          "bolum_sira": null,
+          "bolum_baslik": null,
+          "sure_sn": null
+        }
+      ],
       "osm": "node/14399723401"
     },
     {
@@ -4521,7 +4539,25 @@
           "url": "https://tr.wikipedia.org/wiki/G%C3%BCvenpark"
         }
       ],
-      "medya": [],
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/8/83/G%C3%BCven_An%C4%B1t%C4%B1%2C_G%C3%BCvenpark_07.jpg",
+          "lisans": "cc_by",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "2.0",
+          "lisans_metni": "CC BY 2.0",
+          "lisans_url": "https://creativecommons.org/licenses/by/2.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:G%C3%BCven_An%C4%B1t%C4%B1,_G%C3%BCvenpark_07.jpg",
+          "sanatci": "Михал Орела",
+          "cekim_at": null,
+          "arsiv_turu": null,
+          "kamera_yonu": null,
+          "bolum_sira": null,
+          "bolum_baslik": null,
+          "sure_sn": null
+        }
+      ],
       "osm": "relation/11927069"
     },
     {
@@ -4959,7 +4995,25 @@
           "url": "https://tr.wikipedia.org/wiki/Hitit_G%C3%BCne%C5%9F_Kursu_An%C4%B1t%C4%B1"
         }
       ],
-      "medya": [],
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Abdi_%C4%B0pek%C3%A7i_Park%C4%B1_ve_Hitit_G%C3%BCne%C5%9F_Kursu_An%C4%B1t%C4%B1_01.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "2.0",
+          "lisans_metni": "CC BY-SA 2.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Abdi_%C4%B0pek%C3%A7i_Park%C4%B1_ve_Hitit_G%C3%BCne%C5%9F_Kursu_An%C4%B1t%C4%B1_01.jpg",
+          "sanatci": "brewbooks",
+          "cekim_at": null,
+          "arsiv_turu": null,
+          "kamera_yonu": null,
+          "bolum_sira": null,
+          "bolum_baslik": null,
+          "sure_sn": null
+        }
+      ],
       "osm": "node/2726234695"
     },
     {
@@ -5766,7 +5820,25 @@
           "url": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1lay_Meydan%C4%B1"
         }
       ],
-      "medya": [],
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/2/24/KIZILAY_%C3%96cal%27dan_-_panoramio.jpg",
+          "lisans": "cc_by",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "3.0",
+          "lisans_metni": "CC BY 3.0",
+          "lisans_url": "https://creativecommons.org/licenses/by/3.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:KIZILAY_%C3%96cal%27dan_-_panoramio.jpg",
+          "sanatci": "Hüseyin Öcal",
+          "cekim_at": null,
+          "arsiv_turu": null,
+          "kamera_yonu": null,
+          "bolum_sira": null,
+          "bolum_baslik": null,
+          "sure_sn": null
+        }
+      ],
       "osm": "node/9456598160"
     },
     {
@@ -5805,7 +5877,25 @@
           "url": "https://tr.wikipedia.org/wiki/Kocatepe_Camii"
         }
       ],
-      "medya": [],
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/5/55/Kocatepe_Mosque%2C_Ankara_01.jpg",
+          "lisans": "cc_by",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "2.0",
+          "lisans_metni": "CC BY 2.0",
+          "lisans_url": "https://creativecommons.org/licenses/by/2.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Kocatepe_Mosque,_Ankara_01.jpg",
+          "sanatci": "Maarten",
+          "cekim_at": null,
+          "arsiv_turu": null,
+          "kamera_yonu": null,
+          "bolum_sira": null,
+          "bolum_baslik": null,
+          "sure_sn": null
+        }
+      ],
       "osm": "relation/6276462"
     },
     {
@@ -7608,7 +7698,25 @@
           "url": "https://tr.wikipedia.org/wiki/Tunal%C4%B1_Hilmi_Caddesi"
         }
       ],
-      "medya": [],
+      "medya": [
+        {
+          "tur": "foto",
+          "dosya_yolu": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Tunal%C4%B1_Hilmi_Caddesi.jpg",
+          "lisans": "cc_by_sa",
+          "dogrulama": "onaylandi",
+          "lisans_surum": "4.0",
+          "lisans_metni": "CC BY-SA 4.0",
+          "lisans_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "kaynak_url": "https://commons.wikimedia.org/wiki/File:Tunal%C4%B1_Hilmi_Caddesi.jpg",
+          "sanatci": "Seraksin",
+          "cekim_at": null,
+          "arsiv_turu": null,
+          "kamera_yonu": null,
+          "bolum_sira": null,
+          "bolum_baslik": null,
+          "sure_sn": null
+        }
+      ],
       "osm": "way/16200847"
     },
     {
@@ -7885,7 +7993,6 @@
           "url": "https://tr.wikipedia.org/wiki/Y%C3%BCksel_Caddesi"
         }
       ],
-      "medya": [],
       "osm": "way/681260837"
     },
     {

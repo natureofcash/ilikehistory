@@ -74,6 +74,24 @@ RED = {
     "haci-bayram-veli-evi": "Augustus Tapınağı çevresi — ev değil",
     "ataturk-kultur-merkezi": "İstanbul AKM (Paşabahçe mağazası) — Ankara değil",
     "yalincak": "ODTÜ Yalıncak koşu yolu — höyük değil",
+    "yuksel-caddesi": "Commons'ta caddeyi gösteren dosya yok; 250 m içindeki "
+                      "dosyalar GAMA İş Merkezi, Emek İş Hanı ve Güvenlik Anıtı",
+}
+
+# Elle seçilmiş dosyalar: otomatik arama yanlış adayı seçtiği ya da hiç
+# seçemediği noktalarda, künyesi okunmuş ve içeriği gözle doğrulanmış dosya.
+# Otomatik adaylardan önce denenir.
+ELLE = {
+    "kizilay-meydani": "File:KIZILAY Öcal'dan - panoramio.jpg",
+    "guvenpark": "File:Güven Anıtı, Güvenpark 07.jpg",
+    "adnan-otuken-il-halk-kutuphanesi": (
+        "File:Adnan Ötüken İl Halk Kütüphanesi, 2021 03.jpg"
+    ),
+    "hitit-gunes-kursu-aniti": (
+        "File:Abdi İpekçi Parkı ve Hitit Güneş Kursu Anıtı 01.jpg"
+    ),
+    "kocatepe-camii": "File:Kocatepe Mosque, Ankara 01.jpg",
+    "tunali-hilmi-caddesi": "File:Tunalı Hilmi Caddesi.jpg",
 }
 
 
@@ -208,6 +226,13 @@ def kunye_oku(dosya: str) -> dict | None:
 
 def main() -> int:
     kuru = "--kuru" in sys.argv
+    # --slug <slug>[,<slug>] verilirse yalnız o noktalar denenir.
+    suzgec: list[str] = []
+    for i, a in enumerate(sys.argv):
+        if a == "--slug" and i + 1 < len(sys.argv):
+            suzgec = [s.strip() for s in sys.argv[i + 1].split(",") if s.strip()]
+        elif a.startswith("--slug="):
+            suzgec = [s.strip() for s in a.split("=", 1)[1].split(",") if s.strip()]
     yazilan = 0
     denenen = 0
     bulunan = 0
@@ -223,8 +248,10 @@ def main() -> int:
                 WHERE NOT EXISTS (
                     SELECT 1 FROM medya m WHERE m.nokta_id = n.id AND m.tur = 'foto'
                 )
+                  AND (%s::text[] IS NULL OR n.slug = ANY(%s::text[]))
                 ORDER BY n.kategori, n.ad
-                """
+                """,
+                (suzgec or None, suzgec or None),
             )
             noktalar = cur.fetchall()
 
@@ -233,7 +260,8 @@ def main() -> int:
                 continue
             denenen += 1
             adaylar = (
-                ada_gore(n["ad"])
+                ([ELLE[n["slug"]]] if n["slug"] in ELLE else [])
+                + ada_gore(n["ad"])
                 + konuma_gore(n["enlem"], n["boylam"], n["ad"])
                 + sayfadan(n["ad"])
             )
