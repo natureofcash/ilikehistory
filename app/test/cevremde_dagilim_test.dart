@@ -10,9 +10,19 @@ import 'package:ilikehistory/servisler/cevremde.dart';
 /// Gömülü JSON doğrudan okunur (`assets/data/noktalar.json`), test `app/`
 /// dizininden çalıştığı için yol göreli. Dağılım `print` ile günlüğe
 /// yazılır; `flutter test` bunu gösterir.
+///
+/// İki merkez ölçülür: **Kale** (39.9417, 32.8644) ve **Kızılay Meydanı**
+/// (39.9209927, 32.8540176 — OSM Nominatim'den doğrulandı, 2 Ocak 2027).
 void main() {
   late List<Nokta> noktalar;
   late int surum;
+
+  /// Ölçüm merkezleri. Kale pilot bölgenin ağırlık merkezi, Kızılay şehrin
+  /// ulaşım düğümü; ikisi farklı sıra üretir.
+  const merkezler = <({String ad, double enlem, double boylam})>[
+    (ad: 'Kale', enlem: 39.9417, boylam: 32.8644),
+    (ad: 'Kızılay', enlem: 39.9209927, boylam: 32.8540176),
+  ];
 
   setUpAll(() {
     final dosya = File('assets/data/noktalar.json');
@@ -48,28 +58,68 @@ void main() {
     }
   });
 
-  test('her yarıçapta dağılım', () {
-    for (final km in [0.5, 1.0, 5.0, 25.0, 100.0]) {
-      final liste = cevremdeSirala(
-        39.9417,
-        32.8644,
-        noktalar,
-        menzilM: km * 1000,
-        limit: 0,
-      );
-      _rapor('${km.toStringAsFixed(1)} km', liste, noktalar.length);
-      for (final s in liste) {
-        expect(s.skor, greaterThanOrEqualTo(0));
-        expect(s.skor, lessThanOrEqualTo(1));
-        expect(s.mesafeM, lessThanOrEqualTo(km * 1000));
+  test('kızılay merkezinden 3 km içinde skor dağılımı', () {
+    final liste = cevremdeSirala(
+      39.9209927,
+      32.8540176,
+      noktalar,
+      menzilM: 3000,
+      limit: 0,
+    );
+    _rapor('3 km · Kızılay merkezi', liste, noktalar.length);
+    expect(liste, isNotEmpty);
+    for (var i = 1; i < liste.length; i++) {
+      expect(liste[i - 1].skor, greaterThanOrEqualTo(liste[i].skor));
+    }
+  });
+
+  test('her yarıçapta dağılım — iki merkez', () {
+    for (final m in merkezler) {
+      for (final km in [0.5, 1.0, 5.0, 25.0, 100.0]) {
+        final liste = cevremdeSirala(
+          m.enlem,
+          m.boylam,
+          noktalar,
+          menzilM: km * 1000,
+          limit: 0,
+        );
+        _rapor('${km.toStringAsFixed(1)} km · ${m.ad}', liste, noktalar.length);
+        for (final s in liste) {
+          expect(s.skor, greaterThanOrEqualTo(0));
+          expect(s.skor, lessThanOrEqualTo(1));
+          expect(s.mesafeM, lessThanOrEqualTo(km * 1000));
+        }
       }
     }
   });
 
-  test('şerit limiti 8 ile ilk sekiz', () {
-    final liste = cevremdeSirala(39.9417, 32.8644, noktalar, menzilM: 3000);
-    expect(liste.length, lessThanOrEqualTo(cevremdeVarsayilanLimit));
-    _rapor('3 km · şerit (limit 8)', liste, noktalar.length);
+  test('şerit limiti 8 ile ilk sekiz — iki merkez', () {
+    for (final m in merkezler) {
+      final liste = cevremdeSirala(
+        m.enlem,
+        m.boylam,
+        noktalar,
+        menzilM: 3000,
+      );
+      expect(liste.length, lessThanOrEqualTo(cevremdeVarsayilanLimit));
+      _rapor('3 km · şerit (limit 8) · ${m.ad}', liste, noktalar.length);
+    }
+  });
+
+  test('iki merkezin ilk sekizi farklı', () {
+    final kale = cevremdeSirala(39.9417, 32.8644, noktalar, menzilM: 3000);
+    final kizilay =
+        cevremdeSirala(39.9209927, 32.8540176, noktalar, menzilM: 3000);
+    final kaleId = kale.map((e) => e.nokta.id).toList();
+    final kizilayId = kizilay.map((e) => e.nokta.id).toList();
+    // ignore: avoid_print
+    print('--- iki merkezin ilk sekizi ---');
+    // ignore: avoid_print
+    print('Kale:    $kaleId');
+    // ignore: avoid_print
+    print('Kızılay: $kizilayId');
+    expect(kaleId, isNot(equals(kizilayId)),
+        reason: 'iki merkez aynı sırayı vermemeli');
   });
 
   test('skor bileşenleri gerçek veride dağılıyor', () {
