@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../bilesenler/dis_icerik_karti.dart';
+import '../bilesenler/dogrulama_etiketi.dart';
 import '../bilesenler/karsilastirma_karti.dart';
 import '../bilesenler/medya_karti.dart';
 import '../bilesenler/model_karti.dart';
@@ -66,6 +67,8 @@ class NoktaDetay extends StatelessWidget {
                               fontSize: 11, color: context.r.soluk)),
                     ],
                   ),
+                  const SizedBox(height: 8),
+                  DogrulamaEtiketi(seviye: nokta.dogrulamaSeviyesi),
                   const SizedBox(height: 14),
                   if (nokta.yayinaHazir) ...[
                     Text(nokta.ozet!,

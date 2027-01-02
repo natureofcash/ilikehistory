@@ -32,6 +32,12 @@ class Nokta {
 
   /// `docs/veri-modeli.md` ile aynı: taslak | dogrulama | yayinda | arsiv
   final String yayinDurumu;
+
+  /// İçerik doğrulama durumu: `dogrulanmis` | `onay_bekliyor` |
+  /// `kaynak_dogrulanmali`. Belge bölüm 5'in üç renkli etiketi buradan
+  /// beslenir. Varsayılan `kaynak_dogrulanmali`: kanıt yoksa kesin gerçek
+  /// gibi sunulmaz.
+  final String dogrulama;
   final List<String> onemliOlaylar;
   final List<Kaynak> kaynaklar;
 
@@ -98,6 +104,7 @@ class Nokta {
     this.ilce,
     this.osmKimlik,
     this.yayinDurumu = 'taslak',
+    this.dogrulama = 'kaynak_dogrulanmali',
     this.onemliOlaylar = const [],
     this.kaynaklar = const [],
     this.youtubeRef,
@@ -128,6 +135,7 @@ class Nokta {
       anlatimSuresiSn: (j['anlatim_suresi_sn'] as num?)?.toInt(),
       osmKimlik: (j['osm_kimlik'] ?? j['osm']) as String?,
       yayinDurumu: (j['yayin_durumu'] as String?) ?? 'taslak',
+      dogrulama: (j['dogrulama'] as String?) ?? 'kaynak_dogrulanmali',
       onemliOlaylar: (j['onemli_olaylar'] as List?)
               ?.map((e) => e.toString())
               .toList() ??
@@ -192,6 +200,20 @@ class Nokta {
   /// Metin var ama uzman onayı yok: gösterilir, "onay bekliyor" rozetiyle.
   bool get onayBekliyor =>
       yayinDurumu == 'dogrulama' && ozet != null && aciklama != null;
+
+  /// Doğrulama seviyesi (belge bölüm 5): üç durum, üç renk.
+  ///
+  /// `dogrulanmis` → yeşil, `onay_bekliyor` → sarı, `kaynak_dogrulanmali`
+  /// → kırmızı. Bilinmeyen değer "doğrulanmamış" sayılır: kanıt yoksa
+  /// kesin gerçek gibi sunulmaz.
+  ///
+  /// Sunucu `/veri-seti` ucu bu alanı `editor` / `kaynak_dogrulanmali`
+  /// olarak veriyor (kim doğruladı); `editor` de doğrulanmış sayılır.
+  DogrulamaSeviyesi get dogrulamaSeviyesi => switch (dogrulama) {
+        'dogrulanmis' || 'editor' => DogrulamaSeviyesi.dogrulanmis,
+        'onay_bekliyor' => DogrulamaSeviyesi.inceleniyor,
+        _ => DogrulamaSeviyesi.dogrulanmamis,
+      };
 
   /// Hiç içerik yok: yalnız "kaynak doğrulanmalı" kutusu çıkar.
   bool get icerikYok => !yayinaHazir && !onayBekliyor;
@@ -360,6 +382,33 @@ class Bolum {
       );
 
   bool get gecerli => baslik.isNotEmpty && metin.isNotEmpty;
+}
+
+/// Belge bölüm 5: içerik doğrulama seviyesi.
+///
+/// Doğrulanmamış içerik yasak değil; yalnızca kesin tarihsel gerçek gibi
+/// sunulmaz. Rivayet, iddia veya kanıtlanmamış anlatı olarak işaretlenir.
+enum DogrulamaSeviyesi {
+  dogrulanmis,
+  inceleniyor,
+  dogrulanmamis;
+
+  /// Kullanıcıya gösterilen kısa etiket.
+  String get etiket => switch (this) {
+        DogrulamaSeviyesi.dogrulanmis => 'Doğrulanmış',
+        DogrulamaSeviyesi.inceleniyor => 'İnceleniyor',
+        DogrulamaSeviyesi.dogrulanmamis => 'Doğrulanmamış',
+      };
+
+  /// Tek satırlık açıklama; kart altında görünür.
+  String get aciklama => switch (this) {
+        DogrulamaSeviyesi.dogrulanmis =>
+          'Güvenilir kaynaklarla teyit edilmiş bilgi.',
+        DogrulamaSeviyesi.inceleniyor =>
+          'Kaynak araştırması sürüyor; belirsizlik açıkça anlatılır.',
+        DogrulamaSeviyesi.dogrulanmamis =>
+          'Rivayet, iddia veya kanıtlanmamış anlatı; kesin gerçek değildir.',
+      };
 }
 
 /// Dış içerik kaydı: bir noktaya bağlı haber, belgesel, araştırma, etkinlik,

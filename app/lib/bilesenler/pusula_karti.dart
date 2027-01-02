@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -43,8 +44,10 @@ class PusulaKarti extends StatefulWidget {
 
 class _PusulaKartiState extends State<PusulaKarti> {
   double? _yon;
+  double? _dogruluk;
   bool _izinYok = false;
   bool _dinliyor = false;
+  StreamSubscription<CompassEvent>? _abonelik;
 
   @override
   void initState() {
@@ -56,15 +59,29 @@ class _PusulaKartiState extends State<PusulaKarti> {
     }
   }
 
+  @override
+  void dispose() {
+    // Abonelik iptal edilmezse karttan çıkıldıktan sonra da sensör okunur:
+    // pil tüketir ve gereksiz setState çağrıları üretir.
+    _abonelik?.cancel();
+    _abonelik = null;
+    _dinliyor = false;
+    super.dispose();
+  }
+
   void _dinle() {
     if (_dinliyor) return;
     _dinliyor = true;
-    FlutterCompass.events?.listen(
+    _abonelik = FlutterCompass.events?.listen(
       (e) {
         final ham = e.heading;
         if (ham == null || !mounted) return;
+        // Sapma eklenir: sensör manyetik kuzeyi verir, hedef açısı gerçek
+        // kuzeye göre hesaplanır. Sıfır geçmek 6° yanılgı demekti.
+        final gercek = gercekYon(ham, ankaraSapma);
         setState(() {
-          _yon = gercekYon(ham, 0);
+          _yon = _yon == null ? gercek : yonYumusat(_yon!, gercek);
+          _dogruluk = e.accuracy;
           _izinYok = false;
         });
       },
@@ -99,7 +116,7 @@ class _PusulaKartiState extends State<PusulaKarti> {
       );
     }
 
-    final yakinlar = baktiginYonde(
+    final yakinlar = yakinNoktalarSirali(
       widget.enlem,
       widget.boylam,
       yon,
@@ -108,6 +125,7 @@ class _PusulaKartiState extends State<PusulaKarti> {
       menzilM: widget.menzilM,
       limit: 6,
     );
+    final guvenilirlik = yonGuvenilirligi(_dogruluk);
 
     return MvKart(
       child: Column(
@@ -127,8 +145,7 @@ class _PusulaKartiState extends State<PusulaKarti> {
               Expanded(
                 child: yakinlar.isEmpty
                     ? Text(
-                        'Bu yönde ${widget.menzilM.round()} m içinde nokta yok. '
-                        'Telefonu çevir.',
+                        'Bu yarıçapta nokta yok. Yarıçapı büyüt.',
                         style: TextStyle(
                             fontSize: 12, color: r.soluk, height: 1.45),
                       )
@@ -140,6 +157,7 @@ class _PusulaKartiState extends State<PusulaKarti> {
                               nokta: s.nokta,
                               fark: s.fark,
                               mesafe: s.mesafe,
+                              onunde: s.onunde,
                               onTap: widget.onNokta,
                             ),
                         ],
@@ -147,11 +165,35 @@ class _PusulaKartiState extends State<PusulaKarti> {
               ),
             ],
           ),
+          if (guvenilirlik == YonGuvenilirligi.kotu ||
+              guvenilirlik == YonGuvenilirligi.orta) ...[
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.warning_amber_outlined,
+                    size: 13, color: r.kiremit),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Text(
+                    guvenilirlik == YonGuvenilirligi.kotu
+                        ? 'Pusula güvenilmez (±${_dogruluk!.round()}°). '
+                            'Telefonu 8 çizerek kalibre et; metal ve mıknatıstan uzaklaş.'
+                        : 'Pusula hassasiyeti düşük (±${_dogruluk!.round()}°). '
+                            'Yön yaklaşıktır.',
+                    style: TextStyle(
+                        fontSize: 10.5, color: r.kiremit, height: 1.4),
+                  ),
+                ),
+              ],
+            ),
+          ],
           const SizedBox(height: 8),
           Text(
             'Görüş açısı ${widget.gorusAcisi.round()}°, menzil '
-            '${(widget.menzilM / 1000).toStringAsFixed(0)} km. '
-            'Yön manyetik pusuladan okunur.',
+            '${(widget.menzilM / 1000).toStringAsFixed(1)} km. '
+            'Yön manyetik pusuladan okunur, sapma +${ankaraSapma.round()}° '
+            'eklenir. Önündeki noktalar üstte; diğerleri gizlenmez.',
             style: TextStyle(fontSize: 10.5, color: r.soluk, height: 1.4),
           ),
         ],
@@ -245,12 +287,14 @@ class _YonSatiri extends StatelessWidget {
     required this.nokta,
     required this.fark,
     required this.mesafe,
+    required this.onunde,
     this.onTap,
   });
 
   final Nokta nokta;
   final double fark;
   final double mesafe;
+  final bool onunde;
   final void Function(Nokta)? onTap;
 
   @override
@@ -267,7 +311,11 @@ class _YonSatiri extends StatelessWidget {
               height: 22,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: r.kehribar.withValues(alpha: 0.18),
+                // Önündeki nokta kehribar, arkadakiler soluk: süzgeç değil,
+                // vurgu. Görüş açısı dışındaki nokta listeden kaybolmaz.
+                color: onunde
+                    ? r.kehribar.withValues(alpha: 0.18)
+                    : r.cizgi.withValues(alpha: 0.35),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
@@ -275,7 +323,7 @@ class _YonSatiri extends StatelessWidget {
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: r.murekkep),
+                    color: onunde ? r.murekkep : r.soluk),
               ),
             ),
             const SizedBox(width: 8),

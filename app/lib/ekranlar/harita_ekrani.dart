@@ -9,11 +9,20 @@ import 'nokta_detay.dart';
 
 /// OpenStreetMap tabanlı harita. API anahtarı gerektirmez.
 class HaritaEkrani extends StatelessWidget {
-  const HaritaEkrani({super.key, required this.noktalar, this.sabitYon});
+  const HaritaEkrani({
+    super.key,
+    required this.noktalar,
+    this.sabitYon,
+    this.menzilM = 3000,
+  });
   final List<Nokta> noktalar;
 
   /// Ekran görüntüsü ve test için sabit pusula yönü; null ise sensör dinlenir.
   final double? sabitYon;
+
+  /// Keşif yarıçapı, metre. Ana ekrandaki seçim buraya geçer; harita ve
+  /// pusula aynı değeri kullanır.
+  final double menzilM;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +63,7 @@ class HaritaEkrani extends StatelessWidget {
             noktalar: noktalar,
             enlem: merkez.latitude,
             boylam: merkez.longitude,
-            menzilM: 3000,
+            menzilM: menzilM,
             baslik: 'Baktığın yöndeki noktalar',
             sabitYon: sabitYon,
             onNokta: (n) => Navigator.of(context).push(

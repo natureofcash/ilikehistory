@@ -136,6 +136,87 @@ void main() {
     });
   });
 
+  group('yön yumuşatma', () {
+    test('küçük farkı kısar, hedefe yaklaşır', () {
+      final s = yonYumusat(0, 40, katsayi: 0.25);
+      expect(s, closeTo(10, 0.01));
+      expect(s, lessThan(40));
+    });
+
+    test('350 → 10 geçişi kısa yay üzerinden gider', () {
+      final s = yonYumusat(350, 10, katsayi: 0.5);
+      expect(s, closeTo(0, 0.01));
+    });
+
+    test('sonuç her zaman 0–360 arası', () {
+      for (var i = 0; i < 24; i++) {
+        final s = yonYumusat(355, 5, katsayi: i / 24);
+        expect(s, greaterThanOrEqualTo(0));
+        expect(s, lessThan(360));
+      }
+    });
+
+    test('katsayı 1 ise hedefe tam oturur', () {
+      expect(yonYumusat(100, 250, katsayi: 1), closeTo(250, 0.01));
+    });
+  });
+
+  group('yön güvenilirliği', () {
+    test('eşikler', () {
+      expect(yonGuvenilirligi(null), YonGuvenilirligi.bilinmiyor);
+      expect(yonGuvenilirligi(5), YonGuvenilirligi.iyi);
+      expect(yonGuvenilirligi(15), YonGuvenilirligi.iyi);
+      expect(yonGuvenilirligi(16), YonGuvenilirligi.orta);
+      expect(yonGuvenilirligi(30), YonGuvenilirligi.orta);
+      expect(yonGuvenilirligi(31), YonGuvenilirligi.kotu);
+    });
+  });
+
+  group('yakın noktalar sıralı (süzgeç değil)', () {
+    test('görüş açısı dışındaki nokta listeden kaybolmaz', () {
+      final kuzey = _n('kuzey', kaleEnlem + 0.002, kaleBoylam);
+      final guney = _n('guney', kaleEnlem - 0.002, kaleBoylam);
+      final s = yakinNoktalarSirali(
+          kaleEnlem, kaleBoylam, 0, [kuzey, guney],
+          gorusAcisi: 60);
+      expect(s.length, 2);
+      expect(s.first.nokta.ad, 'kuzey');
+      expect(s.first.onunde, isTrue);
+      expect(s.last.nokta.ad, 'guney');
+      expect(s.last.onunde, isFalse);
+    });
+
+    test('menzil dışındaki nokta gelmez', () {
+      final uzak = _n('uzak', kaleEnlem + 0.05, kaleBoylam);
+      final s = yakinNoktalarSirali(kaleEnlem, kaleBoylam, 0, [uzak],
+          menzilM: 1000);
+      expect(s, isEmpty);
+    });
+
+    test('önündekiler önce, sonra kalanlar açı farkına göre', () {
+      final tam = _n('tam', kaleEnlem + 0.002, kaleBoylam);
+      final yan = _n('yan', kaleEnlem + 0.002, kaleBoylam + 0.001);
+      final arka = _n('arka', kaleEnlem - 0.002, kaleBoylam);
+      final s = yakinNoktalarSirali(
+          kaleEnlem, kaleBoylam, 0, [arka, yan, tam],
+          gorusAcisi: 60);
+      expect(s.map((e) => e.nokta.ad).toList(), ['tam', 'yan', 'arka']);
+    });
+
+    test('limit uygulanır', () {
+      final liste = [
+        for (var i = 1; i <= 30; i++)
+          _n('n$i', kaleEnlem + 0.0005 * i, kaleBoylam),
+      ];
+      final s = yakinNoktalarSirali(kaleEnlem, kaleBoylam, 0, liste, limit: 5);
+      expect(s.length, 5);
+    });
+
+    test('boş liste boş döner', () {
+      expect(yakinNoktalarSirali(kaleEnlem, kaleBoylam, 0, []), isEmpty);
+    });
+  });
+
   group('kadran', () {
     test('12 dilim ve 30° aralık', () {
       expect(saatYonleri.length, 12);

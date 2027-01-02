@@ -33,6 +33,11 @@ class _AnaEkranState extends State<AnaEkran> {
   /// `?yon=45` — ekran görüntüsü için pusulayı sabitler; yoksa sensör.
   double? _sabitYon;
 
+  /// Keşif yarıçapı, metre. Keşfet sekmesindeki kademe seçimi buraya yazılır;
+  /// harita ve pusula aynı değeri kullanır. Varsayılan 3 km, belgenin
+  /// önerdiği geniş çevre keşfiyle uyumlu.
+  double _haritaMenzilM = 3000;
+
   @override
   void initState() {
     super.initState();
@@ -157,20 +162,31 @@ class _AnaEkranState extends State<AnaEkran> {
     }
     switch (_sekme) {
       case 1:
-        return HaritaEkrani(noktalar: _depo.noktalar, sabitYon: _sabitYon);
+        return HaritaEkrani(
+          noktalar: _depo.noktalar,
+          sabitYon: _sabitYon,
+          menzilM: _haritaMenzilM,
+        );
       case 2:
         return _HikayelerSekmesi(depo: _depo);
       case 3:
         return _ProfilSekmesi(depo: _depo);
       default:
-        return _KesfetSekmesi(depo: _depo);
+        return _KesfetSekmesi(
+          depo: _depo,
+          onYaricap: (m) => setState(() => _haritaMenzilM = m),
+        );
     }
   }
 }
 
 class _KesfetSekmesi extends StatefulWidget {
-  const _KesfetSekmesi({required this.depo});
+  const _KesfetSekmesi({required this.depo, this.onYaricap});
   final NoktaDeposu depo;
+
+  /// Yarıçap kademesi değişince ana ekrana bildirilir; harita ve pusula
+  /// aynı değeri kullanır.
+  final void Function(double metre)? onYaricap;
 
   @override
   State<_KesfetSekmesi> createState() => _KesfetSekmesiState();
@@ -516,7 +532,12 @@ class _KesfetSekmesiState extends State<_KesfetSekmesi> {
               max: (_kademeler.length - 1).toDouble(),
               divisions: _kademeler.length - 1,
               label: etiket,
-              onChanged: (v) => setState(() => _kademe = v.round()),
+              onChanged: (v) {
+                final yeni = v.round();
+                setState(() => _kademe = yeni);
+                // Harita ve pusula aynı yarıçapı kullansın.
+                widget.onYaricap?.call(_kademeler[yeni] * 1000);
+              },
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

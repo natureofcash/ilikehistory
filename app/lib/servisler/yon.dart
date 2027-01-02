@@ -70,10 +70,46 @@ String yonTarifi(double fark, double mesafeM) {
   return '$saat yönünde, $mesafe';
 }
 
+/// Ankara için manyetik sapma, derece (doğu pozitif).
+///
+/// Pusula iğnesi manyetik kuzeyi gösterir; gerçek kuzey bundan sapar.
+/// Ankara'da sapma yaklaşık 6° doğu. Değer sabittir, cihazdan okunmaz:
+/// `flutter_compass` sapma alanı vermiyor. WMM/IGRF ile doğrulanmalı.
+const double ankaraSapma = 6.0;
+
+/// Pusula okumasının güvenilirlik sınıfı.
+///
+/// `CompassEvent.accuracy` derece cinsinden sapma payıdır. Android'de bu
+/// değer çoğu zaman sabit kodlanmıştır, iOS'ta platform hesaplar; yine de
+/// "sensör güvenilmez" durumunu kullanıcıdan saklamamak için kullanılır.
+enum YonGuvenilirligi { iyi, orta, kotu, bilinmiyor }
+
+YonGuvenilirligi yonGuvenilirligi(double? dogruluk) {
+  if (dogruluk == null) return YonGuvenilirligi.bilinmiyor;
+  if (dogruluk <= 15) return YonGuvenilirligi.iyi;
+  if (dogruluk <= 30) return YonGuvenilirligi.orta;
+  return YonGuvenilirligi.kotu;
+}
+
+/// Alçak geçiren süzgeç: ham sensör titremesini kırar.
+///
+/// [katsayi] 0–1 arası; küçük değer daha yumuşak ama daha yavaş takip.
+/// Açı sarmalaması en kısa yay üzerinden yapılır: 350° → 10° geçişi
+/// 340°'lik bir sıçrama sayılmaz.
+double yonYumusat(double onceki, double yeni, {double katsayi = 0.25}) {
+  var fark = (yeni - onceki) % 360;
+  if (fark > 180) fark -= 360;
+  if (fark < -180) fark += 360;
+  return (onceki + fark * katsayi + 360) % 360;
+}
+
 /// Baktığın yöndeki noktalar: görüş açısı içinde ve menzilde olanlar.
 ///
 /// [gorusAcisi] toplam açıdır (ör. 60 → ±30°). Sonuç önce açı farkına,
 /// eşitse mesafeye göre sıralanır: tam önündeki nokta en üstte.
+///
+/// Bu fonksiyon görüş açısını **süzgeç** olarak kullanır; pusula kartı
+/// bunun yerine [yakinNoktalarSirali] kullanır.
 List<({Nokta nokta, double mesafe, double fark})> baktiginYonde(
   double enlem,
   double boylam,
@@ -93,6 +129,45 @@ List<({Nokta nokta, double mesafe, double fark})> baktiginYonde(
     sonuc.add((nokta: n, mesafe: mesafe, fark: fark));
   }
   sonuc.sort((a, b) {
+    final k = a.fark.abs().compareTo(b.fark.abs());
+    return k != 0 ? k : a.mesafe.compareTo(b.mesafe);
+  });
+  return sonuc.take(limit).toList(growable: false);
+}
+
+/// Menzildeki bütün noktalar, baktığın yöne göre sıralı.
+///
+/// Pusula bir **süzgeç değil rehberdir**: baktığın yöndeki nokta en üste
+/// çıkar, ama görüş açısı dışındaki yakın noktalar listeden kaybolmaz.
+/// Sıra: önce görüş açısı içindekiler (açı farkına göre), sonra kalanlar
+/// (yine açı farkına göre). Eşitlikte mesafe belirler.
+List<({Nokta nokta, double mesafe, double fark, bool onunde})>
+yakinNoktalarSirali(
+  double enlem,
+  double boylam,
+  double bakanYon,
+  List<Nokta> noktalar, {
+  double gorusAcisi = 60,
+  double menzilM = 3000,
+  int limit = 20,
+}) {
+  final yari = gorusAcisi / 2;
+  final sonuc =
+      <({Nokta nokta, double mesafe, double fark, bool onunde})>[];
+  for (final n in noktalar) {
+    final mesafe = mesafeMetre(enlem, boylam, n.enlem, n.boylam);
+    if (mesafe > menzilM) continue;
+    final fark =
+        yonFarki(bakanYon, kuzeyAcisi(enlem, boylam, n.enlem, n.boylam));
+    sonuc.add((
+      nokta: n,
+      mesafe: mesafe,
+      fark: fark,
+      onunde: fark.abs() <= yari,
+    ));
+  }
+  sonuc.sort((a, b) {
+    if (a.onunde != b.onunde) return a.onunde ? -1 : 1;
     final k = a.fark.abs().compareTo(b.fark.abs());
     return k != 0 ? k : a.mesafe.compareTo(b.mesafe);
   });
